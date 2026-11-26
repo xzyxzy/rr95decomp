@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "unit": "HILLBANDS.C",
+  "interventions": [
+    {
+      "id": "HILLBANDS-P2-1",
+      "kind": "preprocessor",
+      "before": "#include \"RENDERNODE.H\"",
+      "text": [
+        "#define RR_PGLC_RECORDS_ONLY"
+      ],
+      "count": -42,
+      "cost": 1,
+      "functions": [
+        "EmitHillBands",
+        "EmitHillEdgeSpriteRun",
+        "EmitHillSplitViews",
+        "EmitRoadShoulderStrip",
+        "EmitRoadsideRailPanel",
+        "FindHillBandLodClamped",
+        "ProjectHillProfile"
+      ],
+      "reason": "Limit RENDERNODE.H to the two PGLC records; the full header renumbers the hill-band code."
+    },
+    {
+      "id": "HILLBANDS-5",
+      "kind": "symbol-order",
+      "before": "void __fastcall EmitSplitGapFill(struct RenderSlot *pSlot);",
+      "text": [
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *, int, int);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "EmitHillEdgeSpriteRun",
+        "EmitRoadShoulderStrip",
+        "EmitRoadsideRailPanel",
+        "FindHillBandLodClamped",
+        "ResolveHillBandShape"
+      ],
+      "reason": "Repeat PrepareResourceNode from RENDERNODE.H here with unnamed parameters. Its position, not a higher count, changes the hill and rail code."
+    },
+    {
+      "id": "HILLBANDS-6",
+      "kind": "symbol-order",
+      "before": "void __fastcall EmitSplitGapFill(struct RenderSlot *pSlot);",
+      "text": [
+        "struct RenderNode *__fastcall AppendMappedQuadNode(struct RenderNode *, POINT *);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "EmitHillBands",
+        "EmitHillMedianFace",
+        "EmitRoadsideRailPanel"
+      ],
+      "reason": "The unnamed AppendMappedQuadNode prototype before EmitSplitGapFill preserves symbol order in the median, hill and rail emitters."
+    },
+    {
+      "id": "HILLBANDS-7",
+      "kind": "declarations",
+      "before": "void __fastcall EmitSplitGapFill(struct RenderSlot *pSlot);",
+      "text": [
+        "void __fastcall EmitEdgeBlockQuads(struct EdgeBlock *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitHillBands",
+        "EmitRoadsideRailPanel"
+      ],
+      "reason": "One prototype moved out of src, where it stood only for its count: EmitEdgeBlockQuads. EmitEdgeBlockQuads leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "HILLBANDS-8",
+      "kind": "declarations",
+      "before": "void __fastcall EmitSplitGapFill(struct RenderSlot *pSlot);",
+      "text": [
+        "struct RenderNode *__fastcall FindHillBandLodClamped(struct TileView *, int, POINT *, int, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitHillBands",
+        "FindHillBandLodClamped"
+      ],
+      "reason": "One prototype moved out of src: FindHillBandLodClamped. FindHillBandLodClamped leaves its parameters unnamed, as it did in src. This is the declaration the code below calls FindHillBandLodClamped through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in EmitHillBands and FindHillBandLodClamped."
+    },
+    {
+      "id": "HILLBANDS-9",
+      "kind": "declarations",
+      "before": "void __fastcall EmitSplitGapFill(struct RenderSlot *pSlot);",
+      "text": [
+        "struct RenderNode *__fastcall PushHorizontalQuadNode(struct RenderNode *, POINT *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitHillBands",
+        "EmitHillEdgeSpriteRun",
+        "EmitRoadShoulderStrip",
+        "EmitRoadsideRailPanel",
+        "FindHillBandLodClamped"
+      ],
+      "reason": "One prototype moved out of src, where it stood only for its count: PushHorizontalQuadNode. PushHorizontalQuadNode repeats its prototype from RENDERNODE.H. PushHorizontalQuadNode leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "HILLBANDS-10",
+      "kind": "declarations",
+      "before": "void __fastcall EmitSplitGapFill(struct RenderSlot *pSlot);",
+      "text": [
+        "int __fastcall GetSideStripCount(struct TileView *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitHillBands",
+        "EmitHillEdgeSpriteRun",
+        "EmitRoadsideRailPanel",
+        "FindHillBandLodClamped"
+      ],
+      "reason": "One prototype moved out of src: GetSideStripCount. GetSideStripCount leaves its parameters unnamed, as it did in src. This is the declaration the code below calls GetSideStripCount through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "HILLBANDS-4",
+      "kind": "declarations",
+      "before": "// ResolveHillBandShape @ 0x0041cf60 -- __fastcall(ECX = tile view, EDX = side),",
+      "text": [
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitHillEdgeSpriteRun",
+        "EmitRoadShoulderStrip",
+        "FindHillBandLodClamped",
+        "ProjectHillProfile",
+        "ResolveHillBandShape"
+      ],
+      "reason": "The local GetMafLeaf prototype supplies the call signature before ResolveHillBandShape, with only dwEntry named."
+    },
+    {
+      "id": "HILLBANDS-11",
+      "kind": "declarations",
+      "before": "// FindHillBandLodClamped @ 0x0041d060 -- __fastcall(ECX = tile view, EDX = side),",
+      "text": [
+        "void __fastcall EmitHillMedianFace(struct TileView *, struct TileView *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitHillMedianFace",
+        "EmitHillSplitViews"
+      ],
+      "reason": "One prototype moved out of src: EmitHillMedianFace. EmitHillMedianFace leaves its parameters unnamed, as it did in src. This is the declaration the code below calls EmitHillMedianFace through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in EmitHillSplitViews and EmitHillMedianFace."
+    },
+    {
+      "id": "HILLBANDS-2",
+      "kind": "declarations",
+      "before": "// EmitRoadShoulderStrip @ 0x0041d260 -- __fastcall(ECX = tile view, EDX = side).",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "struct RenderNode *__fastcall ResolveHillBandShape(struct TileView *pView, int nSide, POINT *pCorners, int nSlot);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "void __fastcall BindRoadsideSprites(struct RoadTile *pTile, struct TileView *pView);"
+      ],
+      "count": 18,
+      "cost": 5,
+      "functions": [
+        "EmitHillSplitViews",
+        "EmitRoadShoulderStrip",
+        "ProjectHillProfile"
+      ],
+      "reason": "Five prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord, SetupTileView and BindRoadsideSprites from RENDERVIEW.H; ResolveHillBandShape from this file; nothing calls them here. The io.h, time.h and conio.h includes that sat between the hill functions only for their declarations are gone from src; nothing in this file uses them. Their 18 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 2 for this change."
+    },
+    {
+      "id": "HILLBANDS-3",
+      "kind": "declarations",
+      "before": "// EmitHillSplitViews @ 0x0041d500 -- __fastcall(ECX = render slot, EDX = mode),",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "EmitHillSplitViews",
+        "ProjectHillProfile"
+      ],
+      "reason": "Two prototypes repeated: SelectRoadLaneShape and WorldToScreenCoord from RENDERVIEW.H; nothing calls them here. The io.h, time.h and conio.h includes that sat between the hill functions only for their declarations are gone from src; nothing in this file uses them. Their 9 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 2 for this change."
+    },
+    {
+      "id": "HILLBANDS-1",
+      "kind": "declarations",
+      "before": "// ProjectHillProfile @ 0x0041d6d0 -- __fastcall(ECX = tile view), EAX = maximum Y.",
+      "text": [
+        "struct RenderNode *__fastcall ResolveHillBandShape(struct TileView *pView, int nSide, POINT *pCorners, int nSlot);",
+        "char __fastcall IsQuadOnScreenX(struct TileView *pView, POINT *pQuad, char bReversed);",
+        "void *__fastcall GetMafGroupLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwGroup, DWORD dwLeaf);",
+        "void __fastcall BuildWorldRenderList(DWORD dwPosition, struct RenderSlot *pSlots, int nCount, int *pCamera, int nBranch);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);"
+      ],
+      "count": 19,
+      "cost": 5,
+      "functions": [
+        "ProjectHillProfile"
+      ],
+      "reason": "Five prototypes repeated ahead of ProjectHillProfile: ResolveHillBandShape and IsQuadOnScreenX from earlier in this file, and GetMafGroupLeaf, BuildWorldRenderList and SetupTileView from RENDERVIEW.H. Nothing here calls them. With HILLBANDS's code joined ahead of it, ProjectHillProfile sees a different declaration count; these 19 named parameters bring it to one at which it compiles as in retail."
+    }
+  ]
+}

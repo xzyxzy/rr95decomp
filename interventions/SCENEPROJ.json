@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "unit": "SCENEPROJ.C",
+  "interventions": [
+    {
+      "id": "SCENEPROJ-10",
+      "kind": "declarations",
+      "before": "#include \"RENDERVIEW.H\"",
+      "text": [
+        "void __fastcall InitializeHazardActorAnims(struct HazardActor *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitEdgeBlockQuads",
+        "EmitEdgeBlockSprites",
+        "EmitTileHazards",
+        "EmitTrackSpriteQuad"
+      ],
+      "reason": "One prototype moved out of HAZARDANIM.H, where it stood only for its count: InitializeHazardActorAnims. InitializeHazardActorAnims leaves its parameters unnamed, as it did in HAZARDANIM.H. Its one counted name keeps the code below at the count it had with it in HAZARDANIM.H. It goes in after the HAZARDANIM.H include."
+    },
+    {
+      "id": "SCENEPROJ-1",
+      "kind": "declarations",
+      "before": "// EmitTrackSpriteQuad @ 0x0044ba40 -- __fastcall(ECX = tile view, EDX = sprite state), stack = scale, x, y, position, clip.",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *pSprite, int nScale, int, int, DWORD, char);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "EmitEdgeBlockQuads",
+        "EmitEdgeBlockSprites",
+        "EmitTrackSpriteQuad"
+      ],
+      "reason": "Name only the first three parameters of EmitTrackSpriteQuad immediately before its definition. The edge emitters depend on that prototype as well."
+    },
+    {
+      "id": "SCENEPROJ-2",
+      "kind": "declarations",
+      "before": "#include \"ANIMREC.H\"",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall ProjectScenerySprite(struct TileView *pView, struct SceneryList *pList, int nIndex, char bResolved);",
+        "char __fastcall ResolveAnimVariantSet(AnimChunkPair *pChunks, const int *pId, AnimFrame *pFrame);",
+        "DWORD __fastcall GetAnimFrameFlags(AnimChunkPair *pChunks, int nIndex, int nFrame);"
+      ],
+      "count": 23,
+      "cost": 6,
+      "functions": [
+        "EmitEdgeBlockQuads",
+        "EmitEdgeBlockSprites",
+        "EmitTileHazards",
+        "EmitTrackSpriteQuad",
+        "ProjectScenerySprite"
+      ],
+      "reason": "Six prototypes repeated: SelectRoadLaneShape and WorldToScreenCoord from RENDERVIEW.H; ResolveAnimFrameCel, ResolveAnimVariantSet and GetAnimFrameFlags from ANIMLOOK.H; ProjectScenerySprite from this file; nothing calls them here. The five render prototypes now name every parameter as their definitions do, more counted names ahead of the code than the stand-ins had, and records can only add. Their 23 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 4 for this change."
+    },
+    {
+      "id": "SCENEPROJ-3",
+      "kind": "declarations",
+      "before": "// EmitTileHazards @ 0x0044b980 -- __fastcall(ECX = tile view, EDX = type mask), stack = minimum, limit, RET 8.",
+      "text": [
+        "void __fastcall TickAnimSequenceState(AnimChannel *pChannel);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitEdgeBlockQuads",
+        "EmitEdgeBlockSprites",
+        "EmitTileHazards",
+        "EmitTrackSpriteQuad"
+      ],
+      "reason": "One prototype repeated: TickAnimSequenceState from ANIMCHAN.H; nothing calls it here. The five render prototypes now name every parameter as their definitions do, more counted names ahead of the code than the stand-ins had, and records can only add. Its one named parameter carries the count on to the next point where the code below compiles as in retail. Record 2 of 4 for this change. Since HAZARDANIM.H names GetMafLeaf's third parameter, one more counted name ahead of this anchor, the record counts one fewer than it did."
+    },
+    {
+      "id": "SCENEPROJ-4",
+      "kind": "declarations",
+      "before": "// EmitTrackSpriteQuad @ 0x0044ba40 -- __fastcall(ECX = tile view, EDX = sprite state), stack = scale, x, y, position, clip.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall ProjectScenerySprite(struct TileView *pView, struct SceneryList *pList, int nIndex, char bResolved);",
+        "void __fastcall RotateNodeQuadByAngle(struct RenderNode *pNode, int *pSpan, POINT *pAnchor, int nAngle);",
+        "char __fastcall ResolveAnimVariantSet(AnimChunkPair *pChunks, const int *pId, AnimFrame *pFrame);",
+        "DWORD __fastcall GetAnimFrameFlags(AnimChunkPair *pChunks, int nIndex, int nFrame);",
+        "int __fastcall FindAnimEntryById(AnimChunkPair *pChunks, int nId, int nStart);"
+      ],
+      "count": 30,
+      "cost": 8,
+      "functions": [
+        "EmitEdgeBlockQuads",
+        "EmitTrackSpriteQuad"
+      ],
+      "reason": "Eight prototypes repeated: SelectRoadLaneShape and WorldToScreenCoord from RENDERVIEW.H; ResolveAnimFrameCel, ResolveAnimVariantSet, GetAnimFrameFlags and FindAnimEntryById from ANIMLOOK.H; ProjectScenerySprite and RotateNodeQuadByAngle from this file; nothing calls them here. The five render prototypes now name every parameter as their definitions do, more counted names ahead of the code than the stand-ins had, and records can only add. Their 30 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 4 for this change."
+    },
+    {
+      "id": "SCENEPROJ-5",
+      "kind": "declarations",
+      "before": "// EmitEdgeBlockQuads @ 0x0044bd40 -- __fastcall(ECX = edge block).",
+      "text": [
+        "struct RenderNode *__fastcall PushScaledSpriteNode(struct RenderNode *pTemplate, int *pSpan);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "EmitEdgeBlockQuads",
+        "EmitEdgeBlockSprites"
+      ],
+      "reason": "One prototype repeated: PushScaledSpriteNode from this file; nothing calls it here. The five render prototypes now name every parameter as their definitions do, more counted names ahead of the code than the stand-ins had, and records can only add. Its 2 named parameters carry the count on to the next point where the code below compiles as in retail. Record 4 of 4 for this change."
+    }
+  ]
+}

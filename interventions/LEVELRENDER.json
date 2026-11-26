@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "unit": "LEVELRENDER.C",
+  "interventions": [
+    {
+      "id": "LEVELRENDER-1",
+      "kind": "declarations",
+      "before": "int __fastcall ComputeVectorAngle(int, int);",
+      "text": [
+        "void __fastcall DispatchRoadsideByTileType(struct TileView *, int);",
+        "void __fastcall EmitForkInnerSides(struct RenderSlot *);"
+      ],
+      "count": 2,
+      "cost": 2,
+      "functions": [
+        "DrawSlotRoad"
+      ],
+      "reason": "Two prototypes moved out of src, where they stood only for their count: DispatchRoadsideByTileType and EmitForkInnerSides. DispatchRoadsideByTileType and EmitForkInnerSides leave their parameters unnamed, as they did in src. Their two counted names keep the code below at the count it had with them in src."
+    }
+  ]
+}

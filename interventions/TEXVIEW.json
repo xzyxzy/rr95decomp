@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "unit": "TEXVIEW.C",
+  "interventions": [
+    {
+      "id": "TEXVIEW-H2-1",
+      "kind": "declarations",
+      "before": "#include \"TEXTAB.H\"",
+      "text": [
+        "extern BYTE g_abQuadEdgeNextCorner[12];"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "InterpolateTextureEdge"
+      ],
+      "reason": "InterpolateTextureEdge needs the corner table declaration from POLYGON.H before TEXTAB.H."
+    },
+    {
+      "id": "TEXVIEW-2",
+      "kind": "declarations",
+      "before": "#include \"DYNFRAME.H\"",
+      "text": [
+        "void __fastcall DrawTextureSpans(int nStartY, int nEndY);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "DrawTextureSpans",
+        "DrawTexturedQuad",
+        "InterpolateTextureEdge"
+      ],
+      "reason": "DrawTextureSpans's prototype repeated from TEXTURE.H; DrawTexturedQuad calls it. It takes the place of an #include <conio.h> that sat here with the comment \"Included on purpose\": nothing from conio.h is used, and its declarations only kept DrawTexturedQuad and InterpolateTextureEdge on retail's registers. Its two named parameters do the same, with TEXVIEW-1 after them. Without both TEXVIEW records, DrawTexturedQuad and InterpolateTextureEdge compile differently; without this one alone, DrawTextureSpans does as well as those two."
+    },
+    {
+      "id": "TEXVIEW-1",
+      "kind": "declarations",
+      "before": "enum TextureEdgeChoice {",
+      "text": [
+        "void __fastcall InterpolateTextureEdge(TextureRow *pRows, int nFirst, int nLast, int nStartY, int nEndY);",
+        "int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd);",
+        "void __fastcall FillBuffer(int nCount, BYTE bColor, BYTE *pDestination);",
+        "BYTE __fastcall ClipPolygonEdges(int *pPoints, DWORD dwFlags);",
+        "void __fastcall FillFlatColorQuad(int *pPoints, BYTE bColor);"
+      ],
+      "count": 16,
+      "cost": 5,
+      "functions": [
+        "DrawTexturedQuad"
+      ],
+      "reason": "Five prototypes repeated, nothing calls them here: four from this unit's polygon and texture headers (InterpolateTextureEdge, FillBuffer, ClipPolygonEdges, FillFlatColorQuad) and the game's own WinMain from the period winbase.h, the only fifth that fits. TEXTURE_RIGHT_EDGE is now the enum constant it reads as, one more counted name ahead of DrawTexturedQuad; these 16 named parameters carry the count on to the next point where DrawTexturedQuad's operands sort as in retail (17 symbols later)."
+    }
+  ]
+}

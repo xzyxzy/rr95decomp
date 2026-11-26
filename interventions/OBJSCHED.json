@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "unit": "OBJSCHED.C",
+  "interventions": [
+    {
+      "id": "OBJSCHED-13",
+      "kind": "declarations",
+      "before": "#include \"CAMERAFRAME.H\"",
+      "text": [
+        "void __fastcall HandleTileHazardCollision(struct Entity *, struct TileHazard *, struct CollisionBox *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CalculateRaceStandings",
+        "DrawViewEntitiesInRange",
+        "FindNearestRacers",
+        "SortEntities"
+      ],
+      "reason": "One prototype moved out of RACECOLL.H, where it stood only for its count: HandleTileHazardCollision. HandleTileHazardCollision leaves its parameters unnamed, as it did in RACECOLL.H. Its one counted name keeps the code below at the count it had with it in RACECOLL.H. It goes in after the RACECOLL.H include."
+    },
+    {
+      "id": "OBJSCHED-2",
+      "kind": "declarations",
+      "before": "#include \"CAMERAFRAME.H\"",
+      "text": [
+        "void __fastcall ResolveCollision(struct Entity *pEntity, struct Entity *pOther);",
+        "void __fastcall CollideWithFixedObstacle(struct Entity *pEntity, int nLane, struct CollisionBox *pBounds);"
+      ],
+      "count": 5,
+      "cost": 2,
+      "functions": [
+        "CalculateRaceStandings",
+        "DrawViewEntitiesInRange",
+        "FindNearestRacers",
+        "ProcessActiveEntities",
+        "SortEntities",
+        "UpdateEntity"
+      ],
+      "reason": "Two prototypes repeated from RACECOLL.H, which this file includes just above: ResolveCollision and CollideWithFixedObstacle. Nothing calls them here; a repeated prototype counts only its named parameters, five in all. RACECOLL.H now declares CollideWithFixedObstacle and HandleTileHazardCollision once, for every unit, with their real CollisionBox and TileHazard record pointers and unnamed parameters, where it used to give units that did not define RR_COLLISION_RECORDS an integer- and byte-pointer form with named parameters. The five names bring the count ahead of this file's code to one at which it compiles as in retail."
+    },
+    {
+      "id": "OBJSCHED-1",
+      "kind": "declarations",
+      "before": "int __fastcall GetSurfaceHeightAtOffset(struct RoadTile *pTile, int nLane, int nZ); // 0x00439b10",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "DrawViewEntitiesInRange"
+      ],
+      "reason": "Two prototypes repeated: SelectRoadLaneShape from RENDERVIEW.H and InsertSortedListNode from OBJPOOL.H; nothing calls them here. The spawn record types and AllocateEntity's prototype now sit just above CreateEntity, their first reader, instead of above DrawViewEntitiesInRange for the count, and DispatchTileSpriteList's prototype names its three parameters, so SetNetworkDirtyFlag's repeat, with three named parameters, is no longer in this record. Their 9 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "OBJSCHED-3",
+      "kind": "declarations",
+      "before": "// CalculateRaceStandings @ 0x00437990 -- __fastcall(ECX = g_dwFrameCounter).",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 12,
+      "cost": 3,
+      "functions": [
+        "CalculateRaceStandings",
+        "DrawViewEntitiesInRange",
+        "FindNearestRacers",
+        "ReleaseDeadEntities",
+        "SortEntities",
+        "UpdateEntity"
+      ],
+      "reason": "Three prototypes repeated: SelectRoadLaneShape from RENDERVIEW.H; InsertSortedListNode from OBJPOOL.H; SetNetworkDirtyFlag from RACEWIRE.H; nothing calls them here. TILENODE.H is now included at the top with the other headers instead of halfway down. Their 12 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 5 for this change."
+    },
+    {
+      "id": "OBJSCHED-4",
+      "kind": "declarations",
+      "before": "// ReleaseDeadEntities @ 0x00437df0 -- __cdecl; ProcessActiveEntities calls when marked.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall RecordRaceResult(int nRacer, const char *pszName, int nResult, DWORD dwTime, char bLocal);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "ObjList *__fastcall CreateObjectPool(int nNodeSize, int nCount, ObjList *pList);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);",
+        "void __fastcall BroadcastNetworkDirty(BYTE bTag, BYTE bRacer);",
+        "void __fastcall SpawnCopRacer(BYTE *pTrack, DWORD dwAnnouncement);",
+        "void __fastcall LinkListNodeBefore(ObjNode *pAt, ObjNode *pNode);",
+        "void __fastcall AppendListNode(ObjList *pList, ObjNode *pNode);",
+        "void __fastcall ResolveCollision(struct Entity *pEntity, struct Entity *pOther);",
+        "void __fastcall BindRoadsideSprites(struct RoadTile *pTile, struct TileView *pView);",
+        "void __fastcall RecordRacerFinish(struct Rider *pRider, DWORD dwFrame);",
+        "char __fastcall IsNetworkClientRacing(int nClient);",
+        "void __fastcall ReleaseClientRacerAssignments(int nClient);",
+        "void __fastcall ReleaseCopOwnership(int nClient);",
+        "void __fastcall DeactivateNetworkRacer(int nClient);",
+        "void __fastcall SetCopReleasePending(BYTE bMode);",
+        "struct Racer *__fastcall FindRacerById(int nRacer);",
+        "void __fastcall UpdateRacerMovement(struct Entity *pEntity);",
+        "void __fastcall UpdateRacerPhysicsFrame(struct Rider *pRider);",
+        "struct TileNode *__fastcall SearchTrackSegmentTree(struct TileNode *, int nId);",
+        "void __fastcall UpdateRacerStateMachine(struct Rider *pRider);",
+        "void __fastcall UpdateRemoteRider(struct Rider *pRider);",
+        "void __fastcall UpdateRiderPoseAnimation(struct Racer *pBike);",
+        "void __fastcall MarkRacerFinished(struct Rider *pRider);",
+        "void __fastcall UpdateRacerSteering(struct Racer *pBike);",
+        "void __fastcall UpdateRacerGear(struct Racer *pBike);"
+      ],
+      "count": 61,
+      "cost": 31,
+      "functions": [
+        "DrawViewEntitiesInRange",
+        "FindNearestRacers",
+        "ReleaseDeadEntities",
+        "SortEntities",
+        "UpdateEntity"
+      ],
+      "reason": "31 prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord, SetupTileView and BindRoadsideSprites from RENDERVIEW.H; RecordRaceResult and RecordRacerFinish from this file; InsertSortedListNode, CreateObjectPool, LinkListNodeBefore and AppendListNode from OBJPOOL.H; SetNetworkDirtyFlag, ReleaseRacerOwnership, BroadcastNetworkDirty, IsNetworkClientRacing, ReleaseClientRacerAssignments, ReleaseCopOwnership, DeactivateNetworkRacer, SetCopReleasePending and FindRacerById from RACEWIRE.H; FindNextTrackSegment, SpawnCopRacer, UpdateRacerMovement, UpdateRacerPhysicsFrame, SearchTrackSegmentTree, UpdateRacerStateMachine, UpdateRemoteRider, UpdateRiderPoseAnimation, MarkRacerFinished, UpdateRacerSteering and UpdateRacerGear from RACERFLOW.H; ResolveCollision from RACECOLL.H; nothing calls them here. TILENODE.H is now included at the top with the other headers instead of halfway down. Their 61 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 5 for this change."
+    },
+    {
+      "id": "OBJSCHED-5",
+      "kind": "declarations",
+      "before": "// ProcessActiveEntities @ 0x00438170 -- __fastcall(ECX = band-scheduling flag).",
+      "text": [
+        "void __fastcall RecordRacerFinish(struct Rider *pRider, DWORD dwFrame);",
+        "int __fastcall UpdateRacerFinishDistance(struct Rider *pRacer);"
+      ],
+      "count": 3,
+      "cost": 2,
+      "functions": [
+        "DrawViewEntitiesInRange",
+        "FindNearestRacers",
+        "ProcessActiveEntities",
+        "SortEntities"
+      ],
+      "reason": "Two prototypes repeated: RecordRacerFinish and UpdateRacerFinishDistance from this file; nothing calls them here. TILENODE.H is now included at the top with the other headers instead of halfway down. Their 3 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 5 for this change."
+    },
+    {
+      "id": "OBJSCHED-6",
+      "kind": "declarations",
+      "before": "// FindNearestRacers @ 0x00438550 -- __cdecl; UpdateRenderList's final operation.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "DrawViewEntitiesInRange",
+        "FindNearestRacers"
+      ],
+      "reason": "Two prototypes repeated: SelectRoadLaneShape from RENDERVIEW.H; InsertSortedListNode from OBJPOOL.H; nothing calls them here. TILENODE.H is now included at the top with the other headers instead of halfway down. Their 9 named parameters carry the count on to the next point where the code below compiles as in retail. Record 4 of 5 for this change."
+    },
+    {
+      "id": "OBJSCHED-7",
+      "kind": "declarations",
+      "before": "// DrawViewEntitiesInRange @ 0x00438610 -- __fastcall(ECX = view, EDX = min position), max position on stack, RET 4.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall RecordRaceResult(int nRacer, const char *pszName, int nResult, DWORD dwTime, char bLocal);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall EmitTileHazards(struct TileView *pView, DWORD dwKinds, int nMinPos, int nMaxPos);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "ObjList *__fastcall CreateObjectPool(int nNodeSize, int nCount, ObjList *pList);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "int __fastcall GetSurfaceHeightAtOffset(struct RoadTile *pTile, int nLane, int nZ);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);",
+        "void __fastcall BroadcastNetworkDirty(BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 41,
+      "cost": 12,
+      "functions": [
+        "DrawViewEntitiesInRange"
+      ],
+      "reason": "Twelve prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord and SetupTileView from RENDERVIEW.H; RecordRaceResult, EmitTileHazards and GetSurfaceHeightAtOffset from this file; InsertSortedListNode and CreateObjectPool from OBJPOOL.H; SetNetworkDirtyFlag, ReleaseRacerOwnership and BroadcastNetworkDirty from RACEWIRE.H; FindNextTrackSegment from RACERFLOW.H; nothing calls them here. TILENODE.H is now included at the top with the other headers instead of halfway down. Their 41 named parameters carry the count on to the next point where the code below compiles as in retail. Record 5 of 5 for this change."
+    }
+  ]
+}

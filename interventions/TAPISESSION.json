@@ -1,0 +1,407 @@
+{
+  "format": 1,
+  "unit": "TAPISESSION.C",
+  "interventions": [
+    {
+      "id": "TAPISESSION-1",
+      "kind": "symbol-order",
+      "before": "#include <windows.h>",
+      "text": [
+        "int ConfirmDialPrompt(void);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "AllocOrClearLocalBuffer",
+        "RunMessageLoop"
+      ],
+      "reason": "Declare ConfirmDialPrompt before windows.h, not just before InitializeTelephony. Its earlier position preserves the numbering of Win32 calls without adding another name overall."
+    },
+    {
+      "id": "TAPISESSION-2",
+      "kind": "declarations",
+      "before": "#include <tapi.h>",
+      "text": [
+        "WINBASEAPI BOOL WINAPI CreateProcessA(LPCSTR lpApplicationName, LPSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCSTR lpCurrentDirectory, LPSTARTUPINFOA lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation);",
+        "WINUSERAPI LRESULT WINAPI SendMessageA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);",
+        "WINUSERAPI BOOL WINAPI PostMessageA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);"
+      ],
+      "count": 18,
+      "cost": 3,
+      "functions": [
+        "DialPhoneNumber",
+        "InitializeTapiLine",
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkDialogState",
+        "WaitForLineCallback"
+      ],
+      "reason": "Three prototypes repeated from the period winbase.h and winuser.h, written as those headers declare them: CreateProcessA, which LaunchModemControlPanel calls, and SendMessageA and PostMessageA, which the dialog and teardown code call. No project declaration can stand here, ahead of tapi.h and the project headers. Their 18 named parameters give tapi.h's declarations, and everything after them, the numbers TAPISET.C's functions saw on their own."
+    },
+    {
+      "id": "TAPISESSION-3",
+      "kind": "declarations",
+      "before": "#include \"PHONEBOOK.H\"",
+      "text": [
+        "LONG WINAPI lineOpen(HLINEAPP hLineApp, DWORD dwDeviceID, LPHLINE lphLine, DWORD dwAPIVersion, DWORD dwExtVersion, DWORD dwCallbackInstance, DWORD dwPrivileges, DWORD dwMediaModes, LPLINECALLPARAMS const lpCallParams);",
+        "LONG WINAPI lineDrop(HCALL hCall, LPCSTR lpsUserUserInfo, DWORD dwSize);",
+        "LONG WINAPI lineShutdown(HLINEAPP hLineApp);"
+      ],
+      "count": 13,
+      "cost": 3,
+      "functions": [
+        "DialPhoneNumber",
+        "InitializeTapiLine",
+        "NetworkDialogProc",
+        "ProcessNetworkCallback",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "SetNetworkDialogState"
+      ],
+      "reason": "Three prototypes repeated from the period tapi.h: lineOpen, lineDrop and lineShutdown, which this file calls. No project declaration can stand here, ahead of the project headers. Their 13 named parameters give PHONEBOOK.H's declarations the numbers TAPISET.C's functions saw on their own."
+    },
+    {
+      "id": "TAPISESSION-4",
+      "kind": "declarations",
+      "before": "#include \"TAPIUI.H\"",
+      "text": [
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "LRESULT __fastcall CreatePhonebookEntry(HWND hWnd, PhonebookRecord *pEntry, char bPersist);",
+        "void __fastcall UpdateRedialFields(HWND hWnd, const PhonebookRecord *pEntry);",
+        "void __fastcall EnablePhonebookControls(HWND hWnd, BYTE bEnabled);",
+        "void __fastcall DeletePhonebookEntry(HWND hWnd, const char *pszName);",
+        "PhonebookNode *__fastcall FindPhonebookEntry(const char *pszName);",
+        "void __fastcall SavePhonebookEntry(const char *pszName);",
+        "void __fastcall LoadPhonebookRegistry(HWND hWnd);",
+        "void __fastcall TranslatePhoneNumber(HWND hWnd);"
+      ],
+      "count": 17,
+      "cost": 9,
+      "functions": [
+        "DialPhoneNumber",
+        "InitializeTapiLine",
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "SetNetworkDialogState",
+        "WaitForLineCallback"
+      ],
+      "reason": "Nine prototypes repeated from PHONEBOOK.H, included just above: PhonebookDialogProc, CreatePhonebookEntry, UpdateRedialFields, EnablePhonebookControls, DeletePhonebookEntry, FindPhonebookEntry, SavePhonebookEntry, LoadPhonebookRegistry and TranslatePhoneNumber; nothing calls them here. Their 17 named parameters give the declarations of TAPIUI.H and the headers it includes the numbers TAPISET.C's functions saw on their own."
+    },
+    {
+      "id": "TAPISESSION-5",
+      "kind": "declarations",
+      "before": "#include \"TAPICALL.H\"",
+      "text": [
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);",
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);",
+        "void __fastcall PopulateCountryList(HWND hWnd, DWORD dwCountry);"
+      ],
+      "count": 15,
+      "cost": 4,
+      "functions": [
+        "DialPhoneNumber",
+        "InitializeTapiLine",
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "SetNetworkDialogState",
+        "WaitForLineCallback"
+      ],
+      "reason": "Four prototypes repeated from the headers TAPIUI.H brings in: GetLineAddressCaps from TAPIQUERY.H, NetworkDialogProc from TAPIUI.H, and EnumerateLocations and PopulateCountryList from PHONEFMT.H; nothing calls them here. Their 15 named parameters give TAPICALL.H's declarations the numbers TAPISET.C's functions saw on their own."
+    },
+    {
+      "id": "TAPISESSION-6",
+      "kind": "declarations",
+      "before": "extern int g_nLineShutdownBusy;",
+      "text": [
+        "PhonebookNode *__fastcall FindPhonebookEntry(const char *pszName);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DialPhoneNumber",
+        "NetworkDialogProc",
+        "ProcessNetworkCallback",
+        "SetNetworkDialogState"
+      ],
+      "reason": "One prototype repeated: FindPhonebookEntry from PHONEBOOK.H; nothing calls it here. Its one named parameter is the count TAPIUI.H gave this point before it stopped declaring the unread TAPI_DEVICE_GROUP. This was TAPISESSION-2, unchanged."
+    },
+    {
+      "id": "TAPISESSION-7",
+      "kind": "declarations",
+      "before": "#include \"TAPIDIAL.H\"",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall HandleNetworkEvent(HCALL hCall, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwMode, DWORD dwPrivilege);",
+        "void __fastcall SetNetworkCompleteFlag(DWORD, DWORD, DWORD dwInstance, int nRequest, int nResult, DWORD dwUnused);",
+        "void __fastcall UpdateNetworkProgress(DWORD, DWORD, DWORD dwInstance, DWORD dwDevice, DWORD dwUnused2, DWORD dwUnused3);"
+      ],
+      "count": 20,
+      "cost": 4,
+      "functions": [
+        "DialPhoneNumber",
+        "InitializeTapiLine",
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "SetNetworkDialogState",
+        "WaitForLineCallback"
+      ],
+      "reason": "Four prototypes repeated from TAPICALL.H: TapiLineCallback, HandleNetworkEvent, SetNetworkCompleteFlag and UpdateNetworkProgress; nothing calls them here. Their 20 named parameters give TAPIDIAL.H's declarations the numbers TAPISET.C's functions saw on their own."
+    },
+    {
+      "id": "TAPISESSION-8",
+      "kind": "declarations",
+      "before": "// InitializeTapiLine @ 0x00410780 -- __fastcall(ECX = unused zero).",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall HandleNetworkEvent(HCALL hCall, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwMode, DWORD dwPrivilege);",
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);",
+        "void __fastcall SetNetworkCompleteFlag(DWORD, DWORD, DWORD dwInstance, int nRequest, int nResult, DWORD dwUnused);",
+        "void __fastcall UpdateNetworkProgress(DWORD, DWORD, DWORD dwInstance, DWORD dwDevice, DWORD dwUnused2, DWORD dwUnused3);",
+        "void __fastcall PopulateCountryList(HWND hWnd, DWORD dwCountry);"
+      ],
+      "count": 39,
+      "cost": 8,
+      "functions": [
+        "AllocOrClearLocalBuffer",
+        "DialPhoneNumber",
+        "GetLineAddressCaps",
+        "GetLineAddressStatus",
+        "InitializeTapiLine",
+        "NetworkDialogProc",
+        "ProcessNetworkCallback",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "SetNetworkDialogState",
+        "UpdateNetworkProgress"
+      ],
+      "reason": "Eight prototypes repeated: TapiLineCallback, CloseNetworkConnection, ProcessNetworkCallback, HandleNetworkEvent, SetNetworkCompleteFlag and UpdateNetworkProgress from TAPICALL.H, GetLineAddressCaps from TAPIQUERY.H and PopulateCountryList from PHONEFMT.H; nothing calls them here. Their 39 named parameters keep InitializeTapiLine on retail's registers under the records above and carry the count on to TAPISET.C's code; no other count from 0 to 72 here does both. It replaces the earlier TAPISESSION-1, which held InitializeTapiLine's prototype and three of these."
+    },
+    {
+      "id": "TAPISESSION-9",
+      "kind": "declarations",
+      "before": "// Needed to compile, and its declarations keep SetNetworkDialogState on retail's registers.",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall HandleNetworkEvent(HCALL hCall, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwMode, DWORD dwPrivilege);",
+        "void __fastcall SetNetworkCompleteFlag(DWORD, DWORD, DWORD dwInstance, int nRequest, int nResult, DWORD dwUnused);",
+        "void __fastcall PopulateCountryList(HWND hWnd, DWORD dwCountry);"
+      ],
+      "count": 30,
+      "cost": 6,
+      "functions": [
+        "DialPhoneNumber",
+        "SetNetworkCompleteFlag"
+      ],
+      "reason": "Six prototypes repeated where TAPISET.C's code begins: TapiLineCallback, CloseNetworkConnection, ProcessNetworkCallback, HandleNetworkEvent and SetNetworkCompleteFlag from TAPICALL.H, and PopulateCountryList from PHONEFMT.H; nothing calls them here. Their 30 named parameters give that code the numbering of its locals and its own functions that it had on its own."
+    },
+    {
+      "id": "TAPISESSION-10",
+      "kind": "declarations",
+      "before": "#include <stdio.h>",
+      "text": [
+        "BOOL WINAPI GetSystemPowerStatus(LPSYSTEM_POWER_STATUS lpSystemPowerStatus);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DialPhoneNumber",
+        "NetworkDialogProc",
+        "ProcessNetworkCallback",
+        "SetNetworkDialogState"
+      ],
+      "reason": "One prototype repeated: GetSystemPowerStatus from the period winbase.h; nothing calls it here. Its one named parameter is the count TAPIUI.H gave this point before it stopped declaring the unread TAPI_DEVICE_GROUP. This was TAPISET-5, unchanged."
+    },
+    {
+      "id": "TAPISESSION-11",
+      "kind": "declarations",
+      "before": "// ClearGlobalNetworkState @ 0x004108e0 -- __cdecl; select direct-port controls.",
+      "text": [
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);",
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);",
+        "LPLINETRANSLATEOUTPUT __fastcall TranslateAddress(LPLINETRANSLATEOUTPUT pOutput, DWORD dwDevice, DWORD dwVersion, const char *pszAddress);",
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);"
+      ],
+      "count": 21,
+      "cost": 5,
+      "functions": [
+        "DialPhoneNumber",
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "SetNetworkDialogState",
+        "WaitForLineCallback"
+      ],
+      "reason": "Five prototypes repeated: GetLineAddressCaps from TAPIQUERY.H; PhonebookDialogProc from PHONEBOOK.H; EnumerateLocations and TranslateAddress from PHONEFMT.H; NetworkDialogProc from TAPIUI.H; nothing calls them here. Their 21 named parameters carry the count from where stdio.h stood before it moved up with the other headers. This was TAPISET-6, unchanged."
+    },
+    {
+      "id": "TAPISESSION-12",
+      "kind": "declarations",
+      "before": "// HandleNetworkDialogInit @ 0x00410a10 -- __cdecl; select modem controls and retain",
+      "text": [
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);",
+        "void __fastcall PopulateCountryList(HWND hWnd, DWORD dwCountry);"
+      ],
+      "count": 10,
+      "cost": 3,
+      "functions": [
+        "GetLineAddressStatus",
+        "NetworkDialogProc",
+        "ProcessNetworkCallback",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "UpdateNetworkProgress",
+        "WaitForLineCallback"
+      ],
+      "reason": "Three prototypes repeated: NetworkDialogProc from TAPIUI.H, and EnumerateLocations and PopulateCountryList from PHONEFMT.H; nothing calls them here. Their ten named parameters stand in for LINELOOP.C's and TAPIDIALOG.C's repeated includes and externs that their joins removed. This was TAPISET-1, unchanged."
+    },
+    {
+      "id": "TAPISESSION-13",
+      "kind": "declarations",
+      "before": "// DialPhoneNumber @ 0x00410ba0 -- __fastcall(ECX = device caps, EDX = dial string),",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall SetNetworkDialogState(BYTE bEnabled);"
+      ],
+      "count": 19,
+      "cost": 4,
+      "functions": [
+        "DialPhoneNumber",
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "WaitForLineCallback"
+      ],
+      "reason": "Four prototypes repeated: TapiLineCallback, CloseNetworkConnection and ProcessNetworkCallback from TAPICALL.H, and SetNetworkDialogState from TAPIUI.H; nothing calls them here. The first three were TAPISET-2, which made DialPhoneNumber compile as it did in TAPIDIAL.C; SetNetworkDialogState's one named parameter brings the count to 19, which keeps it there in this file."
+    },
+    {
+      "id": "TAPISESSION-14",
+      "kind": "declarations",
+      "before": "extern int g_nLineReplyWaitDone;",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall SetNetworkDialogState(BYTE bEnabled);"
+      ],
+      "count": 19,
+      "cost": 4,
+      "functions": [
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag",
+        "WaitForLineCallback"
+      ],
+      "reason": "Four prototypes repeated ahead of the extern that opens LINELOOP.C's code: TapiLineCallback, CloseNetworkConnection and ProcessNetworkCallback from TAPICALL.H, and SetNetworkDialogState from TAPIUI.H; nothing calls them here. Their 19 named parameters stand in for the repeated includes and externs that join removed. This was TAPISET-3, unchanged."
+    },
+    {
+      "id": "TAPISESSION-15",
+      "kind": "declarations",
+      "before": "// WaitForLineCallback @ 0x00410fa0 -- __fastcall(ECX = asynchronous request ID).",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);"
+      ],
+      "count": 14,
+      "cost": 3,
+      "functions": [
+        "NetworkDialogProc",
+        "RunMessageLoop",
+        "SetNetworkCompleteFlag"
+      ],
+      "reason": "Three prototypes repeated ahead of WaitForLineCallback: TapiLineCallback from TAPICALL.H, NetworkDialogProc from TAPIUI.H and EnumerateLocations from PHONEFMT.H; nothing calls them here. Their 14 named parameters give the line loop and the callbacks after it the count they had in LINELOOP.C and TAPIDIALOG.C. This was TAPISET-4, unchanged."
+    },
+    {
+      "id": "TAPISESSION-16",
+      "kind": "declarations",
+      "before": "extern int g_nCallStateWaitDone;",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall HandleNetworkEvent(HCALL hCall, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwMode, DWORD dwPrivilege);",
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);",
+        "void __fastcall SetNetworkCompleteFlag(DWORD, DWORD, DWORD dwInstance, int nRequest, int nResult, DWORD dwUnused);",
+        "void __fastcall UpdateNetworkProgress(DWORD, DWORD, DWORD dwInstance, DWORD dwDevice, DWORD dwUnused2, DWORD dwUnused3);",
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);",
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "DWORD *__fastcall AllocOrClearLocalBuffer(DWORD *pBuffer, DWORD dwSize, const char *pszContext);"
+      ],
+      "count": 52,
+      "cost": 11,
+      "functions": [
+        "NetworkDialogProc",
+        "RunMessageLoop"
+      ],
+      "reason": "Eleven prototypes repeated ahead of the extern RunMessageLoop reads: TapiLineCallback, CloseNetworkConnection, ProcessNetworkCallback, HandleNetworkEvent, SetNetworkCompleteFlag and UpdateNetworkProgress from TAPICALL.H; GetLineAddressCaps and AllocOrClearLocalBuffer from TAPIQUERY.H; NetworkDialogProc from TAPIUI.H; EnumerateLocations from PHONEFMT.H; PhonebookDialogProc from PHONEBOOK.H; nothing calls them here. Their 52 named parameters put RunMessageLoop on retail's registers: measured, no smaller count here does it, alone or split with RunMessageLoop's comment."
+    },
+    {
+      "id": "TAPISESSION-17",
+      "kind": "declarations",
+      "before": "// SetNetworkCompleteFlag @ 0x00411280 -- retail __thiscall(ECX = device), RET 16.",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);",
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);",
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);",
+        "LPLINETRANSLATEOUTPUT __fastcall TranslateAddress(LPLINETRANSLATEOUTPUT pOutput, DWORD dwDevice, DWORD dwVersion, const char *pszAddress);",
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall SetNetworkCompleteFlag(DWORD, DWORD, DWORD dwInstance, int nRequest, int nResult, DWORD dwUnused);"
+      ],
+      "count": 43,
+      "cost": 9,
+      "functions": [
+        "GetLineAddressStatus",
+        "NetworkDialogProc",
+        "ProcessNetworkCallback",
+        "SetNetworkCompleteFlag",
+        "UpdateNetworkProgress"
+      ],
+      "reason": "Nine prototypes repeated: TapiLineCallback, CloseNetworkConnection, ProcessNetworkCallback and SetNetworkCompleteFlag from TAPICALL.H; GetLineAddressCaps from TAPIQUERY.H; PhonebookDialogProc from PHONEBOOK.H; EnumerateLocations and TranslateAddress from PHONEFMT.H; NetworkDialogProc from TAPIUI.H; nothing calls them here. Their 43 named parameters carry the count from where stdio.h stood before it moved up with the other headers. This was TAPISET-7, unchanged."
+    },
+    {
+      "id": "TAPISESSION-18",
+      "kind": "declarations",
+      "before": "// PromptConfigureTelephony @ 0x004119c0 -- __cdecl; cancel suppresses the TAPI translation dialog.",
+      "text": [
+        "LRESULT __fastcall CreatePhonebookEntry(HWND hWnd, PhonebookRecord *pEntry, char bPersist);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "NetworkDialogProc"
+      ],
+      "reason": "One prototype repeated: CreatePhonebookEntry from PHONEBOOK.H; nothing calls it here. Its 3 named parameters are the count MENUINPUT.H gave this point before it stopped declaring six unread NAV_ constants. This was TAPISET-8, unchanged."
+    },
+    {
+      "id": "TAPISESSION-19",
+      "kind": "declarations",
+      "before": "// NetworkDialogProc @ 0x00411c60 -- __stdcall(HWND, UINT, WPARAM, LPARAM), RET 16.",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);"
+      ],
+      "count": 12,
+      "cost": 2,
+      "functions": [
+        "NetworkDialogProc"
+      ],
+      "reason": "Two prototypes repeated from TAPICALL.H: TapiLineCallback and CloseNetworkConnection; nothing calls them here. Their 12 named parameters ahead of NetworkDialogProc put it on retail's registers under the records above."
+    }
+  ]
+}

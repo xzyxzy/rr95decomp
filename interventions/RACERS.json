@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "unit": "RACERS.C",
+  "interventions": [
+    {
+      "id": "RACERS-1",
+      "kind": "declarations",
+      "before": "// Racer bike and rider templates handed to CreateBikeRiderPair; definitions follow the functions.",
+      "text": [
+        "ObjList *__fastcall CreateObjectPool(int nNodeSize, int nCount, ObjList *pList);",
+        "char __fastcall SetRiderAnimSequence(AnimChannel *pChannel, char bSeq);"
+      ],
+      "count": 5,
+      "cost": 2,
+      "functions": [
+        "InitializeRace",
+        "LoadBikeSpec"
+      ],
+      "reason": "Two prototypes repeated: CreateObjectPool from OBJPOOL.H; SetRiderAnimSequence from ANIMCHAN.H; nothing calls them here. MENUINPUT.H no longer declares the six NAV_ constants nothing reads. Their 5 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

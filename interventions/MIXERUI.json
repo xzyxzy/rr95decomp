@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "unit": "MIXERUI.C",
+  "interventions": [
+    {
+      "id": "MIXERUI-1",
+      "kind": "declarations",
+      "before": "#include \"MENU.H\"",
+      "text": [
+        "BOOL CALLBACK MixerDialogProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "BOOL __fastcall ProcessMixerDialog(HWND hWnd, int nControlId, HWND hControl, int nNotification);",
+        "BOOL __fastcall HandleMixerScroll(HWND hWnd, HWND hSlider, int nCode, LPARAM nPosition);",
+        "BOOL __fastcall SetupMixerDialog(HWND hWnd, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall UpdateMixerSlider(HWND hSlider, int nRow, LPARAM nPosition);",
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);"
+      ],
+      "count": 31,
+      "cost": 7,
+      "functions": [
+        "UpdateMixerSlider"
+      ],
+      "reason": "Seven prototypes repeated: MixerDialogProc, ProcessMixerDialog, HandleMixerScroll, SetupMixerDialog and UpdateMixerSlider from MIXERUI.H; recvfrom and WSAAsyncGetHostByAddr from the period winsock.h; nothing calls them here. MIXER_SWAP_SPEAKERS_CONTROL is now an enum constant beside the other mixer controls instead of a macro, one more counted name ahead of the code. Their 31 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

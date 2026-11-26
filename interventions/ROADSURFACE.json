@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "unit": "ROADSURFACE.C",
+  "interventions": [
+    {
+      "id": "ROADSURFACE-6",
+      "kind": "declarations",
+      "before": "void __fastcall EmitSplitRoadGeometry(struct RenderSlot *pSlot, int nMode, int nLean);",
+      "text": [
+        "void __fastcall EmitEdgeFacePair(struct TileView *, int, int);",
+        "void __fastcall EmitRoadEdgeTileRun(struct TileView *, int);"
+      ],
+      "count": 2,
+      "cost": 2,
+      "functions": [
+        "ClipSplitQuadToNearDepth",
+        "DispatchRoadsideByTileType",
+        "EmitSplitGapFill"
+      ],
+      "reason": "Two prototypes moved out of src, where they stood only for their count: EmitEdgeFacePair and EmitRoadEdgeTileRun. EmitEdgeFacePair and EmitRoadEdgeTileRun leave their parameters unnamed, as they did in src. Their two counted names keep the code below at the count it had with them in src."
+    },
+    {
+      "id": "ROADSURFACE-7",
+      "kind": "declarations",
+      "before": "void __fastcall EmitHillSplitViews(struct RenderSlot *pSlot, int nMode, int nLean);",
+      "text": [
+        "void __fastcall EmitCrossStreetSpriteRun(struct TileView *, int);",
+        "void __fastcall EmitBuildingFront(struct TileView *, int);",
+        "void __fastcall EmitRoadsideFlatQuad(struct TileView *, int);",
+        "void __fastcall EmitTunnelPortalQuads(struct TileView *);",
+        "void __fastcall EmitTunnelArchQuads(struct TileView *);",
+        "void __fastcall EmitRoadsideWallRun(struct TileView *, int);",
+        "void __fastcall EmitHillBands(struct TileView *, int, int);",
+        "void __fastcall EmitHillEdgeSpriteRun(struct TileView *, int);",
+        "void __fastcall EmitRoadShoulderStrip(struct TileView *, int);"
+      ],
+      "count": 9,
+      "cost": 9,
+      "functions": [
+        "ClipSplitQuadToNearDepth",
+        "DispatchRoadsideByTileType",
+        "EmitCrossStreetSurfaceRow"
+      ],
+      "reason": "Nine prototypes moved out of src: EmitCrossStreetSpriteRun, EmitBuildingFront, EmitRoadsideFlatQuad, EmitTunnelPortalQuads, EmitTunnelArchQuads, EmitRoadsideWallRun, EmitHillBands, EmitHillEdgeSpriteRun and EmitRoadShoulderStrip. EmitCrossStreetSpriteRun, EmitBuildingFront, EmitRoadsideFlatQuad, EmitTunnelPortalQuads, EmitTunnelArchQuads, EmitRoadsideWallRun, EmitHillBands, EmitHillEdgeSpriteRun and EmitRoadShoulderStrip leave their parameters unnamed, as they did in src. These are the declarations the code below calls EmitRoadsideFlatQuad, EmitTunnelPortalQuads and EmitHillBands through. Their nine counted names keep the code below at the count it had with them in src."
+    },
+    {
+      "id": "ROADSURFACE-8",
+      "kind": "declarations",
+      "before": "// RECORDS.H's value; including that header moves DispatchRoadsideByTileType.",
+      "text": [
+        "void __fastcall DispatchRoadsideByTileType(struct TileView *, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DispatchRoadsideByTileType",
+        "EmitForkInnerSides"
+      ],
+      "reason": "One prototype moved out of src: DispatchRoadsideByTileType. DispatchRoadsideByTileType leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in EmitForkInnerSides and DispatchRoadsideByTileType."
+    },
+    {
+      "id": "ROADSURFACE-1",
+      "kind": "declarations",
+      "before": "// EmitRoadSurface @ 0x0043c170 -- __fastcall(ECX = view).",
+      "text": [
+        "struct RenderNode *__fastcall PushHorizontalQuadNode(struct RenderNode *pTemplate, POINT *pCorners);",
+        "void __fastcall EmitSplitRoadGeometry(struct RenderSlot *pSlot, int nMode, int nLean);",
+        "void __fastcall EmitHillSplitViews(struct RenderSlot *pSlot, int nMode, int nLean);",
+        "int __fastcall ClipSplitQuadToNearDepth(struct TileView *pView, POINT *pQuad, int nX, int nXFar, int *pGap, int nUnits);",
+        "void *__fastcall GetMafGroupLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwGroup, DWORD dwLeaf);",
+        "void __fastcall BuildWorldRenderList(DWORD dwPosition, struct RenderSlot *pSlots, int nCount, int *pCamera, int nBranch);",
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);"
+      ],
+      "count": 28,
+      "cost": 7,
+      "functions": [
+        "EmitRoadSurface",
+        "EmitRoadSurfaceBands"
+      ],
+      "reason": "Seven prototypes repeated from earlier in this file and from RENDERVIEW.H: ROADBUCKET.C's own PushHorizontalQuadNode prototype, which the join made a repeat, the three fork and split-view helpers defined above, and three RENDERVIEW.H prototypes. Nothing calls them here; their 28 named parameters give EmitRoadSurface the declaration count it needs now that ROADDISPATCH.C and ROADBUCKET.C are one file."
+    },
+    {
+      "id": "ROADSURFACE-2",
+      "kind": "declarations",
+      "before": "// EmitRoadSurfaceBands @ 0x0044e870 (anniversary) -- __fastcall(ECX = view).",
+      "text": [
+        "DWORD *__fastcall GetRenderNodeSource(struct RenderNode *pNode, int nRow);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "EmitRoadSurfaceBands"
+      ],
+      "reason": "One prototype repeated from earlier in this file, GetRenderNodeSource, ahead of EmitRoadSurfaceBands, the anniversary-only procedure retail's linker discards. Nothing calls it here; its 2 named parameters keep EmitRoadSurfaceBands the code the render-pool verifier checks against the anniversary image. It had three prototypes with 15 named parameters until IsQuadOnScreenX's prototype named its parameters: with the three records above, 2 more is the cheapest count that works. Without it, EmitRoadSurfaceBands compiles differently; no retail function changes."
+    },
+    {
+      "id": "ROADSURFACE-3",
+      "kind": "declarations",
+      "before": "void __fastcall EmitSplitRoadGeometry(struct RenderSlot *pSlot, int nMode, int nLean);",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);"
+      ],
+      "count": 14,
+      "cost": 4,
+      "functions": [
+        "ClipSplitQuadToNearDepth",
+        "EmitCrossStreetSurfaceRow",
+        "EmitRoadSurface",
+        "EmitRoadSurfaceBands",
+        "SelectRoadLaneShape"
+      ],
+      "reason": "Four prototypes repeated: SelectRoadLaneShape and SetupTileView from RENDERVIEW.H; PrepareResourceNode and SelectSpriteMipLevel from RENDERNODE.H; nothing calls them here. IsQuadOnScreenX's prototype now names its parameters, more counted names ahead of the surface code. Their 14 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 3 for this change."
+    },
+    {
+      "id": "ROADSURFACE-4",
+      "kind": "declarations",
+      "before": "// ClipSplitQuadToNearDepth @ 0x0043bdf0 -- __fastcall(ECX = view, EDX = quad), X pair, gap out and",
+      "text": [
+        "int __fastcall ClipSplitQuadToNearDepth(struct TileView *pView, POINT *pQuad, int nX, int nXFar, int *pGap, int nUnits);",
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);"
+      ],
+      "count": 18,
+      "cost": 4,
+      "functions": [
+        "ClipSplitQuadToNearDepth",
+        "EmitRoadSurface",
+        "EmitRoadSurfaceBands"
+      ],
+      "reason": "Four prototypes repeated: ClipSplitQuadToNearDepth from this file; SelectRoadLaneShape, WorldToScreenCoord and SetupTileView from RENDERVIEW.H; nothing calls them here. IsQuadOnScreenX's prototype now names its parameters, more counted names ahead of the surface code. Their 18 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 3 for this change."
+    },
+    {
+      "id": "ROADSURFACE-5",
+      "kind": "declarations",
+      "before": "// EmitRoadSurface @ 0x0043c170 -- __fastcall(ECX = view).",
+      "text": [
+        "int __fastcall ClipSplitQuadToNearDepth(struct TileView *pView, POINT *pQuad, int nX, int nXFar, int *pGap, int nUnits);",
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void __fastcall BuildWorldRenderList(DWORD dwPosition, struct RenderSlot *pSlots, int nCount, int *pCamera, int nBranch);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void *__fastcall GetMafGroupLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwGroup, DWORD dwLeaf);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);"
+      ],
+      "count": 30,
+      "cost": 7,
+      "functions": [
+        "EmitRoadSurface",
+        "EmitRoadSurfaceBands"
+      ],
+      "reason": "Seven prototypes repeated: ClipSplitQuadToNearDepth from this file; SelectRoadLaneShape, BuildWorldRenderList, WorldToScreenCoord, GetMafGroupLeaf and SetupTileView from RENDERVIEW.H; PrepareResourceNode from RENDERNODE.H; nothing calls them here. IsQuadOnScreenX's prototype now names its parameters, more counted names ahead of the surface code. Their 30 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 3 for this change."
+    }
+  ]
+}

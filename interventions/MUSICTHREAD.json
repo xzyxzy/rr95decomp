@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "unit": "MUSICTHREAD.C",
+  "interventions": [
+    {
+      "id": "MUSICTHREAD-1",
+      "kind": "declarations",
+      "before": "// ApplyMusicMuteBoxes @ 0x00403890 -- __fastcall(ECX = sound mixer dialog).",
+      "text": [
+        "int __fastcall ReadWaveFile(HMMIO hmmioIn, UINT cbRead, BYTE *pbDest, MMCKINFO *pckIn, UINT *cbActualRead);",
+        "void CALLBACK MusicTimerProc(UINT uID, UINT uMsg, DWORD dwUser, DWORD dw1, DWORD dw2);",
+        "int __fastcall OpenWaveFile(char *pszFileName, HMMIO *phmmioIn, WAVEFORMATEX **ppwfxInfo, MMCKINFO *pckInRIFF);",
+        "int __fastcall StartWaveDataRead(HMMIO *phmmioIn, MMCKINFO *pckIn, MMCKINFO *pckInRIFF);"
+      ],
+      "count": 17,
+      "cost": 4,
+      "functions": [
+        "ApplyMusicMuteBoxes",
+        "ApplyMusicSliders"
+      ],
+      "reason": "Four of this file's wave-file and timer prototypes repeated from its top: ReadWaveFile, MusicTimerProc, OpenWaveFile and StartWaveDataRead. Nothing calls them here. They take the place of an #include <conio.h> that sat here with the comment \"Included on purpose\": nothing from conio.h is used, and its declarations only kept ApplyMusicMuteBoxes on retail's code. Their 17 named parameters do the same."
+    },
+    {
+      "id": "MUSICTHREAD-2",
+      "kind": "declarations",
+      "before": "// The initialized thread id at 0x004753f4 belongs beside the main-thread id in",
+      "text": [
+        "int PASCAL FAR getsockopt (SOCKET s, int level, int optname, char FAR * optval, int FAR *optlen);",
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "int PASCAL FAR sendto (SOCKET s, const char FAR * buf, int len, int flags, const struct sockaddr FAR *to, int tolen);",
+        "HANDLE PASCAL FAR WSAAsyncGetServByName(HWND hWnd, u_int wMsg, const char FAR * name, const char FAR * proto, char FAR * buf, int buflen);"
+      ],
+      "count": 23,
+      "cost": 4,
+      "functions": [
+        "ApplyMusicMuteBoxes",
+        "ApplyMusicSliders",
+        "MusicThreadProc",
+        "MusicTimerProc"
+      ],
+      "reason": "Four prototypes repeated: getsockopt, recvfrom, sendto and WSAAsyncGetServByName from the period winsock.h; nothing calls them here. MUSICMSG.H now gives the music thread's ten message slots as one enum instead of macros, which puts ten more counted names ahead of the code. Their 23 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

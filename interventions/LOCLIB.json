@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "unit": "LOCLIB.C",
+  "interventions": [
+    {
+      "id": "LOCLIB-1",
+      "kind": "declarations",
+      "before": "// LoadLocaleTextLibrary @ 0x0042f410 -- __fastcall(ECX = LCID).",
+      "text": [
+        "char *__fastcall BuildAssetPath(const char *, const char *, const char *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadLocaleTextLibrary",
+        "LoadLocaleFonts",
+        "ReleaseLocaleFonts"
+      ],
+      "reason": "One prototype moved out of src: BuildAssetPath. BuildAssetPath leaves its parameters unnamed, as it did in src. This is the declaration the code below calls BuildAssetPath through. Its one counted name keeps the code below at the count it had with it in src."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# The period compiler and tools are tested with a Windows checkout.
+src/** text eol=crlf
+*.bat text eol=crlf
+*.mak text eol=crlf
+Makefile text eol=crlf
+*.ico binary
+*.ICO binary
+*.patch -text

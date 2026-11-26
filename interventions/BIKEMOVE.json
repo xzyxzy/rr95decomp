@@ -1,0 +1,448 @@
+{
+  "format": 1,
+  "unit": "BIKEMOVE.C",
+  "interventions": [
+    {
+      "id": "BIKEMOVE-17",
+      "kind": "declarations",
+      "before": "// GLOBAL: ROADRASH 0x004642d4",
+      "text": [
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 6,
+      "cost": 2,
+      "functions": [
+        "CalculateRacerPosition",
+        "AdjustRacerPacingByPlace",
+        "HandleCopRacerAnnouncement",
+        "HandleRacerBikeLeaveWorld",
+        "SpawnCopRacer",
+        "UpdateBikeAnimation",
+        "UpdateRacePosition",
+        "UpdateRacerMovement",
+        "UpdateRacerPhysicsFrame",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "Two prototypes repeated: SetupOpponentAI from RACEINIT.H, included just above, and ReleaseRacerOwnership from RACEWIRE.H; nothing calls them here. Joining RIDERAI.C after BIKEMOVE.C's code dropped RIDERAI.C's repeated includes and externs; the counts that make every function of the joined file compile as in retail begin with these 6 named parameters ahead of the shared racer count, and BIKEMOVE-18 to BIKEMOVE-21 add the rest."
+    },
+    {
+      "id": "BIKEMOVE-5",
+      "kind": "declarations",
+      "before": "// GLOBAL: ROADRASH 0x004642d8",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "HandleRacerBikeLeaveWorld",
+        "AdjustRacerPacingByPlace",
+        "UpdateBikeAnimation",
+        "UpdateRacerMovement",
+        "UpdateRemoteRider"
+      ],
+      "reason": "One prototype repeated: IsNetworkClientRacing from RACEWIRE.H; nothing calls it here. RACEINIT.H now includes SESSIONROSTER.H and the code uses its RACER_SLOT_COUNT instead of a second constant with the same value. Its one named parameter carries the count on to the next point where the code below compiles as in retail. With RIDERAI.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "BIKEMOVE-H2-11",
+      "kind": "declarations",
+      "before": "#include \"AISTEER.H\"",
+      "text": [
+        "int __fastcall LoadRacerPositionData(struct Entity *, struct RacerSpec *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "UpdateRacerMovement"
+      ],
+      "reason": "UpdateRacerMovement needs the LoadRacerPositionData declaration from BIKECONTROL.H before AISTEER.H."
+    },
+    {
+      "id": "BIKEMOVE-3",
+      "kind": "declarations",
+      "before": "#include \"TILENODE.H\"",
+      "text": [
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);"
+      ],
+      "count": 29,
+      "cost": 5,
+      "functions": [
+        "CalculateRacerPosition",
+        "AdjustRacerPacingByPlace",
+        "HandleRacerBikeLeaveWorld",
+        "ReleaseCopRacer",
+        "UpdateBikeAnimation",
+        "UpdateRacerMovement",
+        "UpdateRacerPhysicsFrame",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "Five prototypes repeated from this unit's AI, racer and sprite headers (FindSoonestEntityInPath, CreateBikeRiderPair, EmitTrackSpriteQuad, SetupOpponentAI, SendRiderEjection); nothing calls them here. UpdateRacerFinishDistance, GetCameraScrollBase and StepTileByDistance now name their parameters, three more counted names ahead of the movement code; records can only add, so these 29 named parameters carry the count on to the next point where UpdateRacerMovement and UpdateRacerPhysicsFrame compile as in retail (one 32-symbol period). With RIDERAI.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "BIKEMOVE-1",
+      "kind": "declarations",
+      "before": "// UpdateRacerMovement @ 0x004060b0 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);"
+      ],
+      "count": 24,
+      "cost": 4,
+      "functions": [
+        "CalculateRacerPosition",
+        "AdjustRacerPacingByPlace",
+        "HandleCopRacerAnnouncement",
+        "HandleRacerBikeLeaveWorld",
+        "UpdateBikeAnimation",
+        "UpdateRacerMovement",
+        "UpdateRacerPhysicsFrame",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "Four prototypes repeated from headers this file includes: SetNetworkDirtyFlag (RACEWIRE.H), CreateBikeRiderPair (RACEINIT.H), FindSoonestEntityInPath (AISTEER.H) and EmitTrackSpriteQuad (SPRITEQUAD.H). Nothing calls them here. When RACESETUPSTATE.C's state and cop-name accessors were joined ahead of BIKEMOVE.C, and BIKELEAVE.C after it, the recipe dropped the members' repeated includes and externs, and UpdateRacerMovement needs the 24 named parameters these four carry ahead of it. With RIDERAI.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "BIKEMOVE-18",
+      "kind": "declarations",
+      "before": "// UpdateRacerMovement @ 0x004060b0 -- __fastcall(ECX = bike).",
+      "text": [
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 26,
+      "cost": 5,
+      "functions": [
+        "CalculateRacerPosition",
+        "AdjustRacerPacingByPlace",
+        "HandleRacerBikeLeaveWorld",
+        "UpdateBikeAnimation",
+        "UpdateRacerMovement",
+        "UpdateRacerPhysicsFrame",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "Five prototypes repeated from headers this file includes: FindSoonestEntityInPath (AISTEER.H), CreateBikeRiderPair (RACEINIT.H), EmitTrackSpriteQuad (SPRITEQUAD.H), and SetNetworkDirtyFlag and ReleaseRacerOwnership (RACEWIRE.H). Nothing calls them here. With RIDERAI.C's code joined after BIKEMOVE.C's, UpdateRacerMovement needs 26 more counted names ahead of it than BIKEMOVE-1 and BIKEMOVE-17 give, and these 26 named parameters are them."
+    },
+    {
+      "id": "BIKEMOVE-22",
+      "kind": "declarations",
+      "before": "void __fastcall SendRaceStateChange(DWORD dwValue, BYTE bCopName);",
+      "text": [
+        "void __fastcall SendCopAnnouncement(DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "HandleRacerBikeLeaveWorld",
+        "SpawnCopRacer"
+      ],
+      "reason": "One prototype moved out of src: SendCopAnnouncement. SendCopAnnouncement leaves its parameters unnamed, as it did in src. This is the declaration the code below calls SendCopAnnouncement through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "BIKEMOVE-2",
+      "kind": "declarations",
+      "before": "// UpdateRacerPhysicsFrame @ 0x00406890 -- __fastcall(ECX = rider).",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);"
+      ],
+      "count": 6,
+      "cost": 1,
+      "functions": [
+        "CalculateRacerPosition",
+        "AdjustRacerPacingByPlace",
+        "HandleCopRacerAnnouncement",
+        "HandleRacerBikeLeaveWorld",
+        "SpawnCopRacer",
+        "UpdateBikeAnimation",
+        "UpdateRacePosition",
+        "UpdateRacerPhysicsFrame",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "EmitTrackSpriteQuad from SPRITEQUAD.H, repeated once more. Nothing calls it here. For the same join, UpdateRacerPhysicsFrame and HandleRacerBikeLeaveWorld, BIKELEAVE's first function, both match 30 counted names past the joined text, 6 more than BIKEMOVE-1 gives. With RIDERAI.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "BIKEMOVE-19",
+      "kind": "declarations",
+      "before": "// UpdateRacerPhysicsFrame @ 0x00406890 -- __fastcall(ECX = rider).",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "HandleRacerBikeLeaveWorld",
+        "AdjustRacerPacingByPlace",
+        "SpawnCopRacer",
+        "UpdateBikeAnimation",
+        "UpdateRacerPhysicsFrame",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "SetNetworkDirtyFlag's prototype, repeated from RACEWIRE.H; nothing calls it here. For the RIDERAI.C join, UpdateRacerPhysicsFrame needs 3 more counted names ahead of it than BIKEMOVE-2 gives, and these three named parameters are them."
+    },
+    {
+      "id": "BIKEMOVE-4",
+      "kind": "declarations",
+      "before": "// HandleRacerBikeLeaveWorld @ 0x00406940 -- __fastcall(ECX = bike, DL = reason).",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "HandleRacerBikeLeaveWorld",
+        "AdjustRacerPacingByPlace",
+        "UpdateBikeAnimation",
+        "UpdateRemoteRider"
+      ],
+      "reason": "IsNetworkClientRacing's prototype, repeated from RACEWIRE.H; nothing calls it here. HandleRacerBikeLeaveWorld needs one counted name more ahead of it than BIKEMOVE-3 leaves, and this prototype's one named parameter is it. With RIDERAI.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "BIKEMOVE-11",
+      "kind": "declarations",
+      "before": "#include \"SAVEGAME.H\"",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "AdjustRacerPacingByPlace",
+        "UpdateRemoteRider"
+      ],
+      "reason": "One prototype repeated: IsNetworkClientRacing from RACEWIRE.H; nothing calls it here. RACEINIT.H now includes SESSIONROSTER.H and the code uses its RACER_SLOT_COUNT instead of a second constant with the same value. Its one named parameter carries the count on to the next point where the code below compiles as in retail. This was RIDERAI-6 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations. It now goes in above the SAVEGAME.H include, since the join dropped RIDERAI.C's repeated RACESYNC.H include it sat above."
+    },
+    {
+      "id": "BIKEMOVE-14",
+      "kind": "declarations",
+      "before": "#include \"ANIMCHAN.H\"",
+      "text": [
+        "void __fastcall UpdateBikeAnimation(struct Racer *pBike);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "AdjustRacerPacingByPlace",
+        "UpdateRemoteRider"
+      ],
+      "reason": "One prototype repeated: UpdateBikeAnimation from this file; nothing calls it here. SAVEGAME.H now includes RACERSPEC.H at the top beside its other headers, and its two enums are one, instead of the include sitting between them for the count. Its one named parameter carries the count on to the next point where the code below compiles as in retail. This was RIDERAI-9 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations. It now goes in above the ANIMCHAN.H include, since the join dropped RIDERAI.C's repeated RACERMOUNT.H include it sat above."
+    },
+    {
+      "id": "BIKEMOVE-15",
+      "kind": "declarations",
+      "before": "// Cop templates @ 0x00464310 / 0x00464378: 0x68 bytes each, not racer-sized arrays.",
+      "text": [
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "void __fastcall BuildStateChangePacket(DWORD dwValue, BYTE bSource, BYTE bCopName);",
+        "void __fastcall SetNetworkTransition(DWORD dwValue, BYTE bCopName, BYTE bSource);"
+      ],
+      "count": 49,
+      "cost": 11,
+      "functions": [
+        "CalculateRacerPosition",
+        "AdjustRacerPacingByPlace",
+        "FindCopInBustRange",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "Eleven prototypes repeated: FindSoonestEntityInPath from AISTEER.H; CreateBikeRiderPair and SetupOpponentAI from RACEINIT.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SetNetworkDirtyFlag from RACEWIRE.H; FindNextTrackSegment from RACERFLOW.H; BuildStateChangePacket and SetNetworkTransition from RACESYNC.H; nothing calls them here. The five headers that sat halfway down RIDERAI.C are now included at the start of its code with the others. Their 49 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 2 for this change. This was RIDERAI-10 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations. It now goes in above the cop templates, since the join dropped RIDERAI.C's extern of g_abLocalPlayer it sat above."
+    },
+    {
+      "id": "BIKEMOVE-6",
+      "kind": "declarations",
+      "before": "// UpdateRacePosition @ 0x004075f0 -- __fastcall(ECX = rider), position in EAX.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);"
+      ],
+      "count": 10,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "AdjustRacerPacingByPlace",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "One prototype repeated from TRAFFICCONTROL.H, which this file includes: CalculateFollowSpeed, with 10 named parameters. Nothing calls it here. When NETCOP.C, RACEPLACE.C and RANDTRACK.C were joined ahead of RIDERAI.C, the recipe dropped their repeated includes and declarations, and UpdateRacePosition, RACEPLACE's last function, needs more counted names ahead of it than the joined text gives. This was RIDERAI-1 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    },
+    {
+      "id": "BIKEMOVE-7",
+      "kind": "declarations",
+      "before": "// The pace-delta tables near the top of the file keep the behind deltas after the ahead deltas, in retail order.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);"
+      ],
+      "count": 10,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "AdjustRacerPacingByPlace",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "The same CalculateFollowSpeed prototype repeated again, at the start of RANDTRACK's pacing data. Nothing calls it here. For the same join, AdjustRacerPacingByPlace matches only 20 counted names past the joined text, 10 more than BIKEMOVE-6, then RIDERAI-1, gives. This was RIDERAI-2 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations. It now goes in above the comment on the pace-delta tables, since the join dropped RIDERAI.C's extern of g_nNextPaceFrame it sat above."
+    },
+    {
+      "id": "BIKEMOVE-20",
+      "kind": "declarations",
+      "before": "// AdjustRacerPacingByPlace @ 0x00407610 -- __cdecl; called after entity sorting/collisions.",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "AdjustRacerPacingByPlace",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "SetNetworkDirtyFlag's prototype, repeated from RACEWIRE.H; nothing calls it here. For the RIDERAI.C join, AdjustRacerPacingByPlace needs 3 more counted names ahead of it than the records above give, and these three named parameters are them."
+    },
+    {
+      "id": "BIKEMOVE-8",
+      "kind": "declarations",
+      "before": "// FindCopInBustRange @ 0x00407860 -- __fastcall(ECX = bike); searches rider nodes behind, then ahead at half range.",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 5,
+      "cost": 2,
+      "functions": [
+        "UpdateBikeAnimation",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "SetNetworkDirtyFlag and ReleaseRacerOwnership repeated from RACEWIRE.H, ahead of FindCopInBustRange. Nothing calls them here. For the NETCOP.C, RACEPLACE.C and RANDTRACK.C join, the functions from RIDERAI.C need more counted names than the joined text gives, and each step on the way must keep the functions between them matching; this one does it for FindCopInBustRange. It repeated CalculateFollowSpeed, for 10, until RACERSPEC.H's spec sizes became enum constants; these 5 then do the same instead of another record going in. This was RIDERAI-3 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    },
+    {
+      "id": "BIKEMOVE-9",
+      "kind": "declarations",
+      "before": "// InitializeRacerSpecs @ 0x004078f0 -- __cdecl; ten templates and six jittered copies.",
+      "text": [
+        "void __fastcall SendRaceStateChange(DWORD dwValue, BYTE bCopName);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "UpdateRemoteRider"
+      ],
+      "reason": "One prototype repeated from earlier in this file: SendRaceStateChange. Nothing calls it here. For the same join, it adds 2 of the 5 counted names the RIDERAI.C functions still need after the first three records. This was RIDERAI-4 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    },
+    {
+      "id": "BIKEMOVE-10",
+      "kind": "declarations",
+      "before": "// SetupOpponentAI @ 0x00407990 -- __fastcall(ECX = rider, EDX = AI style), stack = road x, racer index, RET 8.",
+      "text": [
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "UpdateBikeAnimation",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "One prototype repeated from RACERFLOW.H: FindNextTrackSegment, which this file defines earlier. Nothing calls it here. For the same join, it adds the last 3 counted names the RIDERAI.C functions need, directly before them. This was RIDERAI-5 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    },
+    {
+      "id": "BIKEMOVE-16",
+      "kind": "declarations",
+      "before": "// UpdateBikeAnimation @ 0x00407a90 -- __fastcall(ECX = bike).",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "UINT CALLBACK SaveFileDialogHookProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 54,
+      "cost": 10,
+      "functions": [
+        "UpdateBikeAnimation",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "Ten prototypes repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; FindSoonestEntityInPath from AISTEER.H; CreateBikeRiderPair and SetupOpponentAI from RACEINIT.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SaveFileDialogHookProc from SAVEGAME.H; SetNetworkDirtyFlag from RACEWIRE.H; nothing calls them here. The five headers that sat halfway down RIDERAI.C are now included at the start of its code with the others. Their 54 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 2 for this change. This was RIDERAI-11 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    },
+    {
+      "id": "BIKEMOVE-21",
+      "kind": "declarations",
+      "before": "// UpdateBikeAnimation @ 0x00407a90 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 5,
+      "cost": 2,
+      "functions": [
+        "UpdateBikeAnimation",
+        "UpdateRacerStateMachine",
+        "UpdateRemoteRider"
+      ],
+      "reason": "Two prototypes repeated from RACEWIRE.H: SetNetworkDirtyFlag and ReleaseRacerOwnership; nothing calls them here. For the RIDERAI.C join, UpdateBikeAnimation needs 5 more counted names ahead of it than BIKEMOVE-16 gives, and these five named parameters are them."
+    },
+    {
+      "id": "BIKEMOVE-12",
+      "kind": "declarations",
+      "before": "// UpdateRemoteRider @ 0x00407d40 -- __fastcall(ECX = rider).",
+      "text": [
+        "void __fastcall SendRaceStateChange(DWORD dwValue, BYTE bCopName);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "UpdateRemoteRider"
+      ],
+      "reason": "One prototype repeated: SendRaceStateChange from this file; nothing calls it here. The unused IsAttackAnimBackhandOrKick prototype that sat ahead of UpdateRemoteRider only for its count is gone from src; nothing in this file calls the function. Its 2 named parameters carry the count on to the next point where the code below compiles as in retail. This was RIDERAI-7 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    },
+    {
+      "id": "BIKEMOVE-13",
+      "kind": "declarations",
+      "before": "// UpdateRemoteRider @ 0x00407d40 -- __fastcall(ECX = rider).",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);"
+      ],
+      "count": 26,
+      "cost": 4,
+      "functions": [
+        "UpdateRemoteRider",
+        "UpdateRiderPoseAnimation"
+      ],
+      "reason": "Four prototypes repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; FindSoonestEntityInPath from AISTEER.H; SetupOpponentAI from RACEINIT.H; SendRiderEjection from BIKEIMPACT.H; nothing calls them here. The POSE_ enum now sits just above UpdateRiderPoseAnimation, its one reader, instead of above UpdateRemoteRider for the count. Their 26 named parameters carry the count on to the next point where the code below compiles as in retail. This was RIDERAI-8 until RIDERAI.C was joined into BIKEMOVE.C, with the same declarations."
+    }
+  ]
+}

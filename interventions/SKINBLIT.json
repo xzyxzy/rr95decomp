@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "unit": "SKINBLIT.C",
+  "interventions": [
+    {
+      "id": "SKINBLIT-P2-4",
+      "kind": "preprocessor",
+      "before": "struct BikerFileSlot;",
+      "text": [
+        "#include <conio.h>"
+      ],
+      "count": 19,
+      "cost": 1,
+      "functions": [
+        "BlitRemappedSkinBitmap",
+        "ReadBikerSpriteFile"
+      ],
+      "reason": "conio.h contributes names before BikerFileSlot for the skin blitter and sprite-file reader."
+    },
+    {
+      "id": "SKINBLIT-P2-1",
+      "kind": "declarations",
+      "before": "void ReleaseBikerFrameTables(void);",
+      "text": [
+        "int __fastcall ReadBikerSpriteFile(const char *, struct BikerFileSlot *pAllocation,",
+        "                                  BikerFrame *pFrames, int nCount);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "ReadBikerSpriteFile",
+        "LoadBikerFrameTables"
+      ],
+      "reason": "Declare ReadBikerSpriteFile before ReleaseBikerFrameTables, with the path unnamed and the other three parameters named."
+    },
+    {
+      "id": "SKINBLIT-P2-2",
+      "kind": "declarations",
+      "before": "// A frame table's file: the buffer and its pooled record.",
+      "text": [
+        "DWORD __fastcall AllocPooledBuffer(DWORD, BYTE, DWORD **, struct PooledAlloc *pRecord);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "ReadBikerSpriteFile"
+      ],
+      "reason": "ReadBikerSpriteFile needs the AllocPooledBuffer prototype here with only its last parameter, pRecord, named."
+    },
+    {
+      "id": "SKINBLIT-P2-3",
+      "kind": "declarations",
+      "before": "// A frame table's file: the buffer and its pooled record.",
+      "text": [
+        "void __fastcall FreePooledBuffer(struct PooledAlloc *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ReadBikerSpriteFile",
+        "ReleaseBikerFrameTables"
+      ],
+      "reason": "Put FreePooledBuffer before the frame-table declarations for both sprite loading and table release."
+    }
+  ]
+}

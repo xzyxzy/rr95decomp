@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "unit": "GAMEFREE.C",
+  "interventions": [
+    {
+      "id": "GAMEFREE-1",
+      "kind": "declarations",
+      "before": "#include <winuser.h>",
+      "text": [
+        "__declspec(dllimport) BOOL WINAPI GetMessageA(struct tagMSG *lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax);",
+        "__declspec(dllimport) BOOL WINAPI TranslateMessage(const struct tagMSG *lpMsg);",
+        "__declspec(dllimport) LONG WINAPI DispatchMessageA(const struct tagMSG *lpMsg);",
+        "WINBASEAPI BOOL WINAPI SetPriorityClass( HANDLE hProcess, DWORD dwPriorityClass );",
+        "WINBASEAPI BOOL WINAPI QueryPerformanceFrequency( LARGE_INTEGER *lpFrequency );"
+      ],
+      "count": 9,
+      "cost": 5,
+      "functions": [
+        "RenderTextShadow",
+        "WinMain"
+      ],
+      "reason": "Five prototypes ahead of winuser.h: GetMessageA, TranslateMessage and DispatchMessageA, the message-pump imports, with winuser.h's parameter names, and the period winbase.h prototypes of SetPriorityClass and QueryPerformanceFrequency, which WinMain calls; no other project declaration is in scope this early. src used to declare the three imports just above without parameter names, a count-only block that has left src; this record now gives their first declarations, and the names they count make up for it, so the code is the same without another record. Their 9 named parameters number winuser.h's names, DrawTextA among them, higher, which RenderTextShadow needs since RESOLUTION.C joined this file: alone, RESOLUTION.C declared DrawTextA ahead of its windows.h include."
+    },
+    {
+      "id": "GAMEFREE-P2-1",
+      "kind": "preprocessor",
+      "before": "// Globals touched by WinMain, with their retail addresses.",
+      "text": [
+        "#include <time.h>"
+      ],
+      "count": 29,
+      "cost": 1,
+      "functions": [
+        "RenderTextShadow"
+      ],
+      "reason": "RenderTextShadow depends on the names from time.h being visible before the WinMain globals."
+    },
+    {
+      "id": "GAMEFREE-2",
+      "kind": "declarations",
+      "before": "// Splash-text helper and game-display surface setup, 0x00448790..0x00448a90.",
+      "text": [
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);",
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);",
+        "int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow);",
+        "void __fastcall EnumerateLocations(HWND hWnd, const char *pszLocation, DWORD *pdwCountry, char *pszAreaCode);",
+        "LPLINETRANSLATEOUTPUT __fastcall TranslateAddress(LPLINETRANSLATEOUTPUT pOutput, DWORD dwDevice, DWORD dwVersion, const char *pszAddress);",
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "char __fastcall CreateMainWindow(HINSTANCE hInstance, HINSTANCE hPrevInstance, int nCmdShow);",
+        "void __fastcall WarnInvalidArgument(const char *pszArgument, const char *pszName);"
+      ],
+      "count": 31,
+      "cost": 8,
+      "functions": [
+        "RenderTextShadow"
+      ],
+      "reason": "Eight prototypes repeated where RESOLUTION.C's code begins: CaptureScreenshot from UIRENDER.H, GetLineAddressCaps from TAPIQUERY.H, EnumerateLocations and TranslateAddress from PHONEFMT.H, PhonebookDialogProc from PHONEBOOK.H, and WinMain, CreateMainWindow and WarnInvalidArgument from this file, with the parameter names of their definitions. Nothing calls them here; a repeated prototype counts only its named parameters, 31 in all. With GAMEFREE-1's 9 they put 40 more counted names ahead of RenderTextShadow, the count at which it compiles as in retail with winuser.h's names 9 higher."
+    },
+    {
+      "id": "GAMEFREE-10",
+      "kind": "declarations",
+      "before": "// InitResolution @ 0x00448870 -- __cdecl; AL reports game-surface setup success.",
+      "text": [
+        "char __fastcall CreateOffscreenSurfaces(DDSURFACEDESC *, int, BYTE);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CreateOffscreenSurfaces",
+        "InitResolution"
+      ],
+      "reason": "One prototype moved out of src: CreateOffscreenSurfaces. CreateOffscreenSurfaces leaves its parameters unnamed, as it did in src. This is the declaration the code below calls CreateOffscreenSurfaces through. Its one counted name keeps the code below at the count it had with it in src. The insertion goes ahead of the next line that occurs once in the file, after an enum of constants; the code is the same. Without this record alone the unit does not compile: the compiler reports diagnostics in InitResolution and CreateOffscreenSurfaces."
+    },
+    {
+      "id": "GAMEFREE-6",
+      "kind": "declarations",
+      "before": "// RACESTART.C and HUD.C define the mini-dash and chat-state flags.",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "DialupWarningDialogProc"
+      ],
+      "reason": "One declaration moved out of ROSTERUI.H, where it stood only for its count: g_szIpxHostNodeFormat. Its five counted names keep the code below at the count it had with it in ROSTERUI.H. It goes in after the ROSTERUI.H include."
+    },
+    {
+      "id": "GAMEFREE-3",
+      "kind": "declarations",
+      "before": "// RACESTART.C and HUD.C define the mini-dash and chat-state flags.",
+      "text": [
+        "BOOL __fastcall SetupMixerDialog(HWND hWnd, WPARAM wParam, LPARAM lParam);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "DialupWarningDialogProc"
+      ],
+      "reason": "One prototype repeated: SetupMixerDialog from MIXERUI.H; nothing calls it here. It was RESOLUTION-3 before RESOLUTION.C joined this file, its text unchanged; its anchor, RESOLUTION.C's MENUINPUT.H include, went with the join's repeated includes, so it stands ahead of the comment that followed. Its 3 named parameters carry the count on to a point where DialupWarningDialogProc compiles as in retail; joined, any count from 2 to 28 ahead of it does, so RESOLUTION-1 and RESOLUTION-4 are no longer needed."
+    },
+    {
+      "id": "GAMEFREE-5",
+      "kind": "declarations",
+      "before": "char CheckDialupAdapter(void);",
+      "text": [
+        "DWORD __fastcall PlayVideoClip(const char *, int, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "PlayScreenTransitionVideo"
+      ],
+      "reason": "One prototype moved out of src, where it stood only for its count: PlayVideoClip. PlayVideoClip leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "GAMEFREE-7",
+      "kind": "declarations",
+      "before": "// PlayScreenTransitionVideo @ 0x00449150 -- __fastcall(ECX = screen), AL success.",
+      "text": [
+        "BOOL CALLBACK DialupWarningDialogProc(HWND, UINT, WPARAM, LPARAM);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DialupWarningDialogProc",
+        "PlayScreenTransitionVideo"
+      ],
+      "reason": "One prototype moved out of src: DialupWarningDialogProc. DialupWarningDialogProc leaves its parameters unnamed, as it did in src. This is the declaration the code below calls DialupWarningDialogProc through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in PlayScreenTransitionVideo and DialupWarningDialogProc."
+    }
+  ]
+}

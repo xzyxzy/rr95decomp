@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "unit": "BIKERLOAD.C",
+  "interventions": [
+    {
+      "id": "BIKERLOAD-P2-1",
+      "kind": "preprocessor",
+      "before": "DWORD __fastcall AllocPooledBuffer(DWORD, BYTE, DWORD **, struct PooledAlloc *);",
+      "text": [
+        "#include <conio.h>"
+      ],
+      "count": 19,
+      "cost": 1,
+      "functions": [
+        "LoadSpriteSheetMip"
+      ],
+      "reason": "LoadSpriteSheetMip needs the conio.h declarations ahead of the pooled-buffer prototype."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "unit": "MIDIMUSIC.C",
+  "interventions": [
+    {
+      "id": "MIDIMUSIC-4",
+      "kind": "declarations",
+      "before": "#include \"MIDIPLAY.H\"",
+      "text": [
+        "DWORD __fastcall StopMidiStream(MidiState *pState);",
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);",
+        "BOOL PASCAL FAR TransmitFile (IN SOCKET hSocket, IN HANDLE hFile, IN DWORD nNumberOfBytesToWrite, IN DWORD nNumberOfBytesPerSend, IN LPOVERLAPPED lpOverlapped, IN LPTRANSMIT_FILE_BUFFERS lpTransmitBuffers, IN DWORD dwReserved);"
+      ],
+      "count": 21,
+      "cost": 4,
+      "functions": [
+        "ParseMidiFile",
+        "StopMidiStream"
+      ],
+      "reason": "Four prototypes repeated: StopMidiStream from MIDI.H; recvfrom, WSAAsyncGetHostByAddr and TransmitFile from the period winsock.h; nothing calls them here. MIDI_STATE_SIGNATURE is now the enum constant it reads as instead of a macro, one more counted name ahead of the code. Their 21 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 2 for this change."
+    },
+    {
+      "id": "MIDIMUSIC-3",
+      "kind": "declarations",
+      "before": "#include <stdlib.h>",
+      "text": [
+        "DWORD WINAPI AweManager(DWORD dwDevice, DWORD dwCommand, DWORD dwParam, DWORD dwValue);",
+        "DWORD __fastcall StopMidiStream(MidiState *pState);",
+        "int __fastcall StartMidiStream(MidiState *pState, DWORD dwFlags);",
+        "int __fastcall LoadMidiAsset(MidiState **ppState, const void *pSource, DWORD dwFlags);",
+        "int __fastcall ParseMidiFile(MidiState *pState, const DWORD *pData, DWORD dwBytes);",
+        "int __fastcall LoadAweSoundBank(WORD wBank, const char *pszPath, DWORD dwPathLength);",
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);",
+        "void *__fastcall OpenMappedFile(const char *pszPath, HANDLE *phFile, HANDLE *phMapping);",
+        "void __fastcall CloseMappedFile(const void *pView, HANDLE hFile, HANDLE hMapping);",
+        "void CALLBACK MidiStreamProc(HMIDIOUT hOut, UINT nMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2);"
+      ],
+      "count": 30,
+      "cost": 10,
+      "functions": [
+        "ParseMidiFile",
+        "GetMidiOutputVolume"
+      ],
+      "reason": "Ten of the MIDI unit's own procedure prototypes, repeated from MIDIPLAY.H, MIDIASSET.H and ASSETFILE.H just above (AweManager, StopMidiStream, StartMidiStream, LoadMidiAsset, ParseMidiFile, LoadAweSoundBank, BuildAssetPath, OpenMappedFile, CloseMappedFile, MidiStreamProc); nothing calls them from here. MIDI.H now names StopMidiStream's and FreeMidiState's parameter, two more counted names ahead of the MIDI procedures; these 30 named parameters carry the count on to the next point where StopMidiStream, DecompressMidiData and ParseMidiFile compile as in retail. Without this record alone ParseMidiFile and GetMidiOutputVolume compile differently; without every MIDIMUSIC record, HandleMusicPlayback and ParseMidiFile do."
+    },
+    {
+      "id": "MIDIMUSIC-1",
+      "kind": "declarations",
+      "before": "#include \"MIXERUI.H\"",
+      "text": [
+        "struct ArchiveImage;",
+        "HANDLE __fastcall OpenAssetFile(const char *pszPath);",
+        "DWORD *__fastcall ReadArchiveFile(const char *pszPath, DWORD dwImage, char bPreferVxd);",
+        "void __fastcall ReleaseArchiveFile(struct ArchiveImage *pImage);"
+      ],
+      "count": 9,
+      "cost": 4,
+      "functions": [
+        "LoadMidiAsset",
+        "ParseMidiFile",
+        "StopMidiStream"
+      ],
+      "reason": "The three real file-service prototypes removed from ASSETFILE.H because MIDIMUSIC calls none of them, plus the opaque archive-image tag the release prototype needs; nine counted names in all, inserted before the mixer interface. Since MIDI.H names StopMidiStream's and FreeMidiState's parameter, GetMidiOutputVolume compiles as in retail even with no records, so these nine names now count toward ParseMidiFile alone. ParseMidiFile needs 93 more counted names ahead of it than the clean unit gives (61 plus one 32-symbol period): 2 from MIDI.H, 9 here, 30 in MIDIMUSIC-3 and 52 in MIDIMUSIC-2. Without this record alone, StopMidiStream, LoadMidiAsset and ParseMidiFile compile differently; without every MIDIMUSIC record, HandleMusicPlayback and ParseMidiFile do."
+    },
+    {
+      "id": "MIDIMUSIC-6",
+      "kind": "declarations",
+      "before": "#include \"PHONEFMT.H\"",
+      "text": [
+        "void CALLBACK MidiStreamProc(HMIDIOUT hOut, UINT nMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "ParseMidiFile",
+        "StopMidiStream"
+      ],
+      "reason": "One prototype repeated: MidiStreamProc from MIDIPLAY.H; nothing calls it here. MENUINPUT.H no longer declares the six NAV_ constants nothing reads. Its 5 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "MIDIMUSIC-2",
+      "kind": "declarations",
+      "before": "// ParseMidiFile @ 0x00434230 -- __fastcall(ECX = state, EDX = RIFF bytes), byte count on stack, RET 4.",
+      "text": [
+        "WINBASEAPI HANDLE WINAPI CreateFileA(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);",
+        "WINBASEAPI HANDLE WINAPI CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);",
+        "WINBASEAPI HANDLE WINAPI CreateFileMappingA(HANDLE hFile, LPSECURITY_ATTRIBUTES lpFileMappingAttributes, DWORD flProtect, DWORD dwMaximumSizeHigh, DWORD dwMaximumSizeLow, LPCSTR lpName);",
+        "WINBASEAPI HANDLE WINAPI CreateFileMappingW(HANDLE hFile, LPSECURITY_ATTRIBUTES lpFileMappingAttributes, DWORD flProtect, DWORD dwMaximumSizeHigh, DWORD dwMaximumSizeLow, LPCWSTR lpName);",
+        "WINBASEAPI LPVOID WINAPI MapViewOfFile(HANDLE hFileMappingObject, DWORD dwDesiredAccess, DWORD dwFileOffsetHigh, DWORD dwFileOffsetLow, DWORD dwNumberOfBytesToMap);",
+        "WINBASEAPI LPVOID WINAPI MapViewOfFileEx(HANDLE hFileMappingObject, DWORD dwDesiredAccess, DWORD dwFileOffsetHigh, DWORD dwFileOffsetLow, DWORD dwNumberOfBytesToMap, LPVOID lpBaseAddress);",
+        "WINBASEAPI BOOL WINAPI ReadFile(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped);",
+        "WINBASEAPI BOOL WINAPI WriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped);",
+        "extern DWORD g_adwRaceMixLevels[10];"
+      ],
+      "count": 48,
+      "cost": 9,
+      "functions": [
+        "ParseMidiFile"
+      ],
+      "reason": "Eight real file-service declarations from the period winbase.h, plus the real race-mix output table extern removed from the old MIDI source. The repeated Windows parameter names supply 47 symbols and the unused table name supplies one. These declarations exist here only for the compiler count and are therefore kept out of src. This record held eleven winbase.h declarations for 52 until RACERSPEC.H's spec sizes became enum constants, four more counted names ahead of the parser; GetFileSize, CloseHandle and UnmapViewOfFile then came out, four fewer, which restores ParseMidiFile and DecompressMidiData without another record."
+    },
+    {
+      "id": "MIDIMUSIC-5",
+      "kind": "declarations",
+      "before": "// ParseMidiFile @ 0x00434230 -- __fastcall(ECX = state, EDX = RIFF bytes), byte count on stack, RET 4.",
+      "text": [
+        "DWORD WINAPI AweManager(DWORD dwDevice, DWORD dwCommand, DWORD dwParam, DWORD dwValue);",
+        "BOOL CALLBACK MixerDialogProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "int __fastcall LoadMidiAsset(MidiState **ppState, const void *pSource, DWORD dwFlags);"
+      ],
+      "count": 11,
+      "cost": 3,
+      "functions": [
+        "ParseMidiFile"
+      ],
+      "reason": "Three prototypes repeated: AweManager and LoadMidiAsset from MIDIASSET.H; MixerDialogProc from MIXERUI.H; nothing calls them here. MIDI_STATE_SIGNATURE is now the enum constant it reads as instead of a macro, one more counted name ahead of the code. Their 11 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 2 for this change."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "unit": "HUD.C",
+  "interventions": [
+    {
+      "id": "HUD-P2-1",
+      "kind": "symbol-order",
+      "before": "extern HPEN g_ahNeedlePenByRes[2];",
+      "text": [
+        "extern int g_nShadowOffset, g_dwScreenHeight;"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "RenderHUD"
+      ],
+      "reason": "Declare the shadow offset and screen height before the needle pens. RenderHUD depends on their order, not an extra name."
+    },
+    {
+      "id": "HUD-1",
+      "kind": "declarations",
+      "before": "#include <stdio.h>",
+      "text": [
+        "extern BYTE g_bHudPlace, g_bHudOdometer, g_bNitroGauge, g_bRiderHealthBar, g_bBikeHealthBarLen;"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "RenderHUD"
+      ],
+      "reason": "The five HUD gauge bytes HUDSTATE.H used to declare. No unit reads them, so they left the shared header, and of the three units that include it only this one needs them: RenderHUD keeps retail's registers only with five more counted names ahead of it. One extern statement, five new names."
+    },
+    {
+      "id": "HUD-2",
+      "kind": "declarations",
+      "before": "extern int g_nShadowOffset;",
+      "text": [
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);",
+        "void __fastcall DrawHudElement(int nValue, int nX, int nY, char bVertical);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "RenderHUD"
+      ],
+      "reason": "Two prototypes repeated: CaptureScreenshot from UIRENDER.H; DrawHudElement from HUDDRAW.H; nothing calls them here. The nine format externs, which nothing here reads (the code uses the pooled literals), are gone from src. Their 9 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

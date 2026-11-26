@@ -1,0 +1,344 @@
+{
+  "format": 1,
+  "unit": "BIKEPHYSICS.C",
+  "interventions": [
+    {
+      "id": "BIKEPHYSICS-1",
+      "kind": "declarations",
+      "before": "// GLOBAL: ROADRASH 0x0046dce4",
+      "text": [
+        "int __fastcall ClassifyRoadSurfaceZone(struct RoadTile *pTile, int nPosition);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "AdvanceRacerFrame",
+        "CalculateRacerSpeed",
+        "ClampRacerToTrackBounds",
+        "ClassifyRoadSurfaceZone",
+        "GetSurfaceHeightAtOffset",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerControlSim",
+        "UpdateRacerNode",
+        "UpdateRacerVerticalBasic",
+        "UpdateRacerVerticalMotion"
+      ],
+      "reason": "ClassifyRoadSurfaceZone's prototype, repeated from the top of the file. The join's recipe removed this repeat from BIKESTEER's text, where it stood ahead of the drag table; its two named parameters give CalculateRacerSpeed its count. Without it alone, CalculateRacerSpeed, UpdateRacerNode, AdvanceRacerFrame, GetSurfaceHeightAtOffset, ClassifyRoadSurfaceZone, UpdateRacerVerticalMotion, UpdateRacerVerticalBasic, UpdateRacerControlSim, ClampRacerToTrackBounds, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-2",
+      "kind": "declarations",
+      "before": "// UpdateRacerGear @ 0x004391d0 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);"
+      ],
+      "count": 6,
+      "cost": 1,
+      "functions": [
+        "AdvanceRacerFrame",
+        "ClampRacerToTrackBounds",
+        "ClassifyRoadSurfaceZone",
+        "GetSurfaceHeightAtOffset",
+        "IntegratePassiveMotion",
+        "IntegrateStepCurveAndGrade",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerNode",
+        "UpdateRacerVerticalBasic",
+        "UpdateRacerVerticalMotion"
+      ],
+      "reason": "EmitTrackSpriteQuad repeated from SPRITEQUAD.H ahead of UpdateRacerGear, where BIKEPHYSICS.C's own code begins. Nothing calls it here. After BIKEPHYSICS-1's two names, its 6 named parameters bring the opening functions to a count at which they compile as in retail again. Without it alone, UpdateRacerNode, IntegrateStepCurveAndGrade, AdvanceRacerFrame, IntegratePassiveMotion, GetSurfaceHeightAtOffset, ClassifyRoadSurfaceZone, UpdateRacerVerticalMotion, UpdateRacerVerticalBasic, ClampRacerToTrackBounds, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-3",
+      "kind": "declarations",
+      "before": "// AdvanceRacerFrame @ 0x004395e0 -- __fastcall(ECX = bike or rider).",
+      "text": [
+        "HDDEDATA WINAPI DdeClientTransaction(LPBYTE pData, DWORD cbData, HCONV hConv, HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);",
+        "BOOL WINAPI EnumJobsA( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumJobsW( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "HDDEDATA WINAPI DdeCreateDataHandle(DWORD idInst, LPBYTE pSrc, DWORD cb, DWORD cbOff, HSZ hszItem, UINT wFmt, UINT afCmd);",
+        "BOOL WINAPI EnumPrintProcessorDatatypesA( LPSTR pName, LPSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorDatatypesW( LPWSTR pName, LPWSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersA( DWORD Flags, LPSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersW( DWORD Flags, LPWSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "LONG WINAPI DocumentPropertiesA( HWND hWnd, HANDLE hPrinter, LPSTR pDeviceName, PDEVMODEA pDevModeOutput, PDEVMODEA pDevModeInput, DWORD fMode );",
+        "LONG WINAPI DocumentPropertiesW( HWND hWnd, HANDLE hPrinter, LPWSTR pDeviceName, PDEVMODEW pDevModeOutput, PDEVMODEW pDevModeInput, DWORD fMode );",
+        "BOOL WINAPI EnumFormsA( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumFormsW( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI AddFormA( HANDLE hPrinter, DWORD Level, LPBYTE pForm );"
+      ],
+      "count": 114,
+      "cost": 17,
+      "functions": [
+        "AdvanceRacerFrame",
+        "ClampRacerToTrackBounds",
+        "ClassifyRoadSurfaceZone",
+        "GetSurfaceHeightAtOffset",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerVerticalBasic",
+        "UpdateRacerVerticalMotion"
+      ],
+      "reason": "Seventeen period winspool.h and ddeml.h prototypes ahead of AdvanceRacerFrame, the largest the headers the file includes declare, so the count is reached with the fewest declarations; nothing calls them. Joined after BIKESTEER's two functions, AdvanceRacerFrame needs 114 more counted names than the text ahead of it gives. Without them alone, AdvanceRacerFrame, GetSurfaceHeightAtOffset, ClassifyRoadSurfaceZone, UpdateRacerVerticalMotion, UpdateRacerVerticalBasic, ClampRacerToTrackBounds, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-4",
+      "kind": "declarations",
+      "before": "// GetSurfaceHeightAtOffset @ 0x00439b10 -- __fastcall(ECX = road tile, EDX = lane in 8.8),",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall CommitRacerStateTransition(struct Racer *pBike, int nState, struct Racer *pTarget);",
+        "void __fastcall ComputeRacerViewAngles(struct Entity *pEntity, int *pAngles, struct TileView *pView);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "void __fastcall MoveRacerForward(struct Entity *pRacer, int nDistance, BYTE bIntegrate);",
+        "void __fastcall SendForkChoice(struct Racer *pRacer, int nBranch, int nPosition);"
+      ],
+      "count": 33,
+      "cost": 9,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "GetSurfaceHeightAtOffset",
+        "SelectRacerAnimFrame",
+        "UpdateRacerVerticalMotion"
+      ],
+      "reason": "Nine prototypes repeated from BIKEIMPACT.H, SPRITEQUAD.H, RACEMOVE.H, RACERCONTROL.H, RACERFLOW.H and TRAFFICVIEW.H ahead of GetSurfaceHeightAtOffset. Nothing calls them here. Their 33 named parameters give it its count in the joined file. Without them alone, GetSurfaceHeightAtOffset, UpdateRacerVerticalMotion, ClampRacerToTrackBounds and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-P2-1",
+      "kind": "preprocessor",
+      "before": "enum { ACCEL_BIKE = 0x04, ACCEL_RIDER = 0x08, ACCEL_ROADSIDE = 0x20, ACCEL_HARD_SURFACE = 1,",
+      "text": [
+        "#include <malloc.h>"
+      ],
+      "count": 12,
+      "cost": 1,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerVerticalBasic",
+        "UpdateRacerVerticalMotion"
+      ],
+      "reason": "malloc.h supplies the declaration count ahead of the acceleration flags and vertical-motion code."
+    },
+    {
+      "id": "BIKEPHYSICS-5",
+      "kind": "declarations",
+      "before": "// UpdateRacerVerticalMotion @ 0x0043a190 -- __fastcall(ECX = entity); ground contact, bounce and ejection update vertical motion.",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall CommitRacerStateTransition(struct Racer *pBike, int nState, struct Racer *pTarget);",
+        "void __fastcall ComputeRacerViewAngles(struct Entity *pEntity, int *pAngles, struct TileView *pView);"
+      ],
+      "count": 24,
+      "cost": 6,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerVerticalBasic",
+        "UpdateRacerVerticalMotion"
+      ],
+      "reason": "Six prototypes repeated from BIKEIMPACT.H, SPRITEQUAD.H, RACERCONTROL.H and TRAFFICVIEW.H ahead of UpdateRacerVerticalMotion. Nothing calls them here. Their 24 named parameters give it its count in the joined file, in place of the five BIKEPHYSICS.C carried there before the join. Without them alone, UpdateRacerVerticalMotion, UpdateRacerVerticalBasic, ClampRacerToTrackBounds, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-6",
+      "kind": "declarations",
+      "before": "// UpdateRacerVerticalBasic @ 0x0044bab0 (anniversary) -- __fastcall(ECX = entity).",
+      "text": [
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);"
+      ],
+      "count": 13,
+      "cost": 3,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerVerticalBasic"
+      ],
+      "reason": "Three prototypes repeated from headers the file includes, ahead of the anniversary-only UpdateRacerVerticalBasic: SendRiderEjection (BIKEIMPACT.H), SetNetworkDirtyFlag (RACEWIRE.H) and EmitTrackSpriteQuad (SPRITEQUAD.H). Their 13 named parameters keep it the code the racer-variant verifier checks; retail's linker discards the procedure. Without them alone, UpdateRacerVerticalBasic, ClampRacerToTrackBounds, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-P2-2",
+      "kind": "preprocessor",
+      "before": "// These headers contribute 207 declaration IDs; the five named parameters",
+      "text": [
+        "#include <time.h>"
+      ],
+      "count": 30,
+      "cost": 1,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame"
+      ],
+      "reason": "Keep time.h's declarations ahead of the animation-frame and track-bound calculations."
+    },
+    {
+      "id": "BIKEPHYSICS-P2-3",
+      "kind": "preprocessor",
+      "before": "// The parameter is unnamed on purpose: named, it moves ClampRacerToTrackBounds.",
+      "text": [
+        "#include <io.h>"
+      ],
+      "count": 74,
+      "cost": 1,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerControlSim"
+      ],
+      "reason": "io.h contributes compiler names at the unnamed-parameter boundary used by the track and animation routines."
+    },
+    {
+      "id": "BIKEPHYSICS-P2-4",
+      "kind": "preprocessor",
+      "before": "// The parameter is unnamed on purpose: named, it moves ClampRacerToTrackBounds.",
+      "text": [
+        "#include <stdio.h>"
+      ],
+      "count": 103,
+      "cost": 1,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerControlSim"
+      ],
+      "reason": "stdio.h contributes a separate set of names at the same boundary as io.h; neither header replaces the other."
+    },
+    {
+      "id": "BIKEPHYSICS-7",
+      "kind": "declarations",
+      "before": "// UpdateRacerControlSim @ 0x0043a580 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall AdvanceRacerFrame(struct Racer *pEntity);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState",
+        "UpdateRacerControlSim"
+      ],
+      "reason": "AdvanceRacerFrame's prototype, repeated from RACERFLOW.H ahead of UpdateRacerControlSim. Nothing calls it here. Its one named parameter gives UpdateRacerControlSim its count in the joined file. Without it alone, UpdateRacerControlSim, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-8",
+      "kind": "declarations",
+      "before": "// ClampRacerToTrackBounds @ 0x0043a610 -- __fastcall(ECX = entity); previous-tile edges distinguish front impacts from lateral ones.",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall UpdateRacerNode(struct Entity *pRacer, int);"
+      ],
+      "count": 7,
+      "cost": 2,
+      "functions": [
+        "ClampRacerToTrackBounds",
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState"
+      ],
+      "reason": "Two prototypes repeated ahead of ClampRacerToTrackBounds: EmitTrackSpriteQuad from SPRITEQUAD.H, which the file includes, and UpdateRacerNode as this file declares it, with its second parameter unnamed. Nothing calls them here. Their 7 named parameters give ClampRacerToTrackBounds its count. Without them alone, ClampRacerToTrackBounds, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-9",
+      "kind": "declarations",
+      "before": "// TickAnimSequenceState @ 0x0043ae90 -- __fastcall(ECX = channel).",
+      "text": [
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "SelectRacerAnimFrame",
+        "TickAnimSequenceState"
+      ],
+      "reason": "SendRiderEjection repeated from BIKEIMPACT.H ahead of TickAnimSequenceState. Its 4 named parameters give TickAnimSequenceState its count. Without it alone, TickAnimSequenceState and SelectRacerAnimFrame compile differently."
+    },
+    {
+      "id": "BIKEPHYSICS-H2-1",
+      "kind": "declarations",
+      "before": "// The bits of a cel's flag word that SelectRacerAnimFrame reads. Bits 11 to 15 each add a fraction",
+      "text": [
+        "struct ShapeFrame *__fastcall SelectShapeFrameRecord(struct AnimShape *pShape, int);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "SelectRacerAnimFrame"
+      ],
+      "reason": "SelectRacerAnimFrame needs SelectShapeFrameRecord declared here with pShape named and the frame index unnamed."
+    },
+    {
+      "id": "BIKEPHYSICS-10",
+      "kind": "declarations",
+      "before": "// SelectRacerAnimFrame @ 0x0043af60 -- __fastcall(ECX = entity, EDX = tile view).",
+      "text": [
+        "WINADVAPI SC_HANDLE WINAPI CreateServiceA( SC_HANDLE hSCManager, LPCSTR lpServiceName, LPCSTR lpDisplayName, DWORD dwDesiredAccess, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCSTR lpBinaryPathName, LPCSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCSTR lpDependencies, LPCSTR lpServiceStartName, LPCSTR lpPassword );",
+        "WINADVAPI SC_HANDLE WINAPI CreateServiceW( SC_HANDLE hSCManager, LPCWSTR lpServiceName, LPCWSTR lpDisplayName, DWORD dwDesiredAccess, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCWSTR lpBinaryPathName, LPCWSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCWSTR lpDependencies, LPCWSTR lpServiceStartName, LPCWSTR lpPassword );",
+        "WINUSERAPI HWND WINAPI CreateWindowExA( DWORD dwExStyle, LPCSTR lpClassName, LPCSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent , HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam);",
+        "WINUSERAPI HWND WINAPI CreateWindowExW( DWORD dwExStyle, LPCWSTR lpClassName, LPCWSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent , HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam);",
+        "WINADVAPI BOOL WINAPI ObjectOpenAuditAlarmA ( LPCSTR SubsystemName, LPVOID HandleId, LPSTR ObjectTypeName, LPSTR ObjectName, PSECURITY_DESCRIPTOR pSecurityDescriptor, HANDLE ClientToken, DWORD DesiredAccess, DWORD GrantedAccess, PPRIVILEGE_SET Privileges, BOOL ObjectCreation, BOOL AccessGranted, LPBOOL GenerateOnClose );",
+        "WINADVAPI BOOL WINAPI ObjectOpenAuditAlarmW ( LPCWSTR SubsystemName, LPVOID HandleId, LPWSTR ObjectTypeName, LPWSTR ObjectName, PSECURITY_DESCRIPTOR pSecurityDescriptor, HANDLE ClientToken, DWORD DesiredAccess, DWORD GrantedAccess, PPRIVILEGE_SET Privileges, BOOL ObjectCreation, BOOL AccessGranted, LPBOOL GenerateOnClose );",
+        "WINADVAPI BOOL WINAPI AccessCheckAndAuditAlarmA ( LPCSTR SubsystemName, LPVOID HandleId, LPSTR ObjectTypeName, LPSTR ObjectName, PSECURITY_DESCRIPTOR SecurityDescriptor, DWORD DesiredAccess, PGENERIC_MAPPING GenericMapping, BOOL ObjectCreation, LPDWORD GrantedAccess, LPBOOL AccessStatus, LPBOOL pfGenerateOnClose );",
+        "WINADVAPI BOOL WINAPI AccessCheckAndAuditAlarmW ( LPCWSTR SubsystemName, LPVOID HandleId, LPWSTR ObjectTypeName, LPWSTR ObjectName, PSECURITY_DESCRIPTOR SecurityDescriptor, DWORD DesiredAccess, PGENERIC_MAPPING GenericMapping, BOOL ObjectCreation, LPDWORD GrantedAccess, LPBOOL AccessStatus, LPBOOL pfGenerateOnClose );",
+        "WINADVAPI BOOL WINAPI AllocateAndInitializeSid ( PSID_IDENTIFIER_AUTHORITY pIdentifierAuthority, BYTE nSubAuthorityCount, DWORD nSubAuthority0, DWORD nSubAuthority1, DWORD nSubAuthority2, DWORD nSubAuthority3, DWORD nSubAuthority4, DWORD nSubAuthority5, DWORD nSubAuthority6, DWORD nSubAuthority7, PSID *pSid );",
+        "WINADVAPI BOOL WINAPI ChangeServiceConfigA( SC_HANDLE hService, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCSTR lpBinaryPathName, LPCSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCSTR lpDependencies, LPCSTR lpServiceStartName, LPCSTR lpPassword, LPCSTR lpDisplayName );",
+        "WINADVAPI BOOL WINAPI ChangeServiceConfigW( SC_HANDLE hService, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCWSTR lpBinaryPathName, LPCWSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCWSTR lpDependencies, LPCWSTR lpServiceStartName, LPCWSTR lpPassword, LPCWSTR lpDisplayName );",
+        "WINADVAPI BOOL WINAPI CreateProcessAsUserA ( HANDLE hToken, LPCSTR lpApplicationName, LPSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCSTR lpCurrentDirectory, LPSTARTUPINFOA lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation );",
+        "WINADVAPI BOOL WINAPI CreateProcessAsUserW ( HANDLE hToken, LPCWSTR lpApplicationName, LPWSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCWSTR lpCurrentDirectory, LPSTARTUPINFOW lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation );",
+        "WINADVAPI BOOL WINAPI MakeAbsoluteSD ( PSECURITY_DESCRIPTOR pSelfRelativeSecurityDescriptor, PSECURITY_DESCRIPTOR pAbsoluteSecurityDescriptor, LPDWORD lpdwAbsoluteSecurityDescriptorSize, PACL pDacl, LPDWORD lpdwDaclSize, PACL pSacl, LPDWORD lpdwSaclSize, PSID pOwner, LPDWORD lpdwOwnerSize, PSID pPrimaryGroup, LPDWORD lpdwPrimaryGroupSize );",
+        "WINUSERAPI HWND WINAPI CreateMDIWindowA( LPSTR lpClassName, LPSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent, HINSTANCE hInstance, LPARAM lParam );",
+        "WINUSERAPI HWND WINAPI CreateMDIWindowW( LPWSTR lpClassName, LPWSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent, HINSTANCE hInstance, LPARAM lParam );",
+        "WINBASEAPI BOOL WINAPI CreateProcessA( LPCSTR lpApplicationName, LPSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCSTR lpCurrentDirectory, LPSTARTUPINFOA lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation );",
+        "WINBASEAPI BOOL WINAPI CreateProcessW( LPCWSTR lpApplicationName, LPWSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCWSTR lpCurrentDirectory, LPSTARTUPINFOW lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation );",
+        "WINUSERAPI BOOL WINAPI DrawIconEx(HDC hdc, int xLeft, int yTop, HICON hIcon, int cxWidth, int cyWidth, UINT istepIfAniCur, HBRUSH hbrFlickerFreeDraw, UINT diFlags);",
+        "WINUSERAPI BOOL WINAPI GrayStringA( HDC hDC, HBRUSH hBrush, GRAYSTRINGPROC lpOutputFunc, LPARAM lpData, int nCount, int X, int Y, int nWidth, int nHeight);",
+        "WINUSERAPI BOOL WINAPI GrayStringW( HDC hDC, HBRUSH hBrush, GRAYSTRINGPROC lpOutputFunc, LPARAM lpData, int nCount, int X, int Y, int nWidth, int nHeight);",
+        "WINADVAPI BOOL WINAPI ReportEventA ( HANDLE hEventLog, WORD wType, WORD wCategory, DWORD dwEventID, PSID lpUserSid, WORD wNumStrings, DWORD dwDataSize, LPCSTR *lpStrings, LPVOID lpRawData );",
+        "WINADVAPI BOOL WINAPI ReportEventW ( HANDLE hEventLog, WORD wType, WORD wCategory, DWORD dwEventID, PSID lpUserSid, WORD wNumStrings, DWORD dwDataSize, LPCWSTR *lpStrings, LPVOID lpRawData );",
+        "WINADVAPI BOOL WINAPI AccessCheck ( PSECURITY_DESCRIPTOR pSecurityDescriptor, HANDLE ClientToken, DWORD DesiredAccess, PGENERIC_MAPPING GenericMapping, PPRIVILEGE_SET PrivilegeSet, LPDWORD PrivilegeSetLength, LPDWORD GrantedAccess, LPBOOL AccessStatus );",
+        "WINBASEAPI HANDLE WINAPI CreateNamedPipeA( LPCSTR lpName, DWORD dwOpenMode, DWORD dwPipeMode, DWORD nMaxInstances, DWORD nOutBufferSize, DWORD nInBufferSize, DWORD nDefaultTimeOut, LPSECURITY_ATTRIBUTES lpSecurityAttributes );",
+        "WINBASEAPI HANDLE WINAPI CreateNamedPipeW( LPCWSTR lpName, DWORD dwOpenMode, DWORD dwPipeMode, DWORD nMaxInstances, DWORD nOutBufferSize, DWORD nInBufferSize, DWORD nDefaultTimeOut, LPSECURITY_ATTRIBUTES lpSecurityAttributes );",
+        "HDDEDATA WINAPI DdeClientTransaction(LPBYTE pData, DWORD cbData, HCONV hConv, HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);",
+        "WINUSERAPI HDWP WINAPI DeferWindowPos( HDWP hWinPosInfo, HWND hWnd, HWND hWndInsertAfter , int x, int y, int cx, int cy, UINT uFlags);",
+        "WINBASEAPI BOOL WINAPI DeviceIoControl( HANDLE hDevice, DWORD dwIoControlCode, LPVOID lpInBuffer, DWORD nInBufferSize, LPVOID lpOutBuffer, DWORD nOutBufferSize, LPDWORD lpBytesReturned, LPOVERLAPPED lpOverlapped );",
+        "BOOL WINAPI EnumJobsA( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumJobsW( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "WINADVAPI BOOL WINAPI EnumServicesStatusA( SC_HANDLE hSCManager, DWORD dwServiceType, DWORD dwServiceState, LPENUM_SERVICE_STATUSA lpServices, DWORD cbBufSize, LPDWORD pcbBytesNeeded, LPDWORD lpServicesReturned, LPDWORD lpResumeHandle );",
+        "WINADVAPI BOOL WINAPI EnumServicesStatusW( SC_HANDLE hSCManager, DWORD dwServiceType, DWORD dwServiceState, LPENUM_SERVICE_STATUSW lpServices, DWORD cbBufSize, LPDWORD pcbBytesNeeded, LPDWORD lpServicesReturned, LPDWORD lpResumeHandle );",
+        "WINBASEAPI BOOL WINAPI GetVolumeInformationA( LPCSTR lpRootPathName, LPSTR lpVolumeNameBuffer, DWORD nVolumeNameSize, LPDWORD lpVolumeSerialNumber, LPDWORD lpMaximumComponentLength, LPDWORD lpFileSystemFlags, LPSTR lpFileSystemNameBuffer, DWORD nFileSystemNameSize );",
+        "WINBASEAPI BOOL WINAPI GetVolumeInformationW( LPCWSTR lpRootPathName, LPWSTR lpVolumeNameBuffer, DWORD nVolumeNameSize, LPDWORD lpVolumeSerialNumber, LPDWORD lpMaximumComponentLength, LPDWORD lpFileSystemFlags, LPWSTR lpFileSystemNameBuffer, DWORD nFileSystemNameSize );",
+        "WINUSERAPI int WINAPI ScrollWindowEx( HWND hWnd, int dx, int dy, CONST RECT *prcScroll, CONST RECT *prcClip , HRGN hrgnUpdate, LPRECT prcUpdate, UINT flags);",
+        "WINUSERAPI LONG WINAPI TabbedTextOutA( HDC hDC, int X, int Y, LPCSTR lpString, int nCount, int nTabPositions, LPINT lpnTabStopPositions, int nTabOrigin);",
+        "WINUSERAPI LONG WINAPI TabbedTextOutW( HDC hDC, int X, int Y, LPCWSTR lpString, int nCount, int nTabPositions, LPINT lpnTabStopPositions, int nTabOrigin);",
+        "WINBASEAPI int WINAPI WideCharToMultiByte( UINT CodePage, DWORD dwFlags, LPCWSTR lpWideCharStr, int cchWideChar, LPSTR lpMultiByteStr, int cchMultiByte, LPCSTR lpDefaultChar, LPBOOL lpUsedDefaultChar);",
+        "WINBASEAPI BOOL WINAPI BackupRead( HANDLE hFile, LPBYTE lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, BOOL bAbort, BOOL bProcessSecurity, LPVOID *lpContext );",
+        "WINBASEAPI BOOL WINAPI BackupWrite( HANDLE hFile, LPBYTE lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, BOOL bAbort, BOOL bProcessSecurity, LPVOID *lpContext );",
+        "WINBASEAPI BOOL WINAPI CallNamedPipeA( LPCSTR lpNamedPipeName, LPVOID lpInBuffer, DWORD nInBufferSize, LPVOID lpOutBuffer, DWORD nOutBufferSize, LPDWORD lpBytesRead, DWORD nTimeOut );",
+        "WINBASEAPI BOOL WINAPI CallNamedPipeW( LPCWSTR lpNamedPipeName, LPVOID lpInBuffer, DWORD nInBufferSize, LPVOID lpOutBuffer, DWORD nOutBufferSize, LPDWORD lpBytesRead, DWORD nTimeOut );",
+        "WINADVAPI BOOL WINAPI AddAccessAllowedAce ( PACL pAcl, DWORD dwAceRevision, DWORD AccessMask, PSID pSid );"
+      ],
+      "count": 407,
+      "cost": 44,
+      "functions": [
+        "SelectRacerAnimFrame"
+      ],
+      "reason": "Forty-four period winbase.h, winuser.h, winsvc.h, winspool.h, ddeml.h and winnls.h prototypes ahead of SelectRacerAnimFrame, the largest the headers the file includes declare, so the count is reached with the fewest declarations; nothing calls them. Joined after BIKEPHYSICS.C's code, SelectRacerAnimFrame's locals are numbered 1,289 higher than in FRAMESELECT.C alone, and it compiles as in retail again at 407 more counted names and at no smaller count. Without it alone, SelectRacerAnimFrame compiles differently."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Local configuration, build products and test output
+/toolchain.local.bat
+/reccmp-user.yml
+/build/
+/.venv/
+/.ci-durations.json*
+/.spike/
+__pycache__/
+*.pyc
+*.[Pp][Dd][Bb]
+*.[Oo][Bb][Jj]
+
+# Never distribute game binaries, private reference images/databases or text dumps.
+*.[Ee][Xx][Ee]
+*.[Ee][Nn][Cc]
+*.[Gg][Zz][Ff]
+*.[Gg][Pp][Rr]
+*.[Rr][Ee][Pp]/
+[Ee][Nn][Uu]_[Ss][Tt][Rr][Ii][Nn][Gg][Ss].[Tt][Xx][Tt]
+/build32/
+/game-data/
+/references/

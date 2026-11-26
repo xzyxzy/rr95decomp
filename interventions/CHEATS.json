@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "unit": "CHEATS.C",
+  "interventions": [
+    {
+      "id": "CHEATS-1",
+      "kind": "declarations",
+      "before": "// ProcessKeyCommand @ 0x00402ef0 -- __fastcall(CL = signed character, EDX = command table).",
+      "text": [
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall DispatchKeyCommand(char bKey);",
+        "void __fastcall ProcessKeyCommand(char bKey, KeyCommand *pCommands);"
+      ],
+      "count": 16,
+      "cost": 6,
+      "functions": [
+        "ProcessKeyCommand"
+      ],
+      "reason": "Six prototypes repeated from headers this file includes: DispatchKeyCommand and ProcessKeyCommand, the function that follows, from KEYCOMMAND.H; ReleaseRacerOwnership and SetNetworkDirtyFlag from RACEWIRE.H; InsertSortedListNode from OBJPOOL.H; and PhonebookDialogProc from PHONEBOOK.H. Nothing calls the last four here, and no declaration in this file has enough named parameters to supply the count. A repeated prototype counts only its named parameters, 16 in all. Joining KEYCOMMAND.C into this file changed the number of declarations ahead of ProcessKeyCommand, and these make it compile as it did on its own."
+    }
+  ]
+}

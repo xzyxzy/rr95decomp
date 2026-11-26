@@ -1,0 +1,408 @@
+{
+  "format": 1,
+  "unit": "MENUSCREENS.C",
+  "interventions": [
+    {
+      "id": "MENUSCREENS-1",
+      "kind": "declarations",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "WINBASEAPI BOOL WINAPI DeviceIoControl( HANDLE hDevice, DWORD dwIoControlCode, LPVOID lpInBuffer, DWORD nInBufferSize, LPVOID lpOutBuffer, DWORD nOutBufferSize, LPDWORD lpBytesReturned, LPOVERLAPPED lpOverlapped );",
+        "extern HWND g_hMousePressedWindow;",
+        "extern int g_dwCurrentScreen;",
+        "extern BYTE g_nDialogCursorDepth;",
+        "extern BYTE g_bIsNetworkHost, g_bHasJoinedNetwork, g_bBindingAnyButtonPressed;",
+        "extern BYTE g_abLocalPlayer[32];",
+        "extern char **g_pLocaleStrings;",
+        "void __fastcall ClearControlBinding(ControlBinding *pBinding);",
+        "extern HWND g_dwMainWindow;",
+        "extern HWND g_ahDlgWindows[DIALOG_WINDOW_COUNT];",
+        "extern MenuControl *g_apDialogControls[DIALOG_WINDOW_COUNT], *g_pFocusedDialogItem;",
+        "extern POINT g_LastCursorScreenPos;",
+        "extern BYTE g_bPopupBoxVisible, g_bAlternateArtwork;",
+        "void __fastcall RenderDialogItem(MenuControl *pControl, MenuControl *pFocused);"
+      ],
+      "count": 11,
+      "cost": 14,
+      "functions": [
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "MainDialogProc",
+        "OnBuyBike",
+        "PrepareResultsScreen",
+        "RashRootWndProc",
+        "RecordRaceResult",
+        "RenderDialogAreas",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "Place DeviceIoControl, the dialog globals and the control/render declarations ahead of FRONTEND.H in dispatcher order."
+    },
+    {
+      "id": "MENUSCREENS-1-part2",
+      "kind": "declarations",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "void __fastcall HandleDialogCommand(MenuControl *pControl);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "AcknowledgeRaceResult",
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "DrawDialogText",
+        "MainDialogProc",
+        "RashRootWndProc",
+        "RecordRaceResult",
+        "RefreshDialogFocus",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "The early HandleDialogCommand prototype puts pControl into the count before FRONTEND.H."
+    },
+    {
+      "id": "MENUSCREENS-1-part3",
+      "kind": "symbol-order",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "void __fastcall HandleDialogKeyboard(HWND, UINT, WPARAM);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "ArrangeDialogControls",
+        "MainDialogProc",
+        "RefreshDialogFocus",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "Declare HandleDialogKeyboard before FRONTEND.H; its later MENUINPUT.H signature does not preserve dispatcher symbol order here."
+    },
+    {
+      "id": "MENUSCREENS-1-part4",
+      "kind": "symbol-order",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "void __fastcall SelectRiderSlot(UINT);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "ArrangeDialogControls",
+        "MainDialogProc",
+        "RefreshDialogFocus",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "SelectRiderSlot must enter the dispatcher's symbol order before FRONTEND.H even though MENUINPUT.H supplies its public signature."
+    },
+    {
+      "id": "MENUSCREENS-1-part5",
+      "kind": "symbol-order",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "char *__fastcall GetSceneName(int, const MenuControl *);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "ArrangeDialogControls",
+        "MainDialogProc",
+        "RefreshDialogFocus",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "Put GetSceneName ahead of FRONTEND.H. Waiting for its public MENUINPUT.H declaration changes the dialog dispatch code."
+    },
+    {
+      "id": "MENUSCREENS-1-part6",
+      "kind": "symbol-order",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "char *__fastcall GetResultScreenArtName(int, int, UINT);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "ArrangeDialogControls",
+        "MainDialogProc",
+        "RefreshDialogFocus",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "GetResultScreenArtName's unnamed prototype before FRONTEND.H fixes its place in the dispatcher, not its parameter count."
+    },
+    {
+      "id": "MENUSCREENS-1-part7",
+      "kind": "declarations",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "void __stdcall CaptureScreen(void);",
+        "void __cdecl ShowErrorMessage(const char *pszCaption, const char *pszFormat, ...);",
+        "extern int g_nDialogControlBase, g_nDialogLastControl;",
+        "extern char g_szEmpty[1];",
+        "extern int g_nSplashScrollStep;",
+        "void __fastcall WaitForControlInput(ControlBinding *pBinding);",
+        "extern HWND g_hSpaceDownButton;",
+        "extern HWND g_hReturnDownButton;",
+        "extern HWND g_hEscapeDownButton;",
+        "extern char g_szVersionString[];",
+        "extern char *g_pVersionString;",
+        "extern HFONT g_hFontQualifiedStamp;",
+        "extern BYTE g_bScreenShiftHeld;",
+        "WINBASEAPI HANDLE WINAPI CreateRemoteThread( HANDLE hProcess, LPSECURITY_ATTRIBUTES lpThreadAttributes, DWORD dwStackSize, LPTHREAD_START_ROUTINE lpStartAddress, LPVOID lpParameter, DWORD dwCreationFlags, LPDWORD lpThreadId );",
+        "extern int g_dwDialogControlCount;"
+      ],
+      "count": 15,
+      "cost": 15,
+      "functions": [
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "DrawDialogText",
+        "MainDialogProc",
+        "RashRootWndProc",
+        "RecordRaceResult",
+        "RefreshDialogFocus",
+        "RenderDialogAreas",
+        "ResetDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "A split of the original DIALPROC declaration-order record. These exact original declarations stay in their original order; individually essential prototypes now have cost-one records."
+    },
+    {
+      "id": "MENUSCREENS-8",
+      "kind": "declarations",
+      "before": "int __fastcall OnThrashModeSelected(MenuControl *pControl);",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "AddRaceResult",
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "DrawDialogMessage",
+        "DrawDialogText",
+        "HandleMusicChangeMessage",
+        "MainDialogProc",
+        "RashRootWndProc",
+        "RecordRaceResult",
+        "RenderDialogAreas",
+        "SwitchScreen"
+      ],
+      "reason": "One declaration moved out of ROSTERUI.H, where it stood only for its count: g_szIpxHostNodeFormat. Its five counted names keep the code below at the count it had with it in ROSTERUI.H. It goes in after the LOBBY.H include, which brings in ROSTERUI.H."
+    },
+    {
+      "id": "MENUSCREENS-9",
+      "kind": "declarations",
+      "before": "void __fastcall DrawControlHelpText(MenuControl *);",
+      "text": [
+        "void __fastcall DrawDialogText(HWND, char *, UINT, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DrawDialogText",
+        "RenderDialogItem"
+      ],
+      "reason": "One prototype moved out of src: DrawDialogText. DrawDialogText leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in RenderDialogItem and DrawDialogText."
+    },
+    {
+      "id": "MENUSCREENS-10",
+      "kind": "declarations",
+      "before": "void __fastcall DrawControlHelpText(MenuControl *);",
+      "text": [
+        "void __fastcall DrawTextWithEffects(HWND, HDC, COLORREF, char *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DrawTextWithEffects",
+        "RenderDialogItem"
+      ],
+      "reason": "One prototype moved out of src: DrawTextWithEffects. DrawTextWithEffects leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in RenderDialogItem and DrawTextWithEffects."
+    },
+    {
+      "id": "MENUSCREENS-11",
+      "kind": "declarations",
+      "before": "// RenderDialogItem @ 0x0041fc90 -- __fastcall(ECX = control, EDX = focused control).",
+      "text": [
+        "void __fastcall BuildStatusLineText(DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "BuildStatusLineText",
+        "RenderDialogItem"
+      ],
+      "reason": "One prototype moved out of src: BuildStatusLineText. BuildStatusLineText leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in RenderDialogItem and BuildStatusLineText."
+    },
+    {
+      "id": "MENUSCREENS-17",
+      "kind": "declarations",
+      "before": "// RenderDialogItem @ 0x0041fc90 -- __fastcall(ECX = control, EDX = focused control).",
+      "text": [
+        "BYTE __fastcall TranslateControlId(DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "RenderDialogItem",
+        "TranslateControlId"
+      ],
+      "reason": "One prototype moved out of src: TranslateControlId. TranslateControlId leaves its parameters unnamed, as it did in src. This is the declaration the code below calls TranslateControlId through. Its one counted name keeps the code below at the count it had with it in src. The insertion goes ahead of the next line that occurs once in the file, after an enum of constants; the code is the same. Without this record alone the unit does not compile: the compiler reports diagnostics in RenderDialogItem and TranslateControlId."
+    },
+    {
+      "id": "MENUSCREENS-2",
+      "kind": "declarations",
+      "before": "// DrawDialogText @ 0x00420470 -- __fastcall(ECX = window, EDX = text), stack format and flags.",
+      "text": [
+        "void __fastcall CreateRiderDataPacket(int nSlot, DWORD dwFlags);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "AcknowledgeRaceResult",
+        "AddRaceResult",
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "DrawDialogText",
+        "KeyboardHookProc",
+        "MainDialogProc",
+        "RashRootWndProc",
+        "RecordRaceResult",
+        "SwitchScreen"
+      ],
+      "reason": "One prototype repeated: CreateRiderDataPacket from NETSESSION.H, two named parameters; nothing calls it here. Without this record alone DrawDialogText and the nine other functions listed here compile differently. DrawControlHelpText changes as well, only in the label of its floating-point constant, which cl 10 numbers after the whole file."
+    },
+    {
+      "id": "MENUSCREENS-16",
+      "kind": "declarations",
+      "before": "// DrawControlHelpText @ 0x00420810 -- __fastcall(ECX = control); draws its localized help text.",
+      "text": [
+        "int __fastcall BikeTypeToModelNameId(BYTE);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "BikeTypeToModelNameId",
+        "BuildStatusLineText"
+      ],
+      "reason": "One prototype moved out of src: BikeTypeToModelNameId. BikeTypeToModelNameId leaves its parameters unnamed, as it did in src. This is the declaration the code below calls BikeTypeToModelNameId through. Its one counted name keeps the code below at the count it had with it in src. The insertion goes ahead of the next line that occurs once in the file, after an enum of constants; the code is the same. Without this record alone the unit does not compile: the compiler reports diagnostics in BuildStatusLineText and BikeTypeToModelNameId."
+    },
+    {
+      "id": "MENUSCREENS-3",
+      "kind": "declarations",
+      "before": "// RecordRaceResult @ 0x004210a0 -- __fastcall(ECX = racer, EDX = name); result, ticks and local flag on stack.",
+      "text": [
+        "WINBASEAPI HANDLE WINAPI CreateRemoteThread( HANDLE hProcess, LPSECURITY_ATTRIBUTES lpThreadAttributes, DWORD dwStackSize, LPTHREAD_START_ROUTINE lpStartAddress, LPVOID lpParameter, DWORD dwCreationFlags, LPDWORD lpThreadId );",
+        "WINBASEAPI BOOL WINAPI DeviceIoControl( HANDLE hDevice, DWORD dwIoControlCode, LPVOID lpInBuffer, DWORD nInBufferSize, LPVOID lpOutBuffer, DWORD nOutBufferSize, LPDWORD lpBytesReturned, LPOVERLAPPED lpOverlapped );"
+      ],
+      "count": 15,
+      "cost": 2,
+      "functions": [
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "MainDialogProc",
+        "RashRootWndProc",
+        "RecordRaceResult",
+        "RefreshDialogFocus",
+        "SwitchScreen"
+      ],
+      "reason": "Two period winbase.h prototypes repeated, reached through windows.h: CreateRemoteThread and DeviceIoControl, 15 named parameters; nothing calls them here. The project's declarations this early supply fewer names in more lines. Without this record alone RecordRaceResult, RefreshDialogFocus and the four functions after them listed here compile differently. DrawControlHelpText changes as well, only in the label of its floating-point constant, which cl 10 numbers after the whole file."
+    },
+    {
+      "id": "MENUSCREENS-12",
+      "kind": "declarations",
+      "before": "// Moving the defining header removes one compiler declaration ID. This named",
+      "text": [
+        "char *__fastcall FormatWeight(int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SwitchScreen"
+      ],
+      "reason": "One prototype moved out of src, where it stood only for its count: FormatWeight. FormatWeight leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "MENUSCREENS-4",
+      "kind": "declarations",
+      "before": "// SwitchScreen @ 0x00421df0 -- __fastcall(ECX = next screen; zero reloads current).",
+      "text": [
+        "void __fastcall CreateRiderDataPacket(int nSlot, DWORD dwFlags);",
+        "WINUSERAPI HWND WINAPI CreateWindowExA( DWORD dwExStyle, LPCSTR lpClassName, LPCSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent , HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam);"
+      ],
+      "count": 14,
+      "cost": 2,
+      "functions": [
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "MainDialogProc",
+        "RashRootWndProc",
+        "SwitchScreen"
+      ],
+      "reason": "Two prototypes repeated: CreateRiderDataPacket from NETSESSION.H and CreateWindowExA, a period winuser.h prototype reached through windows.h, 14 named parameters; nothing calls them here. Without this record alone SwitchScreen, ArrangeDialogControls, MainDialogProc and RashRootWndProc compile differently. DrawControlHelpText changes as well, only in the label of its floating-point constant, which cl 10 numbers after the whole file."
+    },
+    {
+      "id": "MENUSCREENS-5",
+      "kind": "declarations",
+      "before": "// ArrangeDialogControls @ 0x004224b0 -- __fastcall(ECX = count, EDX = controls), stack = focus offset, RET 4.",
+      "text": [
+        "WINADVAPI SC_HANDLE WINAPI CreateServiceA( SC_HANDLE hSCManager, LPCSTR lpServiceName, LPCSTR lpDisplayName, DWORD dwDesiredAccess, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCSTR lpBinaryPathName, LPCSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCSTR lpDependencies, LPCSTR lpServiceStartName, LPCSTR lpPassword );",
+        "WINADVAPI SC_HANDLE WINAPI CreateServiceW( SC_HANDLE hSCManager, LPCWSTR lpServiceName, LPCWSTR lpDisplayName, DWORD dwDesiredAccess, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCWSTR lpBinaryPathName, LPCWSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCWSTR lpDependencies, LPCWSTR lpServiceStartName, LPCWSTR lpPassword );"
+      ],
+      "count": 26,
+      "cost": 2,
+      "functions": [
+        "ArrangeDialogControls",
+        "DrawControlHelpText",
+        "MainDialogProc",
+        "RashRootWndProc"
+      ],
+      "reason": "Two period winsvc.h prototypes repeated, reached through windows.h: CreateServiceA and CreateServiceW, 26 named parameters; nothing calls them here. Without this record alone ArrangeDialogControls, MainDialogProc and RashRootWndProc compile differently. DrawControlHelpText changes as well, only in the label of its floating-point constant, which cl 10 numbers after the whole file."
+    },
+    {
+      "id": "MENUSCREENS-6",
+      "kind": "declarations",
+      "before": "// MainDialogProc @ 0x004227d0 -- __stdcall(HWND, UINT, WPARAM, LPARAM), RET 16.",
+      "text": [
+        "WINUSERAPI HWND WINAPI CreateWindowExA( DWORD dwExStyle, LPCSTR lpClassName, LPCSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent , HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam);",
+        "WINADVAPI SC_HANDLE WINAPI CreateServiceA( SC_HANDLE hSCManager, LPCSTR lpServiceName, LPCSTR lpDisplayName, DWORD dwDesiredAccess, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCSTR lpBinaryPathName, LPCSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCSTR lpDependencies, LPCSTR lpServiceStartName, LPCSTR lpPassword );",
+        "WINBASEAPI BOOL WINAPI CreateProcessA( LPCSTR lpApplicationName, LPSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCSTR lpCurrentDirectory, LPSTARTUPINFOA lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation );",
+        "WINBASEAPI BOOL WINAPI CreateProcessW( LPCWSTR lpApplicationName, LPWSTR lpCommandLine, LPSECURITY_ATTRIBUTES lpProcessAttributes, LPSECURITY_ATTRIBUTES lpThreadAttributes, BOOL bInheritHandles, DWORD dwCreationFlags, LPVOID lpEnvironment, LPCWSTR lpCurrentDirectory, LPSTARTUPINFOW lpStartupInfo, LPPROCESS_INFORMATION lpProcessInformation );",
+        "WINADVAPI BOOL WINAPI ReportEventA ( HANDLE hEventLog, WORD wType, WORD wCategory, DWORD dwEventID, PSID lpUserSid, WORD wNumStrings, DWORD dwDataSize, LPCSTR *lpStrings, LPVOID lpRawData );",
+        "WINADVAPI BOOL WINAPI AccessCheckAndAuditAlarmA ( LPCSTR SubsystemName, LPVOID HandleId, LPSTR ObjectTypeName, LPSTR ObjectName, PSECURITY_DESCRIPTOR SecurityDescriptor, DWORD DesiredAccess, PGENERIC_MAPPING GenericMapping, BOOL ObjectCreation, LPDWORD GrantedAccess, LPBOOL AccessStatus, LPBOOL pfGenerateOnClose );",
+        "WINADVAPI BOOL WINAPI ObjectOpenAuditAlarmA ( LPCSTR SubsystemName, LPVOID HandleId, LPSTR ObjectTypeName, LPSTR ObjectName, PSECURITY_DESCRIPTOR pSecurityDescriptor, HANDLE ClientToken, DWORD DesiredAccess, DWORD GrantedAccess, PPRIVILEGE_SET Privileges, BOOL ObjectCreation, BOOL AccessGranted, LPBOOL GenerateOnClose );"
+      ],
+      "count": 77,
+      "cost": 7,
+      "functions": [
+        "DrawSplashText",
+        "DrawControlHelpText",
+        "MainDialogProc",
+        "RashRootWndProc"
+      ],
+      "reason": "Seven period SDK prototypes repeated, reached through windows.h: CreateWindowExA, CreateServiceA, CreateProcessA, CreateProcessW, ReportEventA, AccessCheckAndAuditAlarmA and ObjectOpenAuditAlarmA, 77 named parameters; nothing calls them here. MainDialogProc needs its locals numbered as they were in DIALPROC.C, and no project declaration this late supplies that many names in few lines. Without this record alone MainDialogProc, RashRootWndProc and DrawSplashText compile differently. DrawControlHelpText changes as well, only in the label of its floating-point constant, which cl 10 numbers after the whole file."
+    },
+    {
+      "id": "MENUSCREENS-7",
+      "kind": "declarations",
+      "before": "// RashRootWndProc @ 0x004232a0 -- __stdcall(HWND, message, key, data), RET 16.",
+      "text": [
+        "WINUSERAPI HWND WINAPI CreateWindowExA( DWORD dwExStyle, LPCSTR lpClassName, LPCSTR lpWindowName, DWORD dwStyle, int X, int Y, int nWidth, int nHeight, HWND hWndParent , HMENU hMenu, HINSTANCE hInstance, LPVOID lpParam);",
+        "WINADVAPI SC_HANDLE WINAPI CreateServiceA( SC_HANDLE hSCManager, LPCSTR lpServiceName, LPCSTR lpDisplayName, DWORD dwDesiredAccess, DWORD dwServiceType, DWORD dwStartType, DWORD dwErrorControl, LPCSTR lpBinaryPathName, LPCSTR lpLoadOrderGroup, LPDWORD lpdwTagId, LPCSTR lpDependencies, LPCSTR lpServiceStartName, LPCSTR lpPassword );"
+      ],
+      "count": 25,
+      "cost": 2,
+      "functions": [
+        "DrawSplashText",
+        "DrawControlHelpText",
+        "RashRootWndProc"
+      ],
+      "reason": "Two period SDK prototypes repeated, reached through windows.h: CreateWindowExA and CreateServiceA, 25 named parameters; nothing calls them here. Without this record alone RashRootWndProc and DrawSplashText compile differently. DrawControlHelpText changes as well, only in the label of its floating-point constant, which cl 10 numbers after the whole file."
+    }
+  ]
+}

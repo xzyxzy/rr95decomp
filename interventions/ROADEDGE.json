@@ -1,0 +1,295 @@
+{
+  "format": 1,
+  "unit": "ROADEDGE.C",
+  "interventions": [
+    {
+      "id": "ROADEDGE-14",
+      "kind": "declarations",
+      "before": "#include \"DYNFRAME.H\"",
+      "text": [
+        "void __fastcall EmitBuildingRoof(struct TileView *, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitBuildingFront",
+        "EmitBuildingRoof"
+      ],
+      "reason": "One prototype moved out of src: EmitBuildingRoof. EmitBuildingRoof leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in EmitBuildingFront and EmitBuildingRoof."
+    },
+    {
+      "id": "ROADEDGE-13",
+      "kind": "declarations",
+      "before": "void __fastcall EmitBuildingEndFace(struct TileView *pView, int nSide);",
+      "text": [
+        "int __fastcall SeededRandomStub(int *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EmitCrossStreetSpriteRun"
+      ],
+      "reason": "One prototype moved out of src: SeededRandomStub. SeededRandomStub leaves its parameters unnamed, as it did in src. This is the declaration the code below calls SeededRandomStub through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "ROADEDGE-1",
+      "kind": "declarations",
+      "before": "// EmitBuildingRoof @ 0x0040c930 -- __fastcall(ECX = view, EDX = side).",
+      "text": [
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "EmitBuildingRoof",
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "EmitTunnelArchQuads",
+        "FillTerrainBands",
+        "PrepareRoadsideWallShape"
+      ],
+      "reason": "ResolveShapeLodForQuad's prototype repeated from the top of this file. Nothing calls it here. It takes the place of an #include <signal.h> that sat here with the comment \"Included on purpose\": nothing from signal.h is used, and its declarations only kept EmitBuildingRoof's compares in retail's order. Its five named parameters do the same; EmitBuildingRoof matches at exactly five."
+    },
+    {
+      "id": "ROADEDGE-2",
+      "kind": "declarations",
+      "before": "// PrepareRoadsideWallShape @ 0x0040cd90 -- __fastcall(ECX = view, EDX = side), stack = quad, kind, RET 8.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);"
+      ],
+      "count": 16,
+      "cost": 4,
+      "functions": [
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "EmitTunnelArchQuads",
+        "PrepareRoadsideWallShape"
+      ],
+      "reason": "Four prototypes repeated: SelectRoadLaneShape from RENDERVIEW.H; ResolveShapeLodForQuad from this file; PrepareResourceNode and SelectSpriteMipLevel from RENDERNODE.H; nothing calls them here. The tunnel and terrain constants are now one enum instead of macros, eight more counted names ahead of the roadside code, and the four wall-shape helper prototypes below name their parameters, seven more, so WorldToScreenCoord's and SetupTileView's repeats are no longer in this record. Their 16 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "ROADEDGE-3",
+      "kind": "declarations",
+      "before": "// EmitTerrainBandTile @ 0x0040ce30 -- __fastcall(ECX = top/left/bottom/right span, EDX = split step).",
+      "text": [
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwLeaf);",
+        "struct RenderNode *__fastcall PrepareSideRowShape(struct TileView *pView, int nSide, POINT *pQuad);",
+        "void __fastcall FillNodeRectFromSpan(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall RebindFirstSpriteCell(struct RenderNode *pNode, int nPixc);"
+      ],
+      "count": 15,
+      "cost": 5,
+      "functions": [
+        "EmitRoadsideWallRun",
+        "EmitTunnelArchQuads",
+        "FillTerrainBands"
+      ],
+      "reason": "Five prototypes repeated: ResolveShapeLodForQuad, GetMafLeaf, PrepareSideRowShape, FillNodeRectFromSpan and RebindFirstSpriteCell from this file; nothing calls them here. SetQuadCornerRect's prototype now names its parameters, more counted names ahead of the terrain code. Their 15 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "ROADEDGE-4",
+      "kind": "declarations",
+      "before": "// EmitRoadEdgeTileRun @ 0x0040ba10 -- __fastcall(ECX = view, EDX = side).",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwLeaf);",
+        "struct RenderNode *__fastcall PrepareSideRowShape(struct TileView *pView, int nSide, POINT *pQuad);"
+      ],
+      "count": 32,
+      "cost": 9,
+      "functions": [
+        "EmitBuildingFront",
+        "EmitBuildingRoof",
+        "EmitCrossStreetSpriteRun",
+        "EmitEdgeFacePair",
+        "EmitRoadEdgeTileRun",
+        "EmitRoadsideWallRun",
+        "EmitTunnelPortalQuads",
+        "RebindFirstSpriteCell"
+      ],
+      "reason": "Nine prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord and SetupTileView from RENDERVIEW.H; ResolveShapeLodForQuad, GetMafLeaf and PrepareSideRowShape from this file; PrepareResourceNode, SelectSpriteMipLevel and SelectSpriteGridCell from RENDERNODE.H; nothing calls them here. CAMERAFRAME.H is now included at the top with the other headers instead of halfway down. Their 32 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 6 for this change."
+    },
+    {
+      "id": "ROADEDGE-5",
+      "kind": "declarations",
+      "before": "// ResolveShapeLodForQuad @ 0x0040bd80 -- __fastcall(ECX = resource slots, EDX = sprite bytes), stack = leaf, index, quad, RET 0xc.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwLeaf);",
+        "struct RenderNode *__fastcall PrepareSideRowShape(struct TileView *pView, int nSide, POINT *pQuad);"
+      ],
+      "count": 28,
+      "cost": 8,
+      "functions": [
+        "EmitBuildingRoof",
+        "EmitCrossStreetSpriteRun",
+        "EmitEdgeFacePair",
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "PrepareRoadsideWallShape",
+        "RebindFirstSpriteCell",
+        "ResolveShapeLodForQuad"
+      ],
+      "reason": "Eight prototypes repeated: SelectRoadLaneShape and SetupTileView from RENDERVIEW.H; ResolveShapeLodForQuad, GetMafLeaf and PrepareSideRowShape from this file; PrepareResourceNode, SelectSpriteMipLevel and SelectSpriteGridCell from RENDERNODE.H; nothing calls them here. CAMERAFRAME.H is now included at the top with the other headers instead of halfway down. Their 28 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 6 for this change."
+    },
+    {
+      "id": "ROADEDGE-6",
+      "kind": "declarations",
+      "before": "// EmitEdgeFacePair @ 0x0040bde0 -- __fastcall(ECX = view, EDX = side), stack = sprite source, RET 4.",
+      "text": [
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "EmitBuildingFront",
+        "EmitBuildingRoof",
+        "EmitCrossStreetSpriteRun",
+        "EmitEdgeFacePair",
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "EmitTunnelArchQuads",
+        "FillTerrainBands",
+        "PrepareRoadsideWallShape",
+        "RebindFirstSpriteCell"
+      ],
+      "reason": "One prototype repeated: ResolveShapeLodForQuad from this file; nothing calls it here. CAMERAFRAME.H is now included at the top with the other headers instead of halfway down. Its 5 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 6 for this change."
+    },
+    {
+      "id": "ROADEDGE-7",
+      "kind": "declarations",
+      "before": "// EmitBuildingFront @ 0x0040c770 -- __fastcall(ECX = view, EDX = side).",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);"
+      ],
+      "count": 20,
+      "cost": 5,
+      "functions": [
+        "EmitBuildingFront",
+        "EmitBuildingRoof",
+        "EmitRoadsideFlatQuad",
+        "EmitTunnelArchQuads",
+        "PrepareRoadsideWallShape"
+      ],
+      "reason": "Five prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord and SetupTileView from RENDERVIEW.H; ResolveShapeLodForQuad from this file; PrepareResourceNode from RENDERNODE.H; nothing calls them here. CAMERAFRAME.H is now included at the top with the other headers instead of halfway down. Their 20 named parameters carry the count on to the next point where the code below compiles as in retail. Record 4 of 6 for this change."
+    },
+    {
+      "id": "ROADEDGE-8",
+      "kind": "declarations",
+      "before": "// PrepareRoadsideWallShape @ 0x0040cd90 -- __fastcall(ECX = view, EDX = side), stack = quad, kind, RET 8.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwLeaf);",
+        "void __fastcall BindRoadsideSprites(struct RoadTile *pTile, struct TileView *pView);",
+        "struct RenderNode *__fastcall EmitFlatColorRect(int *pRect, BYTE bColor);",
+        "struct RenderNode *__fastcall EmitFlatColorQuad(POINT *pCorners, BYTE bColor);",
+        "void __fastcall SetQuadHorizontalExtent(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall MapNodeToHorizontalQuad(struct RenderNode *pNode, POINT *pCorners);",
+        "struct RenderNode *__fastcall AppendMappedQuadNode(struct RenderNode *pTemplate, POINT *pCorners);",
+        "struct RenderNode *__fastcall PushHorizontalQuadNode(struct RenderNode *pTemplate, POINT *pCorners);"
+      ],
+      "count": 43,
+      "cost": 15,
+      "functions": [
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "PrepareRoadsideWallShape"
+      ],
+      "reason": "15 prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord, SetupTileView and BindRoadsideSprites from RENDERVIEW.H; ResolveShapeLodForQuad and GetMafLeaf from this file; PrepareResourceNode, SelectSpriteMipLevel, SelectSpriteGridCell, EmitFlatColorRect, EmitFlatColorQuad, SetQuadHorizontalExtent, MapNodeToHorizontalQuad, AppendMappedQuadNode and PushHorizontalQuadNode from RENDERNODE.H; nothing calls them here. CAMERAFRAME.H is now included at the top with the other headers instead of halfway down. Their 43 named parameters carry the count on to the next point where the code below compiles as in retail. Record 5 of 6 for this change."
+    },
+    {
+      "id": "ROADEDGE-9",
+      "kind": "declarations",
+      "before": "// EmitRoadsideFlatQuad @ 0x0040d030 -- __fastcall(ECX = view, EDX = side).",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);"
+      ],
+      "count": 14,
+      "cost": 3,
+      "functions": [
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun"
+      ],
+      "reason": "Three prototypes repeated: SelectRoadLaneShape and WorldToScreenCoord from RENDERVIEW.H; ResolveShapeLodForQuad from this file; nothing calls them here. CAMERAFRAME.H is now included at the top with the other headers instead of halfway down, and EmitSplitGapFill's prototype names its parameter; this record is the sixth of six for the first change and the third of three for the second, and the two records each change would otherwise need ahead of EmitRoadsideWallRun, 3 and 14 named parameters, make 17 together and cancel, so neither is kept. Their 14 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "ROADEDGE-11",
+      "kind": "declarations",
+      "before": "#include \"DYNFRAME.H\"",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwLeaf);",
+        "void __fastcall BindRoadsideSprites(struct RoadTile *pTile, struct TileView *pView);",
+        "struct RenderNode *__fastcall EmitFlatColorRect(int *pRect, BYTE bColor);"
+      ],
+      "count": 33,
+      "cost": 10,
+      "functions": [
+        "EmitCrossStreetSpriteRun",
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "EmitTerrainBandTile",
+        "PrepareRoadsideWallShape",
+        "RebindFirstSpriteCell"
+      ],
+      "reason": "Ten prototypes repeated: SelectRoadLaneShape, WorldToScreenCoord, SetupTileView and BindRoadsideSprites from RENDERVIEW.H; ResolveShapeLodForQuad and GetMafLeaf from this file; PrepareResourceNode, SelectSpriteMipLevel, SelectSpriteGridCell and EmitFlatColorRect from RENDERNODE.H; nothing calls them here. EmitSplitGapFill's prototype now names its parameter, one more counted name ahead of the split-road code. Their 33 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 3 for this change."
+    },
+    {
+      "id": "ROADEDGE-12",
+      "kind": "declarations",
+      "before": "// PrepareRoadsideWallShape @ 0x0040cd90 -- __fastcall(ECX = view, EDX = side), stack = quad, kind, RET 8.",
+      "text": [
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "struct RenderNode *__fastcall ResolveShapeLodForQuad(void **ppSlots, BYTE *pSprites, int nLeaf, int nIndex, POINT *pQuad);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "struct RenderNode *__fastcall PrepareResourceNode(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "void *__fastcall GetMafLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwLeaf);",
+        "struct RenderNode *__fastcall PrepareSideRowShape(struct TileView *pView, int nSide, POINT *pQuad);",
+        "void __fastcall BindRoadsideSprites(struct RoadTile *pTile, struct TileView *pView);"
+      ],
+      "count": 30,
+      "cost": 9,
+      "functions": [
+        "EmitRoadsideFlatQuad",
+        "EmitRoadsideWallRun",
+        "PrepareRoadsideWallShape"
+      ],
+      "reason": "Nine prototypes repeated: SelectRoadLaneShape, SetupTileView and BindRoadsideSprites from RENDERVIEW.H; ResolveShapeLodForQuad, GetMafLeaf and PrepareSideRowShape from this file; PrepareResourceNode, SelectSpriteMipLevel and SelectSpriteGridCell from RENDERNODE.H; nothing calls them here. EmitSplitGapFill's prototype now names its parameter, one more counted name ahead of the split-road code. Their 30 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 3 for this change."
+    }
+  ]
+}

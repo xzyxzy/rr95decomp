@@ -1,0 +1,255 @@
+{
+  "format": 1,
+  "unit": "RACESOUND.C",
+  "interventions": [
+    {
+      "id": "RACESOUND-12",
+      "kind": "declarations",
+      "before": "#include \"CAMERAFRAME.H\"",
+      "text": [
+        "int __fastcall CheckAudioStreamStatus(SoundEffect *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioVolumes",
+        "CalculateRacerAudio",
+        "DequeueAudioEvent",
+        "LogSkidEvent",
+        "ProcessCopSiren"
+      ],
+      "reason": "One prototype moved out of STREAMCTL.H: CheckAudioStreamStatus. CheckAudioStreamStatus leaves its parameters unnamed, as it did in STREAMCTL.H. This is the declaration the code below calls CheckAudioStreamStatus through. Its one counted name keeps the code below at the count it had with it in STREAMCTL.H. It goes in after the STREAMCTL.H include."
+    },
+    {
+      "id": "RACESOUND-11",
+      "kind": "declarations",
+      "before": "#include \"CAMERAFRAME.H\"",
+      "text": [
+        "void __fastcall ControlAudioStream(SoundEffect *, int, int, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioVolumes",
+        "CalculateRacerAudio",
+        "ControlCarEngineStream",
+        "ControlEngineStream",
+        "DequeueAudioEvent",
+        "LogSkidEvent",
+        "ProcessCopSiren",
+        "ProcessRiderSlideLoop"
+      ],
+      "reason": "One prototype moved out of STREAMCTL.H, where it stood only for its count: ControlAudioStream. ControlAudioStream leaves its parameters unnamed, as it did in STREAMCTL.H. Its one counted name keeps the code below at the count it had with it in STREAMCTL.H. It goes in after the STREAMCTL.H include."
+    },
+    {
+      "id": "RACESOUND-10",
+      "kind": "declarations",
+      "before": "#include \"CAMERAFRAME.H\"",
+      "text": [
+        "void __fastcall PlayAudioStream(SoundEffect *, int, int, int, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioVolumes",
+        "CalculateRacerAudio",
+        "DequeueAudioEvent",
+        "LogSkidEvent",
+        "PlayOffRoadSkidSound",
+        "ProcessAudioEvents",
+        "ProcessCopSiren",
+        "ProcessRiderSlideLoop"
+      ],
+      "reason": "One prototype moved out of STREAMCTL.H, where it stood only for its count: PlayAudioStream. PlayAudioStream leaves its parameters unnamed, as it did in STREAMCTL.H. Its one counted name keeps the code below at the count it had with it in STREAMCTL.H. It goes in after the STREAMCTL.H include."
+    },
+    {
+      "id": "RACESOUND-P2-1",
+      "kind": "preprocessor",
+      "before": "#include \"RENDERREC.H\"",
+      "text": [
+        "#define RR_RENDERREC_TILES_ONLY"
+      ],
+      "count": -6,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioProperties",
+        "CalculateAudioVolumes",
+        "CalculateRacerAudio",
+        "FindClosestAudioRacer",
+        "ProcessCopSiren",
+        "UpdateEngineRpm"
+      ],
+      "reason": "Expose RENDERREC.H only through RingSegment. The audio calculations do not match with the full header here."
+    },
+    {
+      "id": "RACESOUND-3",
+      "kind": "declarations",
+      "before": "#include \"MIDIASSET.H\"",
+      "text": [
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "int PASCAL FAR sendto (SOCKET s, const char FAR * buf, int len, int flags, const struct sockaddr FAR *to, int tolen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);",
+        "BOOL PASCAL FAR TransmitFile (IN SOCKET hSocket, IN HANDLE hFile, IN DWORD nNumberOfBytesToWrite, IN DWORD nNumberOfBytesPerSend, IN LPOVERLAPPED lpOverlapped, IN LPTRANSMIT_FILE_BUFFERS lpTransmitBuffers, IN DWORD dwReserved);"
+      ],
+      "count": 26,
+      "cost": 4,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioProperties",
+        "CalculateAudioVolumes",
+        "CalculateRacerAudio",
+        "FindClosestAudioRacer",
+        "ProcessCopSiren",
+        "UpdateEngineRpm"
+      ],
+      "reason": "Four prototypes repeated: recvfrom, sendto, WSAAsyncGetHostByAddr and TransmitFile from the period winsock.h; nothing calls them here. The RENDERREC.H tile view is now included at the top with the other headers instead of after the audio helpers, which puts its declarations ahead of them. Their 26 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACESOUND-1",
+      "kind": "declarations",
+      "before": "#include \"SOUNDLOAD.H\"",
+      "text": [
+        "void __fastcall LogSkidEvent(struct Racer *pRacer);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioVolumes",
+        "CalculateRacerAudio",
+        "LogSkidEvent"
+      ],
+      "reason": "LogSkidEvent's prototype, which this file also declares further down, ahead of the function; nothing calls it here. MIDI_STATE_SIGNATURE is now the enum constant it reads as instead of a macro, one more counted name ahead of the code, and the headers this record sits above now come at the top of the file. Ahead of the file's own declaration, LogSkidEvent's name and its one named parameter count two, which carry the count on to the next point where the code below compiles as in retail. Since the third batch of stand-ins, RACESOUND-5 repeats LogSkidEvent ahead of this anchor, so this copy counts only its parameter: 1."
+    },
+    {
+      "id": "RACESOUND-2",
+      "kind": "declarations",
+      "before": "#define SFX_ENGINE 0",
+      "text": [
+        "int __fastcall LoadWaveFile(char *pszFilename, UINT *pSize, DWORD *pUnused, WAVEFORMATEX **ppFormat, BYTE **ppData);",
+        "DWORD WINAPI AweManager(DWORD dwDevice, DWORD dwCommand, DWORD dwParam, DWORD dwValue);",
+        "BOOL CALLBACK MixerDialogProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "BOOL __fastcall ProcessMixerDialog(HWND hWnd, int nControlId, HWND hControl, int nNotification);",
+        "BOOL __fastcall HandleMixerScroll(HWND hWnd, HWND hSlider, int nCode, LPARAM nPosition);",
+        "void __fastcall QueueAudioEvent(DWORD dwType, const DWORD *pPosition, const DWORD *pVelocity);",
+        "int __fastcall LoadMidiAsset(MidiState **ppState, const void *pSource, DWORD dwFlags);",
+        "int __fastcall ParseMidiFile(MidiState *pState, const DWORD *pData, DWORD dwBytes);",
+        "int __fastcall LoadAweSoundBank(WORD wBank, const char *pszPath, DWORD dwPathLength);",
+        "BOOL __fastcall SetupMixerDialog(HWND hWnd, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall UpdateMixerSlider(HWND hSlider, int nRow, LPARAM nPosition);",
+        "int __fastcall StartMidiStream(MidiState *pState, DWORD dwFlags);"
+      ],
+      "count": 41,
+      "cost": 12,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioProperties",
+        "CalculateRacerAudio",
+        "FindClosestAudioRacer",
+        "LogSkidEvent",
+        "ProcessCopSiren",
+        "UpdateEngineRpm"
+      ],
+      "reason": "Twelve prototypes repeated: StartMidiStream from MIDIPLAY.H; LoadWaveFile from SOUNDLOAD.H; AweManager, LoadMidiAsset, ParseMidiFile and LoadAweSoundBank from MIDIASSET.H; MixerDialogProc, ProcessMixerDialog, HandleMixerScroll, SetupMixerDialog and UpdateMixerSlider from MIXERUI.H; QueueAudioEvent from GAMEEVENT.H; nothing calls them here. The four headers that sat after the engine mixer are now included at the top with the others, which puts their declarations ahead of the mixer. Their 41 named parameters carry the count on to the next point where the code below compiles as in retail: the record held MidiStreamProc as well, for 46, until RACERSPEC.H's spec sizes became enum constants and its five came out instead of another record going in."
+    },
+    {
+      "id": "RACESOUND-5",
+      "kind": "declarations",
+      "before": "#define SFX_ENGINE 0",
+      "text": [
+        "void __fastcall LogSkidEvent(struct Racer *pRacer);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateRacerAudio",
+        "LogSkidEvent"
+      ],
+      "reason": "One prototype repeated: LogSkidEvent from this file; nothing calls it here. SAVEGAME.H now includes RACERSPEC.H at the top beside its other headers, and its two enums are one, instead of the include sitting between them for the count. Its one named parameter carries the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACESOUND-4",
+      "kind": "declarations",
+      "before": "// LogSkidEvent @ 0x00434bd0 -- __fastcall(ECX = racer); queues the skid event.",
+      "text": [
+        "DWORD WINAPI AweManager(DWORD dwDevice, DWORD dwCommand, DWORD dwParam, DWORD dwValue);",
+        "BOOL CALLBACK MixerDialogProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);"
+      ],
+      "count": 8,
+      "cost": 2,
+      "functions": [
+        "ApplyEngineAudio",
+        "CalculateAudioProperties",
+        "CalculateRacerAudio",
+        "FindClosestAudioRacer",
+        "LogSkidEvent"
+      ],
+      "reason": "Two prototypes repeated: AweManager from MIDIASSET.H; MixerDialogProc from MIXERUI.H; nothing calls them here. The RENDERREC.H tile view is now included at the top with the other headers instead of after the audio helpers, which puts its declarations ahead of them. Their 8 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACESOUND-6",
+      "kind": "declarations",
+      "before": "void __fastcall FindClosestAudioRacer(struct Entity **ppNearest, struct Entity **ppSecond);",
+      "text": [
+        "void __fastcall ApplyEngineAudio(struct Racer *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyEngineAudio",
+        "ProcessAudioStreams"
+      ],
+      "reason": "One prototype moved out of src: ApplyEngineAudio. ApplyEngineAudio leaves its parameters unnamed, as it did in src. This is the declaration the code below calls ApplyEngineAudio through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in ProcessAudioStreams and ApplyEngineAudio."
+    },
+    {
+      "id": "RACESOUND-7",
+      "kind": "declarations",
+      "before": "void __fastcall FindClosestAudioRacer(struct Entity **ppNearest, struct Entity **ppSecond);",
+      "text": [
+        "void __fastcall RouteAudioStream(struct Entity *, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "RouteAudioStream",
+        "ProcessAudioStreams"
+      ],
+      "reason": "One prototype moved out of src: RouteAudioStream. RouteAudioStream leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in ProcessAudioStreams and RouteAudioStream."
+    },
+    {
+      "id": "RACESOUND-8",
+      "kind": "declarations",
+      "before": "void __fastcall FindClosestAudioRacer(struct Entity **ppNearest, struct Entity **ppSecond);",
+      "text": [
+        "void __fastcall ControlCarEngineStream(struct Entity *, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ControlCarEngineStream",
+        "RouteAudioStream"
+      ],
+      "reason": "One prototype moved out of src: ControlCarEngineStream. ControlCarEngineStream leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in RouteAudioStream and ControlCarEngineStream."
+    },
+    {
+      "id": "RACESOUND-9",
+      "kind": "declarations",
+      "before": "void __fastcall ProcessRiderSlideLoop(struct AudioEvent *pEvent);",
+      "text": [
+        "void __fastcall CalculateAudioProperties(struct Racer *, struct AudioEvent *, int *, int *, int *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CalculateAudioProperties",
+        "ProcessAudioEvents"
+      ],
+      "reason": "One prototype moved out of src: CalculateAudioProperties. CalculateAudioProperties leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in ProcessAudioEvents and CalculateAudioProperties."
+    }
+  ]
+}

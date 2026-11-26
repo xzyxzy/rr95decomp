@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "unit": "RIVALAI.C",
+  "interventions": [
+    {
+      "id": "RIVALAI-P2-1",
+      "kind": "preprocessor",
+      "before": "#include \"RECORDS.H\"",
+      "text": [
+        "#define RR_RECORDS_RACERS_ONLY"
+      ],
+      "count": -4,
+      "cost": 1,
+      "functions": [
+        "UpdateOpponentBehavior"
+      ],
+      "reason": "UpdateOpponentBehavior needs the racer-only view of RECORDS.H rather than the full entity declarations."
+    },
+    {
+      "id": "RIVALAI-1",
+      "kind": "declarations",
+      "before": "#define AI_STATE(pRacer) ((pRacer)->pRider->pSpec)",
+      "text": [
+        "struct Racer *__fastcall FindRacerInProximity(struct Racer *, char, int);",
+        "char __fastcall HasRaceInvitation(struct Racer *);",
+        "struct RoadTile *__fastcall StepTileByDistance(struct RoadTile *, int);",
+        "int __fastcall AverageCurveAngle(struct RoadTile *, char);",
+        "int __fastcall AbsDifference(int, int);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *, DWORD, char, int);"
+      ],
+      "count": 7,
+      "cost": 6,
+      "functions": [
+        "UpdateOpponentBehavior"
+      ],
+      "reason": "Six prototypes moved out of src: FindRacerInProximity, HasRaceInvitation, StepTileByDistance, AverageCurveAngle, AbsDifference and FindEntityOfKindAheadOrBehind. FindRacerInProximity, HasRaceInvitation, StepTileByDistance, AverageCurveAngle, AbsDifference and FindEntityOfKindAheadOrBehind leave their parameters unnamed, as they did in src. These are the declarations the code below calls FindRacerInProximity and HasRaceInvitation through. Their seven counted names keep the code below at the count it had with them in src."
+    }
+  ]
+}

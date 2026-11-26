@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "unit": "CAMSCROLL.C",
+  "interventions": [
+    {
+      "id": "CAMSCROLL-1",
+      "kind": "declarations",
+      "before": "// GetCameraScrollBase @ 0x00432af0 -- __fastcall(ECX = bike), scroll base in EAX.",
+      "text": [
+        "int __fastcall UpdateRacerFinishDistance(struct Rider *pRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall BroadcastNetworkDirty(BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 8,
+      "cost": 4,
+      "functions": [
+        "ClearRiderCommands",
+        "GetCameraScrollBase",
+        "UpdateRaceCommands"
+      ],
+      "reason": "Four prototypes repeated ahead of GetCameraScrollBase: UpdateRacerFinishDistance from the line above, and ReleaseRacerOwnership, SetNetworkDirtyFlag and BroadcastNetworkDirty from RACEWIRE.H. Nothing here calls them. With FORKRESET.C's code joined ahead of it, GetCameraScrollBase sees a different declaration count; these eight named parameters bring it to one at which it compiles as in retail."
+    },
+    {
+      "id": "CAMSCROLL-2",
+      "kind": "declarations",
+      "before": "// ClearRiderCommands @ 0x00432b40 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "ClearRiderCommands",
+        "UpdateRaceCommands"
+      ],
+      "reason": "The ReleaseRacerOwnership prototype, repeated from RACEWIRE.H. Nothing here calls it; its two named parameters bring the declaration count ahead of ClearRiderCommands, changed by the join with FORKRESET.C, to one at which it compiles as in retail."
+    },
+    {
+      "id": "CAMSCROLL-4",
+      "kind": "declarations",
+      "before": "int GetForkCommandIndex(void);",
+      "text": [
+        "short __fastcall WriteSerialData(SerialPort *pPort, DWORD dwUnusedEdx, LPCVOID pData, short nLength);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "UpdateRaceCommands"
+      ],
+      "reason": "One prototype repeated: WriteSerialData from SERIAL.H; nothing calls it here. NETFRAME.H no longer declares ReadSerialBuffer, which no C code calls; the prototype sat there only for its count. Its 4 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "CAMSCROLL-3",
+      "kind": "declarations",
+      "before": "// UpdateRaceCommands @ 0x00432e00 -- __fastcall(ECX = branch, EDX = tile position).",
+      "text": [
+        "void __fastcall UpdateRaceCommands(int nBranch, int nPosition);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "UpdateRaceCommands"
+      ],
+      "reason": "The UpdateRaceCommands prototype, repeated from earlier in this file, directly ahead of its definition. Its two named parameters bring the declaration count ahead of UpdateRaceCommands, changed by the join with FORKRESET.C, to one at which it compiles as in retail."
+    }
+  ]
+}

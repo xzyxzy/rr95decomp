@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "unit": "RSRC.C",
+  "interventions": [
+    {
+      "id": "RSRC-P2-1",
+      "kind": "declarations",
+      "before": "DWORD GetArchiveBlockPrefixSize(void);                                      // 0x004149a0",
+      "text": [
+        "DWORD *__fastcall PoolAlloc(unsigned int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadIndexedArchive",
+        "LoadPreparedArchive",
+        "LoadTaggedChunk",
+        "LoadTaggedChunkIntoBuffer",
+        "OpenAndLinkArchive"
+      ],
+      "reason": "Put PoolAlloc before the archive prefix helper. Its unnamed argument leaves only the allocator name to count."
+    },
+    {
+      "id": "RSRC-P2-10",
+      "kind": "symbol-order",
+      "before": "DWORD GetArchiveBlockPrefixSize(void);                                      // 0x004149a0",
+      "text": [
+        "void __fastcall PoolFree(void *);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "CloseAndUnlinkArchive",
+        "LoadIndexedArchive",
+        "LoadPreparedArchive",
+        "LoadTaggedChunk",
+        "LoadTaggedChunkIntoBuffer",
+        "OpenAndLinkArchive",
+        "ReleaseIndexedArchive"
+      ],
+      "reason": "PoolFree must appear before the archive prefix helper. Its position matters even with no increase in the name count."
+    },
+    {
+      "id": "RSRC-P2-2",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "BYTE *__fastcall GetArchiveBlockAddress(const void *, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadPreparedArchive"
+      ],
+      "reason": "LoadPreparedArchive needs GetArchiveBlockAddress declared with unnamed parameters before the archive loader prototypes."
+    },
+    {
+      "id": "RSRC-P2-3",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "void __fastcall ResetPooledAlloc(struct PooledAlloc *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "OpenAndLinkArchive"
+      ],
+      "reason": "The early ResetPooledAlloc prototype supplies the name needed by OpenAndLinkArchive."
+    },
+    {
+      "id": "RSRC-P2-4",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "DWORD __fastcall AllocPooledBuffer(DWORD, BYTE, DWORD **, struct PooledAlloc *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadPreparedArchive",
+        "ReadArchiveFile"
+      ],
+      "reason": "Keep AllocPooledBuffer in the archive declaration block without adding names for its four arguments."
+    },
+    {
+      "id": "RSRC-P2-5",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "void __fastcall PreloadRequestTableChunks(struct ResourceDirectory *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadIndexedArchive",
+        "PreloadRequestTableChunks"
+      ],
+      "reason": "Declare PreloadRequestTableChunks before the indexed loader; its own definition later in the file is too late."
+    },
+    {
+      "id": "RSRC-P2-6",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "void *__fastcall OpenMappedFile(const char *, HANDLE *, HANDLE *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "OpenAndLinkArchive",
+        "OpenMappedFile"
+      ],
+      "reason": "Put the OpenMappedFile prototype in the archive block; omitting it affects both the mapper and OpenAndLinkArchive."
+    },
+    {
+      "id": "RSRC-P2-7",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "void __fastcall CloseMappedFile(const void *, HANDLE, HANDLE);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CloseAndUnlinkArchive",
+        "CloseMappedFile"
+      ],
+      "reason": "The early CloseMappedFile declaration matters to both the mapped-file close and archive unlink code."
+    },
+    {
+      "id": "RSRC-P2-8",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "DWORD *__fastcall ReadArchiveFile(const char *, DWORD, char);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "OpenAndLinkArchive",
+        "ReadArchiveFile"
+      ],
+      "reason": "Keep ReadArchiveFile ahead of the loader prototypes. The name changes code in the reader and OpenAndLinkArchive."
+    },
+    {
+      "id": "RSRC-P2-9",
+      "kind": "declarations",
+      "before": "// SortEntriesByOffset matches only with exactly ten named prototype parameters ahead of it.",
+      "text": [
+        "void __fastcall ReleaseArchiveFile(struct ArchiveImage *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CloseAndUnlinkArchive",
+        "ReleaseArchiveFile"
+      ],
+      "reason": "Declare ReleaseArchiveFile before the archive prototypes so the release and unlink routines match."
+    }
+  ]
+}

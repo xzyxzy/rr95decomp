@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "unit": "SOUND.C",
+  "interventions": [
+    {
+      "id": "SOUND-1",
+      "kind": "declarations",
+      "before": "#include \"SOUND.H\"",
+      "text": [
+        "DWORD __fastcall InitializeSoundBuffer(SoundEffect *pTrack);",
+        "DWORD __fastcall ReleaseSoundBuffer(SoundEffect *pTrack);"
+      ],
+      "count": 2,
+      "cost": 2,
+      "functions": [
+        "ReadWaveFile",
+        "ReleaseSoundEffectStreams"
+      ],
+      "reason": "Two prototypes moved out of src, where they stood only for their count: InitializeSoundBuffer and ReleaseSoundBuffer. InitializeSoundBuffer and ReleaseSoundBuffer repeat their prototypes from earlier in this file. Their two counted names keep the code below at the count it had with them in src."
+    }
+  ]
+}

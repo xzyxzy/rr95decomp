@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "unit": "COURSE.C",
+  "interventions": [
+    {
+      "id": "COURSE-1",
+      "kind": "declarations",
+      "before": "// InitializeGlobalAssets @ 0x00441770 -- no arguments, declared __cdecl.",
+      "text": [
+        "DWORD *__fastcall LoadTaggedChunk(DWORD dwTag, int nId, DWORD dwFlags);",
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);",
+        "struct RenderNode *__fastcall ParseDataChunks(DWORD *pChunk, DWORD *pPaletteOut);",
+        "struct IndexedArchive *__fastcall LoadPreparedArchive(const char *pszPath, BYTE bPreferVxd);",
+        "void __fastcall BuildWorldRenderList(DWORD dwPosition, struct RenderSlot *pSlots, int nCount, int *pCamera, int nBranch);",
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);"
+      ],
+      "count": 20,
+      "cost": 6,
+      "functions": [
+        "InitializeGlobalAssets"
+      ],
+      "reason": "Six prototypes repeated, nothing calls them here: the four loaders this file declares just above (LoadTaggedChunk, BuildAssetPath, ParseDataChunks, LoadPreparedArchive) and two from RENDERVIEW.H (BuildWorldRenderList, SelectRoadLaneShape). LoadPreparedArchive's and LoadTaggedChunk's parameters are now named, which puts five more counted names ahead of the loaders; records can only add, so these 20 named parameters carry the count on to the next point where InitializeGlobalAssets and LoadCourseData compile as in retail. With COURSE-2 every function matches. Without this record alone InitializeGlobalAssets compiles differently; without both records, LoadCourseData does instead."
+    },
+    {
+      "id": "COURSE-2",
+      "kind": "declarations",
+      "before": "enum { ROADSIDE_CEL_FIRST = 16, CEL_FLAG_ROADSIDE = 0x20 };",
+      "text": [
+        "void __fastcall BuildWorldRenderList(DWORD dwPosition, struct RenderSlot *pSlots, int nCount, int *pCamera, int nBranch);",
+        "struct RenderNode *__fastcall SelectRoadLaneShape(struct TileView *pView, int nUnused, int nFirstWidth, int nSecondWidth, int nColumn);",
+        "void *__fastcall GetMafGroupLeaf(DWORD dwEntry, DWORD dwTable, DWORD dwGroup, DWORD dwLeaf);",
+        "void __fastcall WorldToScreenCoord(int nX, int nY, DWORD dwDepth, int *pPoint);",
+        "void __fastcall SetupTileView(struct RoadTile *pTile, struct TileView *pView, struct RenderContext *pContext);",
+        "void *__fastcall GetRootFamilyEntry(DWORD dwIndex);"
+      ],
+      "count": 22,
+      "cost": 6,
+      "functions": [
+        "InitializeGlobalAssets"
+      ],
+      "reason": "Six prototypes repeated from RENDERVIEW.H (BuildWorldRenderList, SelectRoadLaneShape, GetMafGroupLeaf, WorldToScreenCoord, SetupTileView, GetRootFamilyEntry); nothing calls them here. RENDERVIEW.H is now included at the top of the file with the other headers instead of halfway down, which puts its declarations ahead of InitializeGlobalAssets; these 22 named parameters carry that count on to the next point where InitializeGlobalAssets compiles as in retail. Together with COURSE-1 they also restore LoadCourseData. Without this record alone InitializeGlobalAssets compiles differently; without both records, LoadCourseData does instead."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "unit": "RESTROOM.C",
+  "interventions": [
+    {
+      "id": "RESTROOM-3",
+      "kind": "declarations",
+      "before": "extern char g_szSaveFilePath[MAX_PATH];",
+      "text": [
+        "void __fastcall RefreshDialogFocus(HWND);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SetGameMode"
+      ],
+      "reason": "One prototype moved out of RESULT.H: RefreshDialogFocus. RefreshDialogFocus leaves its parameters unnamed, as it did in RESULT.H. Its one counted name keeps the code below at the count it had with it in RESULT.H. It goes in after the RESULT.H include. Without this record alone the unit does not compile: the compiler reports a diagnostic in SetGameMode."
+    }
+  ]
+}

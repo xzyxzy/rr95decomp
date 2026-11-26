@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "unit": "ANIMLOOK.C",
+  "interventions": [
+    {
+      "id": "ANIMLOOK-3",
+      "kind": "declarations",
+      "before": "#define ANIM_VARIANT_COUNT 3",
+      "text": [
+        "char __fastcall BuildAnimTableFromIdList(AnimChunkPair *pChunks, const int *pIds, AnimFrame *pFrames, int nCount);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "char __fastcall ResolveAnimVariantSet(AnimChunkPair *pChunks, const int *pId, AnimFrame *pFrame);",
+        "DWORD __fastcall GetAnimFrameFlags(AnimChunkPair *pChunks, int nIndex, int nFrame);",
+        "char __fastcall SetRiderAnimSequence(AnimChannel *pChannel, char bSeq);",
+        "char __fastcall SetRiderAnimNext(AnimChannel *pChannel, char bSeq);"
+      ],
+      "count": 20,
+      "cost": 6,
+      "functions": [
+        "FindAnimEntryById",
+        "ResolveAnimVariantSet"
+      ],
+      "reason": "Repeat the lookup and rider-channel prototypes with named parameters before the variant count; the two lookup routines depend on that numbering."
+    },
+    {
+      "id": "ANIMLOOK-H2-1",
+      "kind": "declarations",
+      "before": "#define ANIM_VARIANT_COUNT 3",
+      "text": [
+        "char __fastcall BuildAnimTableFromIdList(AnimChunkPair *pChunks, const int *pIds, AnimFrame *pFrames, int nCount);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "FindAnimEntryById",
+        "ResolveAnimVariantSet"
+      ],
+      "reason": "Keep BuildAnimTableFromIdList's ANIMLOOK.H declaration at the variant-count definition; its four parameter names matter here."
+    },
+    {
+      "id": "ANIMLOOK-H2-2",
+      "kind": "declarations",
+      "before": "#define ANIM_VARIANT_COUNT 3",
+      "text": [
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "FindAnimEntryById",
+        "ResolveAnimVariantSet"
+      ],
+      "reason": "ResolveAnimFrameCel's four parameter names must be visible before ANIM_VARIANT_COUNT, not just at the definition."
+    },
+    {
+      "id": "ANIMLOOK-1",
+      "kind": "declarations",
+      "before": "// The head of each chunk in a CANS file. A version 1 CANS chunk has its entry count at anBody[8] and its first group",
+      "text": [
+        "int __fastcall FindAnimEntryById(AnimChunkPair *pChunks, int nId, int nStart);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "struct AnimCel *__fastcall GetAnimFrameRecord(AnimChunkPair *pChunks, int nIndex, int nFrame);",
+        "struct ShapeFrame *__fastcall SelectShapeFrameRecord(struct AnimShape *pShape, int nFrame);",
+        "char __fastcall SetRiderAnimSequence(AnimChannel *pChannel, char bSeq);"
+      ],
+      "count": 14,
+      "cost": 5,
+      "functions": [
+        "BuildAnimTableFromIdList",
+        "FindAnimEntryById",
+        "ResolveAnimVariantSet"
+      ],
+      "reason": "Five prototypes repeated, nothing calls them from here: FindAnimEntryById, declared just above in this file, and four animation lookups from ANIMLOOK.H and ANIMCHAN.H (ResolveAnimFrameCel, GetAnimFrameRecord, SelectShapeFrameRecord, SetRiderAnimSequence). FindAnimEntryById's prototype now names its three parameters, three more counted names ahead of the lookups; these 14 named parameters carry the count on to the next point where ResolveAnimVariantSet and FindAnimEntryById compile as in retail (17 symbols later). Without them, both compile differently."
+    },
+    {
+      "id": "ANIMLOOK-2",
+      "kind": "declarations",
+      "before": "// FindAnimEntryById @ 0x0040b650 -- __fastcall(ECX = chunk pair, EDX = id), start on stack.",
+      "text": [
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "struct AnimCel *__fastcall GetAnimFrameRecord(AnimChunkPair *pChunks, int nIndex, int nFrame);",
+        "char __fastcall SetRiderAnimSequence(AnimChannel *pChannel, char bSeq);",
+        "char __fastcall SetRiderAnimNext(AnimChannel *pChannel, char bSeq);",
+        "void __fastcall InitRacerAnimChannel(AnimChannel *pChannel, int nKind);",
+        "struct ShapeFrame *__fastcall SelectShapeFrameRecord(struct AnimShape *pShape, int nFrame);"
+      ],
+      "count": 15,
+      "cost": 6,
+      "functions": [
+        "BuildAnimTableFromIdList"
+      ],
+      "reason": "Six prototypes repeated: ResolveAnimFrameCel, GetAnimFrameRecord and SelectShapeFrameRecord from ANIMLOOK.H; SetRiderAnimSequence, SetRiderAnimNext and InitRacerAnimChannel from ANIMCHAN.H; nothing calls them here. The g_adwReciprocalTable extern now sits at the top of the file with the other declarations instead of halfway down, which puts its name ahead of the lookups. Their 15 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

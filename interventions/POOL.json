@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "unit": "POOL.C",
+  "interventions": [
+    {
+      "id": "POOL-P2-1",
+      "kind": "symbol-order",
+      "before": "#include <string.h>",
+      "text": [
+        "extern BYTE g_bPoolArenaEnabled;"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "GetPoolArenaEnabled"
+      ],
+      "reason": "GetPoolArenaEnabled depends on its flag being declared before string.h, even though the name count is unchanged."
+    }
+  ]
+}

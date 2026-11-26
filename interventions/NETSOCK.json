@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "unit": "NETSOCK.C",
+  "interventions": [
+    {
+      "id": "NETSOCK-2",
+      "kind": "declarations",
+      "before": "#include <string.h>",
+      "text": [
+        "short __fastcall WriteSerialData(SerialPort *pPort, DWORD dwUnusedEdx, LPCVOID pData, short nLength);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "GetLocalAddress",
+        "ReadNetworkSocket",
+        "SendNetworkData"
+      ],
+      "reason": "One prototype repeated: WriteSerialData from SERIAL.H; nothing calls it here. NETFRAME.H no longer declares ReadSerialBuffer, which no C code calls; the prototype sat there only for its count. Its 4 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "NETSOCK-4",
+      "kind": "declarations",
+      "before": "// DecodeHexString @ 0x00441a50 -- __fastcall(ECX = bytes, EDX = text), byte count on stack.",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "GetLocalAddress"
+      ],
+      "reason": "One declaration moved out of ROSTERUI.H, where it stood only for its count: g_szIpxHostNodeFormat. Its five counted names keep the code below at the count it had with it in ROSTERUI.H. It goes in after the ROSTERUI.H include."
+    },
+    {
+      "id": "NETSOCK-3",
+      "kind": "declarations",
+      "before": "// DecodeHexString @ 0x00441a50 -- __fastcall(ECX = bytes, EDX = text), byte count on stack.",
+      "text": [
+        "int __fastcall GetPacketDataOffset(int nFragment);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ReceiveBroadcastPacket",
+        "SendNetworkData"
+      ],
+      "reason": "Repeating GetPacketDataOffset with nFragment named restores the count lost when HOST_GROUP left ROSTERUI.H."
+    },
+    {
+      "id": "NETSOCK-1",
+      "kind": "declarations",
+      "before": "// ReadNetworkSocket @ 0x004427f0 -- __fastcall(ECX = destination, EDX = capacity), client output on stack.",
+      "text": [
+        "void __fastcall EncodeHexString(char *pszHex, const BYTE *pBytes, int nCount);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "ReadNetworkSocket",
+        "SendNetworkData"
+      ],
+      "reason": "EncodeHexString's prototype repeated from ROSTERUI.H; the function is defined at the top of this file. Nothing calls it here. It takes the place of an #include <stddef.h> that sat here with the comment \"Included on purpose\": nothing from stddef.h is used, and its declarations only kept ReadNetworkSocket and SendNetworkData on retail's code. Its three named parameters do the same."
+    }
+  ]
+}

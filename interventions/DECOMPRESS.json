@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "unit": "DECOMPRESS.C",
+  "interventions": [
+    {
+      "id": "DECOMPRESS-1",
+      "kind": "declarations",
+      "before": "// DecompressChunk @ 0x0040e440 -- __fastcall(ECX = input, EDX = size), RET 4.",
+      "text": [
+        "DWORD __fastcall crc32(BYTE *, DWORD *, DWORD *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DecompressChunk",
+        "ReadCompressorInput"
+      ],
+      "reason": "One prototype moved out of src: crc32. crc32 leaves its parameters unnamed, as it did in src. This is the declaration the code below calls crc32 through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "DECOMPRESS-2",
+      "kind": "declarations",
+      "before": "// InitializeDecompressor @ 0x0040e4d0 -- __fastcall(ECX = context, EDX = expected CRC).",
+      "text": [
+        "int __fastcall explode(DecodeReadFn, DecodeWriteFn, void *, DWORD *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "InitializeDecompressor"
+      ],
+      "reason": "One prototype moved out of src: explode. explode leaves its parameters unnamed, as it did in src. This is the declaration the code below calls explode through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "DECOMPRESS-3",
+      "kind": "declarations",
+      "before": "// ExplodeAssetBlockIntoBuffer @ 0x004157b0 reads this head before a block's data.",
+      "text": [
+        "int __fastcall implode(DecodeReadFn, DecodeWriteFn, void *, DWORD *, DWORD *, DWORD *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CompressBuffer",
+        "WriteCompressorOutput"
+      ],
+      "reason": "One prototype moved out of src: implode. implode leaves its parameters unnamed, as it did in src. This is the declaration the code below calls implode through. Its one counted name keeps the code below at the count it had with it in src."
+    }
+  ]
+}

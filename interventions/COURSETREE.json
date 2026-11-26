@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "unit": "COURSETREE.C",
+  "interventions": [
+    {
+      "id": "COURSETREE-P2-1",
+      "kind": "preprocessor",
+      "before": "#include <string.h>",
+      "text": [
+        "#define RR_TRACK_CHUNKS_ONLY"
+      ],
+      "count": -11,
+      "cost": 1,
+      "functions": [
+        "GetSegmentEndLaneCounts",
+        "NormalizeSegmentStreams",
+        "SetSegmentCurve",
+        "SetSegmentEndCurve",
+        "SetSegmentLaneCounts"
+      ],
+      "reason": "Select TRACKREC.H's chunk declarations without its stream-state types; exposing both changes the segment and lane code."
+    }
+  ]
+}

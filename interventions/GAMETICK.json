@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "unit": "GAMETICK.C",
+  "interventions": [
+    {
+      "id": "GAMETICK-2",
+      "kind": "declarations",
+      "before": "#include \"ACTORNET.H\"",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "ProcessGameFrame"
+      ],
+      "reason": "One prototype repeated: SetNetworkDirtyFlag from RACEWIRE.H; nothing calls it here. NETFRAME.H no longer declares ReadSerialBuffer, which no C code calls; the prototype sat there only for its count. Its 3 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "GAMETICK-3",
+      "kind": "declarations",
+      "before": "#include \"ACTORNET.H\"",
+      "text": [
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);"
+      ],
+      "count": 7,
+      "cost": 1,
+      "functions": [
+        "ProcessGameFrame"
+      ],
+      "reason": "One prototype repeated: CreateBikeRiderPair from RACEINIT.H; nothing calls it here. ROSTERUI.H and MENUINPUT.H no longer declare the unread HOST_GROUP and NAV_ constants, seven counted names fewer ahead of the frame code. Its 7 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "GAMETICK-4",
+      "kind": "declarations",
+      "before": "#include \"LOBBY.H\"",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "ProcessGameFrame"
+      ],
+      "reason": "One declaration moved out of ROSTERUI.H, where it stood only for its count: g_szIpxHostNodeFormat. Its five counted names keep the code below at the count it had with it in ROSTERUI.H. It goes in ahead of the LOBBY.H include, which brings in ROSTERUI.H: placed after it, the code differs."
+    }
+  ]
+}

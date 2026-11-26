@@ -1,0 +1,681 @@
+[
+  {
+    "file": "ANIMLOOK.H",
+    "line": "char __fastcall BuildAnimTableFromIdList(AnimChunkPair *pChunks, const int *pIds, AnimFrame *pFrames, int);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"MENU.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICBUILD.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICVIEW.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RECORDS.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RACESELECT.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "ANIMLOOK.H",
+    "line": "struct AnimCel *__fastcall GetAnimFrameRecord(AnimChunkPair *, int nIndex, int);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"MENU.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143"
+        ]
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICBUILD.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICVIEW.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RECORDS.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RACESELECT.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ANIMLOOK.H",
+    "line": "struct AnimEntry *__fastcall GetAnimEntryTableBase(AnimChunkPair *, int nIndex);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"MENU.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143"
+        ]
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICBUILD.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICVIEW.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RECORDS.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RACESELECT.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ANIMLOOK.H",
+    "line": "struct AnimGroup *__fastcall FindAnimGroupByIndex(AnimChunkPair *, int nIndex);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"MENU.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143"
+        ]
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICBUILD.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICVIEW.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RECORDS.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"RACESELECT.H\"",
+        "functions": [
+          "ClearTrafficArtSlots"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "CARANIM.C",
+        "anchor": "#include \"TRAFFICART.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2059",
+          "C2143"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "NETSESSION.H",
+    "line": "void __fastcall ResetClientConnection(int);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "GAMETICK.C",
+        "anchor": "extern DWORD g_dwNetRemoteFrame;",
+        "functions": [
+          "ProcessGameFrame"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "SESSION.C",
+        "anchor": "#include \"RACERCONTROL.H\"",
+        "functions": [
+          "LoadChatMessages"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "NETSESSION.H",
+    "line": "void __fastcall RouteNetworkMessage(int, DWORD, const void *, DWORD);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "GAMETICK.C",
+        "anchor": "extern DWORD g_dwNetRemoteFrame;",
+        "functions": [
+          "ProcessGameFrame"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"PENDINGCOP.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"NETSTATEIN.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"TILECORE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"INPUT.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"RACERCONTROL.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"NETSTAGE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"BIKECONTROL.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "RACEOWNERS.C",
+        "anchor": "#include \"RACEINPUTPKT.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "NETSESSION.H",
+    "line": "void __fastcall SwitchScreen(int);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "GAMETICK.C",
+        "anchor": "extern DWORD g_dwNetRemoteFrame;",
+        "functions": [
+          "ProcessGameFrame"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "SESSION.C",
+        "anchor": "#include \"RACERCONTROL.H\"",
+        "functions": [
+          "LoadChatMessages"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "POLYGON.H",
+    "line": "extern BYTE g_abQuadEdgeNextCorner01[12];",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "HUDDRAW.C",
+        "anchor": "#include \"SPRITEQUAD.H\"",
+        "functions": [
+          "FillFlatColorQuad"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTAB.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTURE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2282",
+          "C4018"
+        ]
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"DYNFRAME.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "POLYGON.H",
+    "line": "extern BYTE g_abQuadEdgeNextCorner12[12];",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "HUDDRAW.C",
+        "anchor": "#include \"SPRITEQUAD.H\"",
+        "functions": [
+          "FillFlatColorQuad"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTAB.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTURE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2282",
+          "C4018"
+        ]
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"DYNFRAME.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "POLYGON.H",
+    "line": "extern BYTE g_abQuadEdgeNextCorner23[12];",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "HUDDRAW.C",
+        "anchor": "#include \"SPRITEQUAD.H\"",
+        "functions": [
+          "FillFlatColorQuad"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTAB.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTURE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2282",
+          "C4018"
+        ]
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"DYNFRAME.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "POLYGON.H",
+    "line": "extern BYTE g_abQuadEdgeNextCorner30[12];",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTAB.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"TEXTURE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2282",
+          "C4018"
+        ]
+      },
+      {
+        "unit": "TEXVIEW.C",
+        "anchor": "#include \"DYNFRAME.H\"",
+        "functions": [
+          "DrawTextureSpans"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "RESULT.H",
+    "line": "char *__fastcall FormatFraction(const char *, int, int);",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "MENUSCREENS.C",
+        "anchor": "#include \"RECORDS.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "MENUSCREENS.C",
+        "anchor": "#include \"TAPIDIAL.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "MENUSCREENS.C",
+        "anchor": "#include \"RACEFADE.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "MENUSCREENS.C",
+        "anchor": "#include \"KEYCOMMAND.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "MENUSCREENS.C",
+        "anchor": "#include \"SPLASH.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      },
+      {
+        "unit": "MENUSCREENS.C",
+        "anchor": "#include \"MUSICMSG.H\"",
+        "functions": [],
+        "diagnostics": [
+          "C2371",
+          "C4013"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "TILEGEOM.H",
+    "line": "    TILE_EVENT_INTERIOR = 0x20, TILE_EVENT_CENTER = 0x22,",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "TILESTATE.C",
+        "anchor": "#include \"TILEGEOM.H\"",
+        "functions": [
+          "AdvanceLaneState",
+          "AdvanceRejoinEdgeNode",
+          "AdvanceShoulderState",
+          "AdvanceStripChannel",
+          "AdvanceTileStrip",
+          "AllocateRejoinEdgeNode",
+          "BuildForkStripSnapshot",
+          "CalculateSegmentFinishDistances",
+          "CopyForkGrades",
+          "CopyTileState",
+          "CreateEventState",
+          "CreateLaneState",
+          "CreateSceneryState",
+          "CreateShoulderState",
+          "GetEventFlags",
+          "InitializeTileRendering",
+          "PlaceTileHazards",
+          "ProcessResidencyTriggers",
+          "RandomizeHillBands",
+          "SetTileHillProfile",
+          "SetupTileRendering",
+          "SortHazardRecords",
+          "UpdateTileRenderState",
+          "UpdateTrackSegment"
+        ],
+        "diagnostics": []
+      }
+    ]
+  },
+  {
+    "file": "TILESTREAM.H",
+    "line": "    STRIP_DATA_SIZE = 0x104",
+    "category": "header",
+    "proof": [
+      {
+        "unit": "BIKEMOVE.C",
+        "anchor": "extern struct TileNode *g_pCourseTree;",
+        "functions": [
+          "UpdateBikeAnimation",
+          "UpdateRemoteRider"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "BIKEMOVE.C",
+        "anchor": "#include \"TILECORE.H\"",
+        "functions": [
+          "UpdateBikeAnimation",
+          "UpdateRemoteRider"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "BIKEMOVE.C",
+        "anchor": "#include \"SPECDATA.H\"",
+        "functions": [
+          "UpdateBikeAnimation",
+          "UpdateRemoteRider"
+        ],
+        "diagnostics": []
+      },
+      {
+        "unit": "BIKEMOVE.C",
+        "anchor": "#include \"TILESTREAM.H\"",
+        "functions": [
+          "UpdateBikeAnimation",
+          "UpdateRemoteRider"
+        ],
+        "diagnostics": []
+      }
+    ]
+  }
+]

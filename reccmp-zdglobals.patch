@@ -1,0 +1,35 @@
+--- a/reccmp/compare/match_msvc.py
++++ b/reccmp/compare/match_msvc.py
+@@ -343,6 +343,19 @@
+         assert ent.recomp_addr is not None
+         var_name_index.add(name, ent.recomp_addr)
+ 
++    # A unit compiled with -Zd writes no S_GDATA32 record, so its globals are known
++    # only by their public symbol: a C name with a leading underscore and no type.
++    public_index = EntityIndex()
++    for ent in db.unmatched(ImageId.RECOMP):
++        name = ent.get("name")
++        if ent.get("type") is not None or not name or not name.startswith("_"):
++            continue
++        if ent.get("symbol") != name:
++            continue
++
++        assert ent.recomp_addr is not None
++        public_index.add(name, ent.recomp_addr)
++
+     with db.batch() as batch:
+         for ent in db.unmatched(ImageId.ORIG):
+             if ent.get("type") != EntityType.DATA:
+@@ -360,6 +373,12 @@
+             if name in var_name_index:
+                 recomp_addr = var_name_index.pop(name)
+                 batch.match(ent.orig_addr, recomp_addr)
++            elif "_" + name in public_index:
++                # No typed record: pair the annotation with the public symbol,
++                # and compare the variable's raw bytes.
++                recomp_addr = public_index.pop("_" + name)
++                batch.set(ImageId.RECOMP, recomp_addr, name=name, type=EntityType.DATA)
++                batch.match(ent.orig_addr, recomp_addr)
+             else:
+                 report(
+                     ReccmpEvent.NO_MATCH,

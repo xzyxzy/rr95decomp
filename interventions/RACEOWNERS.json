@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "unit": "RACEOWNERS.C",
+  "interventions": [
+    {
+      "id": "RACEOWNERS-7",
+      "kind": "declarations",
+      "before": "#include \"SAVEGAME.H\"",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyRacerOwnerSnapshot",
+        "ReleaseClientRacerAssignments"
+      ],
+      "reason": "Repeat IsNetworkClientRacing before SAVEGAME.H to account for the shared roster slot count in RACEINIT.H."
+    },
+    {
+      "id": "RACEOWNERS-8",
+      "kind": "declarations",
+      "before": "#include \"MENUINPUT.H\"",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyRacerOwnerSnapshot",
+        "ReleaseClientRacerAssignments"
+      ],
+      "reason": "Repeat the named nClient parameter after SAVEGAME.H; its consolidated racer declarations change the count at this second boundary."
+    },
+    {
+      "id": "RACEOWNERS-11",
+      "kind": "declarations",
+      "before": "char __fastcall CharacterToRacerIndex(char nCharacter); // 0x00415fc0",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyPerRider(BYTE bTag, BYTE bKind, BYTE bRacer);"
+      ],
+      "count": 6,
+      "cost": 2,
+      "functions": [
+        "BuildRacerReleasePacket",
+        "BuildRacerStatusPacket",
+        "CheckAllRacersRaceReady",
+        "DeactivateNetworkRacer",
+        "FindClientWithRacerBit",
+        "ProcessActiveRacers",
+        "ReassignRacerOwner",
+        "ReleaseClientRacerAssignments",
+        "UpdateRacerReadyState"
+      ],
+      "reason": "Two prototypes repeated: SetNetworkDirtyFlag from RACEWIRE.H; MarkNetworkDirtyPerRider from NETOWN.H; nothing calls them here. MENUINPUT.H no longer declares the six NAV_ constants nothing reads. Their 6 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACEOWNERS-1",
+      "kind": "declarations",
+      "before": "// UpdateRacerReadyState @ 0x00431960 -- __fastcall(ECX = bike, DL = ready byte).",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyPerRider(BYTE bTag, BYTE bKind, BYTE bRacer);"
+      ],
+      "count": 6,
+      "cost": 2,
+      "functions": [
+        "BuildRacerReleasePacket",
+        "BuildRacerStatusPacket",
+        "CheckAllRacersRaceReady",
+        "DeactivateNetworkRacer",
+        "FindClientWithRacerBit",
+        "ProcessActiveRacers",
+        "ReassignRacerOwner",
+        "ReleaseClientRacerAssignments",
+        "UpdateRacerReadyState"
+      ],
+      "reason": "Two prototypes repeated from headers this file includes near its top: SetNetworkDirtyFlag from RACEWIRE.H and MarkNetworkDirtyPerRider from NETOWN.H. Nothing calls them here. When COPSTATE.C was joined into this file, NETROSTER's restated racer-kind enum gave way to RACERFLOW.H itself and the recipe dropped COPSTATE's repeated includes and declarations; UpdateRacerReadyState needed the 10 named parameters this record then carried (CreateBikeRiderPair in place of MarkNetworkDirtyPerRider). With RACERSPEC.H's spec sizes enum constants it needs these 6 instead of another record going in."
+    },
+    {
+      "id": "RACEOWNERS-2",
+      "kind": "declarations",
+      "before": "// BuildRacerStatusPacket @ 0x00431d10 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "BuildRacerReleasePacket",
+        "BuildRacerStatusPacket",
+        "FindClientWithRacerBit",
+        "ProcessActiveRacers",
+        "ReleaseClientRacerAssignments"
+      ],
+      "reason": "One prototype repeated from NETOWN.H: MarkNetworkDirtyExtended. Nothing calls it here. With the first record it keeps the snapshot and ownership code that follows in step; its 4 named parameters are what ProcessActiveRacers and ReleaseClientRacerAssignments need."
+    },
+    {
+      "id": "RACEOWNERS-3",
+      "kind": "declarations",
+      "before": "// FindClientWithRacerBit @ 0x00431ef0 -- __fastcall(ECX = racer bit); returns the first racing client whose",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "ApplyRacerOwnerSnapshot",
+        "BuildRacerReleasePacket",
+        "FindClientWithRacerBit",
+        "ProcessActiveRacers",
+        "ReleaseClientRacerAssignments"
+      ],
+      "reason": "The three named parameters of SetNetworkDirtyFlag restore the count before FindClientWithRacerBit."
+    },
+    {
+      "id": "RACEOWNERS-10",
+      "kind": "declarations",
+      "before": "// ProcessActiveRacers @ 0x00432270 -- __cdecl; release local ownership at race exit.",
+      "text": [
+        "struct Racer *__fastcall CreateBikeRiderPair(BYTE *pBikeTemplate, BYTE *pRiderTemplate, BYTE *pOwner, int nRoadX, int nKind, char bRacer, BYTE bSlot);"
+      ],
+      "count": 7,
+      "cost": 1,
+      "functions": [
+        "BuildRacerReleasePacket",
+        "DeactivateNetworkRacer",
+        "ProcessActiveRacers"
+      ],
+      "reason": "One prototype repeated: CreateBikeRiderPair from RACEINIT.H; nothing calls it here. NETFRAME.H no longer declares ReadSerialBuffer, which no C code calls; the prototype sat there only for its count. Its 7 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACEOWNERS-6",
+      "kind": "declarations",
+      "before": "// DeactivateNetworkRacer @ 0x00432440 -- __fastcall(ECX = client); unlike ReleaseClientRacerAssignments, scans slots 1..15.",
+      "text": [
+        "void __fastcall BuildStateChangePacket(DWORD dwValue, BYTE bSource, BYTE bCopName);",
+        "void __fastcall BuildOwnerRequestPacket(int nSource, int nRacer);"
+      ],
+      "count": 5,
+      "cost": 2,
+      "functions": [
+        "BuildRacerReleasePacket",
+        "DeactivateNetworkRacer"
+      ],
+      "reason": "Two of COPSTATE.C's own prototypes that the join removed as repeats: BuildStateChangePacket, defined earlier in the cop-state code, and BuildOwnerRequestPacket. Nothing calls them here. Their 5 named parameters give DeactivateNetworkRacer its count and leave ApplyRacerOwnerSnapshot and BuildRacerReleasePacket, later in the file, at counts they also match at."
+    }
+  ]
+}

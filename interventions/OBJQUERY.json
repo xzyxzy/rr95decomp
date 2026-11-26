@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "unit": "OBJQUERY.C",
+  "interventions": [
+    {
+      "id": "OBJQUERY-1",
+      "kind": "declarations",
+      "before": "#include <stdlib.h>",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "void __fastcall GetEventData(int *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);",
+        "BYTE __fastcall InterpolateTrackPoint(int *pStart, int *pEnd, int *pOtherStart, int *pOtherEnd, int *pOut);",
+        "void __fastcall ApplyEntityHeadingAndSpeed(struct Entity *pEntity, int nHeading, int nMaxSpeed, int nAcceleration);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *pEntity, DWORD dwMask, char bAhead, int nRange);",
+        "int __fastcall GetDistanceToward(const int *pPosition, const int *pTarget, DWORD dwDirection);",
+        "void __fastcall PlaceTileScenery(int *pState, struct RoadTile *pTile);",
+        "void __fastcall CopyTileState(struct RoadTile *pCurrent, struct RoadTile *pNext);",
+        "int __fastcall ComputeArcTanAngle(int nValue);",
+        "int __fastcall GetPathElevation(int *pState);",
+        "void __fastcall SetSceneryAndHazardHeights(struct RoadTile *pTile);",
+        "DWORD __fastcall GetEventFlags(int *pState);"
+      ],
+      "count": 39,
+      "cost": 12,
+      "functions": [
+        "CalculateFollowSpeed",
+        "FindEntityOfKindBeside",
+        "FindSoonestEntityInPath",
+        "GetTileEventSpan",
+        "StepTileByDistance"
+      ],
+      "reason": "The traffic-control and tile-geometry prototypes restore the count for object queries after TILEGEOM.H moved to the top of the file."
+    },
+    {
+      "id": "OBJQUERY-2",
+      "kind": "declarations",
+      "before": "// GetTileEventSpan @ 0x00461ec0 (anniversary) -- __fastcall(ECX = road tile, EDX = span to fill).",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);"
+      ],
+      "count": 10,
+      "cost": 1,
+      "functions": [
+        "GetTileEventSpan"
+      ],
+      "reason": "One prototype repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; nothing calls it here. TILEGEOM.H is now included at the top with the other headers instead of halfway down the file. Its 10 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 2 for this change."
+    }
+  ]
+}

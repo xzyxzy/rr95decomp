@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "unit": "DISPCEL.C",
+  "interventions": [
+    {
+      "id": "DISPCEL-1",
+      "kind": "declarations",
+      "before": "// FillNodeRectFromSpan @ 0x0044fd30 -- __fastcall(ECX = optional node, EDX = top/left/bottom/right span).",
+      "text": [
+        "void __fastcall FillNodeRectFromSpan(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall SetQuadHorizontalExtent(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall ComputeNodeStepsByReciprocal(struct RenderNode *pNode, int *pSpan);"
+      ],
+      "count": 6,
+      "cost": 3,
+      "functions": [
+        "AllocateRenderPool",
+        "AppendMappedQuadNode",
+        "ComputeNodeStepsByReciprocal",
+        "FillNodeRectFromSpan",
+        "MapNodeToHorizontalQuad",
+        "PushOrderedHorizontalQuadNode",
+        "PushScaledSpriteNode",
+        "RotateNodeQuadByAngle",
+        "SetQuadCornerRect"
+      ],
+      "reason": "Declare the next three span helpers before FillNodeRectFromSpan. Their parameter names affect register allocation even without an earlier call."
+    },
+    {
+      "id": "DISPCEL-2",
+      "kind": "declarations",
+      "before": "// SetQuadCornerRect @ 0x0044ff50 -- __fastcall(ECX = optional node, EDX = top/left/bottom/right span).",
+      "text": [
+        "void __fastcall MapNodeToVerticalQuad(struct RenderNode *pSprite, POINT *pCorner);",
+        "void __fastcall MapNodeToHorizontalQuad(struct RenderNode *pSprite, POINT *pCorner);"
+      ],
+      "count": 4,
+      "cost": 2,
+      "functions": [
+        "RotateNodeQuadByAngle",
+        "PushOrderedHorizontalQuadNode",
+        "SetQuadCornerRect"
+      ],
+      "reason": "The horizontal and vertical mapping prototypes place their parameter names before SetQuadCornerRect, rather than only at the later definitions."
+    },
+    {
+      "id": "DISPCEL-3",
+      "kind": "declarations",
+      "before": "// PushOrderedHorizontalQuadNode @ 0x0046cc90 (anniversary) -- __fastcall(ECX = optional template, EDX = corners),",
+      "text": [
+        "void __fastcall SetRenderDimensions(DWORD dwX, DWORD dwY, DWORD dwWidth, DWORD dwHeight);",
+        "int __fastcall InterpolateXPosition(struct RenderNode *pNode, int nColumn, int nRow);",
+        "void __fastcall ConfigureScaledViewport(int nWidth, int nHeight);",
+        "void __fastcall MapFlatNodeToQuad(struct RenderNode *pSprite, POINT *pCorner);",
+        "int __fastcall CalculateBaseX(struct RenderNode *pNode, int nRow);",
+        "int __fastcall CalculateBaseY(struct RenderNode *pNode, int nRow);"
+      ],
+      "count": 15,
+      "cost": 6,
+      "functions": [
+        "PushOrderedHorizontalQuadNode"
+      ],
+      "reason": "Six prototypes repeated: SetRenderDimensions, InterpolateXPosition, ConfigureScaledViewport, MapFlatNodeToQuad, CalculateBaseX and CalculateBaseY from this file; nothing calls them here. RENDER_LIST_END is now an enum constant instead of a macro, one more counted name ahead of the code. Their 15 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "DISPCEL-4",
+      "kind": "declarations",
+      "before": "// Defined first on purpose: the initialized globals keep retail's .data order.",
+      "text": [
+        "int PASCAL FAR getsockopt (SOCKET s, int level, int optname, char FAR * optval, int FAR *optlen);",
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "int PASCAL FAR sendto (SOCKET s, const char FAR * buf, int len, int flags, const struct sockaddr FAR *to, int tolen);",
+        "HANDLE PASCAL FAR WSAAsyncGetServByName(HWND hWnd, u_int wMsg, const char FAR * name, const char FAR * proto, char FAR * buf, int buflen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);"
+      ],
+      "count": 30,
+      "cost": 5,
+      "functions": [
+        "ComputeNodeStepsByReciprocal",
+        "EmitFlatColorQuad",
+        "FillNodeRectFromSpan",
+        "PushOrderedHorizontalQuadNode",
+        "RotateNodeQuadByAngle"
+      ],
+      "reason": "Five prototypes repeated: getsockopt, recvfrom, sendto, WSAAsyncGetServByName and WSAAsyncGetHostByAddr from the period winsock.h; nothing calls them here. RENDERPOOL.H and POOLNODE.H are now included at the top with the other headers instead of halfway down the file. The prototypes of ReserveRenderPoolSlot and MapFlatNodeToRect now name their parameters as their definitions do, more counted names ahead of the code, and records can only add. Their 30 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 2 for this change."
+    },
+    {
+      "id": "DISPCEL-5",
+      "kind": "declarations",
+      "before": "// AppendMappedQuadNode @ 0x00450580 -- __fastcall(ECX = optional template, EDX = corners), node in EAX.",
+      "text": [
+        "void __fastcall SetRenderDimensions(DWORD dwX, DWORD dwY, DWORD dwWidth, DWORD dwHeight);",
+        "char __fastcall AllocateRenderPool(int nCount);",
+        "void __fastcall PoolFree(void *pAllocation);",
+        "void __fastcall MapFlatNodeToQuad(struct RenderNode *pSprite, POINT *pCorner);",
+        "void __fastcall FillNodeRectFromSpan(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall SetQuadHorizontalExtent(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall ComputeNodeStepsByReciprocal(struct RenderNode *pNode, int *pSpan);",
+        "void __fastcall MapNodeToHorizontalQuad(struct RenderNode *pNode, POINT *pCorners);",
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "int PASCAL FAR sendto (SOCKET s, const char FAR * buf, int len, int flags, const struct sockaddr FAR *to, int tolen);",
+        "HANDLE PASCAL FAR WSAAsyncGetServByName(HWND hWnd, u_int wMsg, const char FAR * name, const char FAR * proto, char FAR * buf, int buflen);",
+        "HANDLE PASCAL FAR WSAAsyncGetServByPort(HWND hWnd, u_int wMsg, int port, const char FAR * proto, char FAR * buf, int buflen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);",
+        "BOOL PASCAL FAR TransmitFile (IN SOCKET hSocket, IN HANDLE hFile, IN DWORD nNumberOfBytesToWrite, IN DWORD nNumberOfBytesPerSend, IN LPOVERLAPPED lpOverlapped, IN LPTRANSMIT_FILE_BUFFERS lpTransmitBuffers, IN DWORD dwReserved);"
+      ],
+      "count": 54,
+      "cost": 14,
+      "functions": [
+        "RotateNodeQuadByAngle",
+        "PushOrderedHorizontalQuadNode"
+      ],
+      "reason": "14 prototypes repeated: SetRenderDimensions, AllocateRenderPool, PoolFree and MapFlatNodeToQuad from this file; FillNodeRectFromSpan and ComputeNodeStepsByReciprocal from SPRITEQUAD.H; SetQuadHorizontalExtent and MapNodeToHorizontalQuad from RENDERNODE.H; recvfrom, sendto, WSAAsyncGetServByName, WSAAsyncGetServByPort, WSAAsyncGetHostByAddr and TransmitFile from the period winsock.h; nothing calls them here. POOLNODE.H is now included at the top with the other headers instead of halfway down the file, and GetSinCosForAngle's prototype further down names all three parameters, so ConfigureScaledViewport's repeat, with two named parameters, is no longer in this record. Their 54 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "DISPCEL-6",
+      "kind": "declarations",
+      "before": "void __fastcall MapFlatNodeToQuad(struct RenderNode *pSprite, POINT *pCorner);",
+      "text": [
+        "void __fastcall SetRenderDimensions(DWORD dwX, DWORD dwY, DWORD dwWidth, DWORD dwHeight);",
+        "char __fastcall AllocateRenderPool(int nCount);",
+        "void __fastcall PoolFree(void *pAllocation);",
+        "DWORD *__fastcall PoolAlloc(unsigned int nBytes);",
+        "struct RenderNode *__fastcall ReserveRenderPoolSlot(struct RenderNode *pTemplate);",
+        "void __fastcall ConfigureScaledViewport(int nWidth, int nHeight);",
+        "void __fastcall MapFlatNodeToRect(struct RenderNode *pSprite, int *pRect);",
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);",
+        "BOOL PASCAL FAR TransmitFile (IN SOCKET hSocket, IN HANDLE hFile, IN DWORD nNumberOfBytesToWrite, IN DWORD nNumberOfBytesPerSend, IN LPOVERLAPPED lpOverlapped, IN LPTRANSMIT_FILE_BUFFERS lpTransmitBuffers, IN DWORD dwReserved);"
+      ],
+      "count": 32,
+      "cost": 10,
+      "functions": [
+        "FillNodeRectFromSpan",
+        "PushOrderedHorizontalQuadNode"
+      ],
+      "reason": "Ten prototypes repeated: SetRenderDimensions, AllocateRenderPool, PoolFree, PoolAlloc, ReserveRenderPoolSlot, ConfigureScaledViewport and MapFlatNodeToRect from this file; recvfrom, WSAAsyncGetHostByAddr and TransmitFile from the period winsock.h; nothing calls them here. ReserveRenderPoolSlot's and MapFlatNodeToRect's prototypes now name their parameters, more counted names ahead of the pool code. Their 32 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 2 for this change."
+    },
+    {
+      "id": "DISPCEL-8",
+      "kind": "declarations",
+      "before": "// PushOrderedHorizontalQuadNode @ 0x0046cc90 (anniversary) -- __fastcall(ECX = optional template, EDX = corners),",
+      "text": [
+        "int __fastcall InterpolateXPosition(struct RenderNode *pNode, int nColumn, int nRow);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "PushOrderedHorizontalQuadNode"
+      ],
+      "reason": "One prototype repeated: InterpolateXPosition from this file; nothing calls it here. ReserveRenderPoolSlot's and MapFlatNodeToRect's prototypes now name their parameters, more counted names ahead of the pool code. Its 3 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 2 for this change."
+    },
+    {
+      "id": "DISPCEL-9",
+      "kind": "declarations",
+      "before": "// Defined first on purpose: the initialized globals keep retail's .data order.",
+      "text": [
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "int PASCAL FAR sendto (SOCKET s, const char FAR * buf, int len, int flags, const struct sockaddr FAR *to, int tolen);",
+        "HANDLE PASCAL FAR WSAAsyncGetServByName(HWND hWnd, u_int wMsg, const char FAR * name, const char FAR * proto, char FAR * buf, int buflen);",
+        "HANDLE PASCAL FAR WSAAsyncGetServByPort(HWND hWnd, u_int wMsg, int port, const char FAR * proto, char FAR * buf, int buflen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);"
+      ],
+      "count": 31,
+      "cost": 5,
+      "functions": [
+        "ComputeNodeStepsByReciprocal",
+        "BuildReciprocalDivideTable",
+        "FillNodeRectFromSpan",
+        "PushOrderedHorizontalQuadNode",
+        "RotateNodeQuadByAngle"
+      ],
+      "reason": "Five prototypes repeated: recvfrom, sendto, WSAAsyncGetServByName, WSAAsyncGetServByPort and WSAAsyncGetHostByAddr from the period winsock.h; nothing calls them here. RENDERPOOL.H is now included at the top with the other headers instead of halfway down, which puts its declarations ahead of the code. Their 31 named parameters carry the count on to the next point where the code below compiles as in retail. A second record ahead of RotateNodeQuadByAngle would need 3 more, and the earlier parameter names' record there 14, which together make 17 and cancel, so neither is kept."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "unit": "BIKEDAMAGE.C",
+  "interventions": [
+    {
+      "id": "BIKEDAMAGE-H2-2",
+      "kind": "declarations",
+      "before": "#include \"BIKEIMPACT.H\"",
+      "text": [
+        "int __fastcall LoadRacerPositionData(struct Entity *, struct RacerSpec *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyBikeImpact",
+        "ApplyRiderHealthDamage",
+        "HandleBikeCollisionResponse",
+        "HandleRiderCollisionResponse",
+        "ThrowRiderFromBike"
+      ],
+      "reason": "Declare LoadRacerPositionData at the former BIKECONTROL.H boundary, before the impact declarations."
+    },
+    {
+      "id": "BIKEDAMAGE-5",
+      "kind": "declarations",
+      "before": "char __fastcall SetRacerAnimation(AnimChannel *pChannel, signed char bSequence);",
+      "text": [
+        "void __fastcall SyncRacerState(struct Racer *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyReceivedRemount",
+        "ResetRiderState",
+        "ThrowRiderFromBike"
+      ],
+      "reason": "One prototype moved out of src, where it stood only for its count: SyncRacerState. SyncRacerState leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "BIKEDAMAGE-3",
+      "kind": "declarations",
+      "before": "// HandleRiderCollisionResponse @ 0x004046b0 -- __fastcall(ECX = rider).",
+      "text": [
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "ApplyBikeImpact",
+        "ApplyRiderHealthDamage",
+        "HandleBikeCollisionResponse",
+        "HandleRiderCollisionResponse"
+      ],
+      "reason": "The SendRiderEjection prototype, repeated from BIKEIMPACT.H. Nothing here calls it. With RIDERCRASH.C's code joined ahead of it, HandleRiderCollisionResponse sees a different declaration count; these four named parameters bring it to one at which it compiles as in retail."
+    },
+    {
+      "id": "BIKEDAMAGE-4",
+      "kind": "declarations",
+      "before": "// HandleBikeCollisionResponse @ 0x004049c0 -- __fastcall(ECX = bike).",
+      "text": [
+        "void __fastcall QueueAudioEvent(DWORD dwType, const DWORD *pPosition, const DWORD *pVelocity);",
+        "char __fastcall SetRacerAnimation(AnimChannel *pChannel, signed char bSequence);",
+        "char __fastcall SetRacerNextAnimation(AnimChannel *pChannel, signed char bSequence);",
+        "void __fastcall MoveRacerForward(struct Entity *pRacer, int nDistance, BYTE bIntegrate);",
+        "char __fastcall ApplyRemoteRacerPrediction(struct Entity *pEntity, int *pForward, int *pLateral);",
+        "void __fastcall IntegrateBikeLeanAngle(struct Racer *, Angle nAngle, int nInput);",
+        "void __fastcall SetChallengePair(int nRacer, signed char bWeapon, int nPrevious);",
+        "void __fastcall SetRacerStartPosition(struct Racer *pBike, struct RacerSpec *pState);",
+        "int *__fastcall PredictRemoteRacerState(signed char bRacer, int nFrame);",
+        "void __fastcall ProcessNetworkInput(signed char bRacer, const NetworkInputSample *pSample);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "void __fastcall CommitRacerStateTransition(struct Racer *pBike, int nState, struct Racer *pTarget);"
+      ],
+      "count": 44,
+      "cost": 16,
+      "functions": [
+        "ApplyBikeHealthDamage",
+        "ApplyBikeImpact",
+        "HandleBikeCollisionResponse"
+      ],
+      "reason": "Sixteen prototypes repeated ahead of HandleBikeCollisionResponse: QueueAudioEvent, which RIDERCONTACT.C declared again and the join drops; SetRacerAnimation, SetRacerNextAnimation and MoveRacerForward from earlier in this file; and twelve from BIKECONTROL.H, NETSTATEIN.H, RACEWIRE.H, BIKEIMPACT.H and RACERCONTROL.H. Nothing here calls them. With RIDERCRASH.C's code joined ahead of it, HandleBikeCollisionResponse sees a different declaration count; these 44 named parameters bring it to one at which it compiles as in retail."
+    },
+    {
+      "id": "BIKEDAMAGE-1",
+      "kind": "declarations",
+      "before": "// ApplyRiderHealthDamage @ 0x004050c0 -- __fastcall(ECX = bike, EDX = damage), remaining rider health in EAX.",
+      "text": [
+        "int __fastcall UpdateRacerFinishDistance(struct Rider *pRider);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyBikeImpact",
+        "ApplyRiderHealthDamage"
+      ],
+      "reason": "The UpdateRacerFinishDistance prototype, repeated from earlier in this file. Nothing here calls it. With RIDERCONTACT.C's and RIDERCRASH.C's code joined ahead of it, ApplyRiderHealthDamage sees a different declaration count; this one named parameter brings it to one at which it compiles as in retail and ApplyBikeHealthDamage still does. No single count ahead of ApplyRiderHealthDamage suits ApplyBikeImpact as well, so BIKEDAMAGE-2 adds the rest directly before it."
+    },
+    {
+      "id": "BIKEDAMAGE-2",
+      "kind": "declarations",
+      "before": "// ApplyBikeImpact @ 0x004052c0 -- __fastcall(ECX = bike, EDX = rider health damage), stack = bike health",
+      "text": [
+        "void __fastcall QueueAudioEvent(DWORD dwType, const DWORD *pPosition, const DWORD *pVelocity);",
+        "char __fastcall SetRacerAnimation(AnimChannel *pChannel, signed char bSequence);",
+        "void __fastcall MoveRacerForward(struct Entity *pRacer, int nDistance, BYTE bIntegrate);",
+        "char __fastcall ApplyRemoteRacerPrediction(struct Entity *pEntity, int *pForward, int *pLateral);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);"
+      ],
+      "count": 23,
+      "cost": 7,
+      "functions": [
+        "ApplyBikeImpact"
+      ],
+      "reason": "Seven prototypes repeated ahead of ApplyBikeImpact: SetRacerAnimation and MoveRacerForward from earlier in this file; QueueAudioEvent, which RIDERCONTACT.C declared again and the join drops; ApplyRemoteRacerPrediction from BIKECONTROL.H; and SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact itself from BIKEIMPACT.H. Nothing here calls them. With RIDERCONTACT.C's and RIDERCRASH.C's code joined ahead of it, ApplyBikeImpact sees a different declaration count; these 23 named parameters, after BIKEDAMAGE-1's one, bring it to one at which it compiles as in retail, where they change nothing else."
+    }
+  ]
+}

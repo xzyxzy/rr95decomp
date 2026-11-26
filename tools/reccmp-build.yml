@@ -1,0 +1,5 @@
+project: ..
+targets:
+  ROADRASH:
+    path: debug\ROADRASH.EXE
+    pdb: debug\ROADRASH.pdb

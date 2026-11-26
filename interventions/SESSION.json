@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "unit": "SESSION.C",
+  "interventions": [
+    {
+      "id": "SESSION-13",
+      "kind": "declarations",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "InitializeDialogState",
+        "LoadChatMessages",
+        "SaveChatMessage",
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "Place the five registry string names after LOBBY.H brings in ROSTERUI.H, without putting them back in the shared header."
+    },
+    {
+      "id": "SESSION-1",
+      "kind": "declarations",
+      "before": "#include \"FRONTEND.H\"",
+      "text": [
+        "short __fastcall WriteSerialData(SerialPort *pPort, DWORD dwUnusedEdx, LPCVOID pData, short nLength);",
+        "void __fastcall ExecuteNetworkCallback(int nClient, DWORD *pPacket, BYTE bFlags, DWORD dwUnused);"
+      ],
+      "count": 8,
+      "cost": 2,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "HandleRiderInfo",
+        "InitializeDialogState",
+        "LoadChatMessages"
+      ],
+      "reason": "The serial-write and network-callback parameter names replace the count lost when unused roster, TAPI and navigation constants left the headers."
+    },
+    {
+      "id": "SESSION-14",
+      "kind": "declarations",
+      "before": "// GLOBAL: ROADRASH 0x0046ce88",
+      "text": [
+        "int __fastcall SubmitChatText(MenuControl *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SubmitChatText"
+      ],
+      "reason": "One prototype moved out of src: SubmitChatText. SubmitChatText leaves its parameters unnamed, as it did in src. This is the declaration the code below calls SubmitChatText through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports a diagnostic in SubmitChatText."
+    },
+    {
+      "id": "SESSION-15",
+      "kind": "declarations",
+      "before": "// UpdateDialogText @ 0x0042fa30 -- __cdecl variadic; unchanged text does not redraw or broadcast.",
+      "text": [
+        "void __fastcall BroadcastNetworkMessage(int, DWORD, const void *, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "UpdateDialogText"
+      ],
+      "reason": "One prototype moved out of src: BroadcastNetworkMessage. BroadcastNetworkMessage leaves its parameters unnamed, as it did in src. This is the declaration the code below calls BroadcastNetworkMessage through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in UpdateDialogText and BroadcastNetworkMessage."
+    },
+    {
+      "id": "SESSION-2",
+      "kind": "declarations",
+      "before": "char *__fastcall GetRacerName(int nClient);",
+      "text": [
+        "void __cdecl UpdateDialogText(const char *pszFormat, ...);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "Repeat UpdateDialogText before GetRacerName; the format parameter supplies one name to the message and track-selection code."
+    },
+    {
+      "id": "SESSION-3",
+      "kind": "declarations",
+      "before": "// LobbyOpenHostAiBikersPopup @ 0x0042fea0 -- __fastcall(ECX = unused control); host's AI bikers popup.",
+      "text": [
+        "DWORD __fastcall LobbyOpenHostLevelPopup(DWORD *pControl);",
+        "DWORD __fastcall LobbyOpenHostCarsPopup(DWORD *pControl);",
+        "DWORD __fastcall LobbyOpenHostTransportPopup(DWORD *pControl);",
+        "void __fastcall SelectHostTransport(int nTransport);",
+        "DWORD __fastcall LobbyEnterCharacterScreen(DWORD *pControl);"
+      ],
+      "count": 5,
+      "cost": 5,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "InitializeDialogState",
+        "SaveChatMessage",
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "The host setup and character-screen prototypes each name one parameter before LobbyOpenHostAiBikersPopup."
+    },
+    {
+      "id": "SESSION-4",
+      "kind": "declarations",
+      "before": "// OpenDialogWindow @ 0x0042ff30 -- __fastcall(ECX = 1-based transport selection).",
+      "text": [
+        "DWORD __fastcall HandleDialogFlow(int nTransport);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "Repeat HandleDialogFlow before OpenDialogWindow so its transport parameter contributes at this point in the session code."
+    },
+    {
+      "id": "SESSION-5",
+      "kind": "declarations",
+      "before": "// InitializeDialogState @ 0x00430140 -- __fastcall(ECX = optional menu control).",
+      "text": [
+        "void __fastcall InitializeRiderDataSlot(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "The named client parameter of InitializeRiderDataSlot is needed again at InitializeDialogState."
+    },
+    {
+      "id": "SESSION-6",
+      "kind": "declarations",
+      "before": "// LobbyEnterChatMessages @ 0x00430350 -- __fastcall(ECX = unused control).",
+      "text": [
+        "DWORD __fastcall LobbyOpenHostLevelPopup(DWORD *pControl);",
+        "DWORD __fastcall LobbyOpenHostCarsPopup(DWORD *pControl);",
+        "DWORD __fastcall LobbyOpenHostTransportPopup(DWORD *pControl);",
+        "void __fastcall SelectHostTransport(int nTransport);",
+        "DWORD __fastcall LobbyEnterCharacterScreen(DWORD *pControl);"
+      ],
+      "count": 5,
+      "cost": 5,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "SaveChatMessage",
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "Repeat the five host setup prototypes at the chat entry point; their earlier appearance before LobbyOpenHostAiBikersPopup is not enough."
+    },
+    {
+      "id": "SESSION-7",
+      "kind": "declarations",
+      "before": "// LobbyEnterChatMessages @ 0x00430350 -- __fastcall(ECX = unused control).",
+      "text": [
+        "DWORD __fastcall LobbyOpenHostAiBikersPopup(DWORD *pControl);",
+        "void __fastcall SelectHostAiBikers(int nMode);",
+        "void __fastcall SelectHostCars(int nCarsRow);",
+        "DWORD __fastcall LobbyOpenJoinTransportPopup(DWORD *pControl);"
+      ],
+      "count": 4,
+      "cost": 4,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "SaveChatMessage",
+        "SelectRaceTrack",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "The AI, car and join-transport prototypes supply four more parameter names at the chat entry point."
+    },
+    {
+      "id": "SESSION-16",
+      "kind": "declarations",
+      "before": "enum { NETWORK_LEAVE = 9, NETWORK_COPY = 0x1 };",
+      "text": [
+        "int __fastcall ProcessNetworkMessage(int, const void *, DWORD, DWORD, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "BroadcastNetworkMessage"
+      ],
+      "reason": "One prototype moved out of src: ProcessNetworkMessage. ProcessNetworkMessage leaves its parameters unnamed, as it did in src. This is the declaration the code below calls ProcessNetworkMessage through. Its one counted name keeps the code below at the count it had with it in src. The insertion goes ahead of the next line that occurs once in the file, after DecrementSessionCounter's prototype; the code is the same. Without this record alone the unit does not compile: the compiler reports a diagnostic in BroadcastNetworkMessage."
+    },
+    {
+      "id": "SESSION-8",
+      "kind": "declarations",
+      "before": "enum { NETWORK_LEAVE = 9, NETWORK_COPY = 0x1 };",
+      "text": [
+        "void ShutdownNetworkSockets(void);",
+        "void ResetGlobalNetworkState(void);"
+      ],
+      "count": 2,
+      "cost": 2,
+      "functions": [
+        "BroadcastNetworkMessage",
+        "SendMessageToOtherRiders"
+      ],
+      "reason": "Two prototypes moved out of src, where they stood only for their count: ShutdownNetworkSockets and ResetGlobalNetworkState. Their two counted names keep the code below at the count it had with them in src."
+    },
+    {
+      "id": "SESSION-9",
+      "kind": "declarations",
+      "before": "// RouteNetworkMessage @ 0x00430530 -- __fastcall(ECX = client, EDX = tag); payload and size on stack, RET 8.",
+      "text": [
+        "void __fastcall BroadcastNetworkMessage(int nExcluded, DWORD dwTag, const void *pData, DWORD dwSize);",
+        "int __fastcall ProcessNetworkMessage(int nClient, const void *pData, DWORD dwTag, DWORD dwSize, DWORD dwFlags);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "HandleJoinPacket",
+        "HandleRiderInfo",
+        "SelectRaceTrack"
+      ],
+      "reason": "The two message-handler prototypes supply their nine parameter names before RouteNetworkMessage."
+    },
+    {
+      "id": "SESSION-10",
+      "kind": "declarations",
+      "before": "// CreateRiderDataPacket @ 0x004306e0 -- __fastcall(ECX = recipient, EDX = roster slot).",
+      "text": [
+        "void __fastcall InitializeRiderDataSlot(int nClient);",
+        "int __fastcall InitializeDialogState(MenuControl *pControl);",
+        "void CALLBACK RefreshRosterDialog(HWND hWnd, UINT nMessage, UINT nTimer, DWORD dwTime);"
+      ],
+      "count": 6,
+      "cost": 3,
+      "functions": [
+        "SelectRaceTrack"
+      ],
+      "reason": "Three prototypes moved out of src, where they stood only for their count: InitializeRiderDataSlot, InitializeDialogState and RefreshRosterDialog. InitializeRiderDataSlot, InitializeDialogState and RefreshRosterDialog repeat their prototypes from earlier in this file. Their six counted names keep the code below at the count it had with them in src. The insertion goes ahead of the next line that occurs once in the file, after BuildRosterStatus's prototype; the code is the same."
+    },
+    {
+      "id": "SESSION-11",
+      "kind": "declarations",
+      "before": "#include <stdlib.h>",
+      "text": [
+        "char FindNextRiderSlot(void);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SelectRaceTrack"
+      ],
+      "reason": "One prototype moved out of src: FindNextRiderSlot. This is the declaration the code below calls FindNextRiderSlot through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "SESSION-17",
+      "kind": "declarations",
+      "before": "void __fastcall BeginRaceLoading(int nCourse);",
+      "text": [
+        "void __fastcall SetRandomSeed(unsigned int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SelectRaceTrack"
+      ],
+      "reason": "One prototype moved out of src: SetRandomSeed. SetRandomSeed leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports a diagnostic in SelectRaceTrack."
+    }
+  ]
+}

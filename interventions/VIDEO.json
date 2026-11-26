@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "unit": "VIDEO.C",
+  "interventions": [
+    {
+      "id": "VIDEO-P2-1",
+      "kind": "declarations",
+      "before": "// PlayVideoClip @ 0x004023e0 -- __fastcall(ECX = video stem, EDX = variant count, stack = flags).",
+      "text": [
+        "void __fastcall StopMusicThread(char);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "PlayVideoClip"
+      ],
+      "reason": "PlayVideoClip needs StopMusicThread declared before its body, with the argument unnamed."
+    }
+  ]
+}

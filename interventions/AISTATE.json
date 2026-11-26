@@ -1,0 +1,635 @@
+{
+  "format": 1,
+  "unit": "AISTATE.C",
+  "interventions": [
+    {
+      "id": "AISTATE-18",
+      "kind": "declarations",
+      "before": "#include \"RACERMOUNT.H\"",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "DriveRacerToTargets",
+        "HandleRacerStateBlock",
+        "IntegrateBikeLeanAngle",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "SetLaneCruiseTargets"
+      ],
+      "reason": "One prototype repeated: IsNetworkClientRacing from RACEWIRE.H; nothing calls it here. SAVEGAME.H now includes RACERSPEC.H at the top beside its other headers, and its two enums are one, instead of the include sitting between them for the count. Its one named parameter carries the count on to the next point where the code below compiles as in retail. With DRIVECTRL.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "AISTATE-19",
+      "kind": "declarations",
+      "before": "#include \"RACERMOUNT.H\"",
+      "text": [
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CalculateCorneringSpeed",
+        "CanRiderStartAttack",
+        "DriveRacerToTargets",
+        "FindRacerInProximity",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "IsAttackAnimRightSide",
+        "ProcessCombatInteraction",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "SetLaneCruiseTargets",
+        "ValidateCombatHit"
+      ],
+      "reason": "One prototype repeated: SendRiderEjection from BIKEIMPACT.H; nothing calls it here. RACERSPEC.H's four spec sizes are now enum constants instead of macros, four more counted names ahead of the code. Its 4 named parameters carry the count on to AISTATE-21, which holds the other eight prototypes this record held before DRIVECTRL.C was joined. Record 1 of 3 for this change."
+    },
+    {
+      "id": "AISTATE-21",
+      "kind": "declarations",
+      "before": "#include \"RACERMOUNT.H\"",
+      "text": [
+        "extern int g_anNitroParams[6];",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "UINT CALLBACK SaveFileDialogHookProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);",
+        "void __fastcall BroadcastNetworkDirty(BYTE bTag, BYTE bRacer);",
+        "int __fastcall ApplyRiderHealthDamage(struct Racer *pBike, int nDamage);",
+        "int __fastcall ApplyBikeHealthDamage(struct Racer *pBike, int nDamage);"
+      ],
+      "count": 23,
+      "cost": 9,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "CheckRacerCloseBehind",
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "ProcessCombatInteraction",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "StartRiderAttack",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "The g_anNitroParams extern, RACERMOUNT.H's own declaration of the nitro tuning image that the joined DRIVECTRL code defines and reads, declared first here, then eight prototypes repeated: ThrowRiderFromBike, ApplyBikeImpact, ApplyRiderHealthDamage and ApplyBikeHealthDamage from BIKEIMPACT.H; SaveFileDialogHookProc from SAVEGAME.H; SetNetworkDirtyFlag, ReleaseRacerOwnership and BroadcastNetworkDirty from RACEWIRE.H; nothing calls them here. RACERSPEC.H's four spec sizes are now enum constants instead of macros, four more counted names ahead of the code; these eight prototypes held that count in AISTATE-19 before DRIVECTRL.C was joined. RACERMOUNT.H's repeat gives the extern's name back, so the count after the header is the prototypes' 23 named parameters. Numbered here, five counted names after the SAVEGAME.H include, g_anNitroParams keeps RampRacerThrottleToTarget's multiply by the boost factor in retail's operand order. Record 2 of 3 for this change."
+    },
+    {
+      "id": "AISTATE-H2-2",
+      "kind": "declarations",
+      "before": "#include \"GAMEEVENT.H\"",
+      "text": [
+        "int __fastcall LoadRacerPositionData(struct Entity *, struct RacerSpec *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "ApplyRemoteRacerPrediction",
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "DriveRacerToTargets",
+        "SelectRacerState",
+        "SetLaneCruiseTargets"
+      ],
+      "reason": "Keep the LoadRacerPositionData declaration from BIKECONTROL.H ahead of GAMEEVENT.H in this unit."
+    },
+    {
+      "id": "AISTATE-23",
+      "kind": "declarations",
+      "before": "DWORD *__fastcall PoolAlloc(unsigned int nBytes);         // 0x00414910",
+      "text": [
+        "extern DWORD g_adwJitteredRacerSpecs[JITTERED_SPEC_COUNT * RACER_SPEC_DWORDS + 2];",
+        "extern BYTE g_abBikeSpecDataTable[RACER_SPEC_COUNT * RACER_SPEC_BYTES];"
+      ],
+      "count": 2,
+      "cost": 2,
+      "functions": [
+        "FindRacerInProximity",
+        "SelectRacerState"
+      ],
+      "reason": "Two declarations moved out of src: g_adwJitteredRacerSpecs and g_abBikeSpecDataTable. These are the declarations the code below calls g_adwJitteredRacerSpecs and g_abBikeSpecDataTable through. Their two counted names keep the code below at the count it had with them in src."
+    },
+    {
+      "id": "AISTATE-10",
+      "kind": "declarations",
+      "before": "DWORD *__fastcall PoolAlloc(unsigned int nBytes);         // 0x00414910",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 5,
+      "cost": 2,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CalculateCorneringSpeed",
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "DriveRacerToTargets",
+        "FindRacerInProximity",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "IsAttackAnimRightSide",
+        "ProcessCombatInteraction",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "UpdateFallenRiderRemount",
+        "ValidateCombatHit"
+      ],
+      "reason": "Two prototypes repeated: SetNetworkDirtyFlag and ReleaseRacerOwnership from RACEWIRE.H; nothing calls them here. <math.h> is now included at the top of the file with the other headers instead of ahead of CanRiderStartAttack. Their 5 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-P2-1",
+      "kind": "preprocessor",
+      "before": "DWORD *__fastcall PoolAlloc(unsigned int nBytes);         // 0x00414910",
+      "text": [
+        "#include <math.h>"
+      ],
+      "count": 27,
+      "cost": 1,
+      "functions": [
+        "CanRiderStartAttack",
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "StartRiderAttack",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "math.h contributes its declarations before PoolAlloc; the AI steering and combat code depends on that numbering."
+    },
+    {
+      "id": "AISTATE-7",
+      "kind": "declarations",
+      "before": "extern BYTE g_bPlayerFinishPlace;",
+      "text": [
+        "char __fastcall SetRacerAnimation(AnimChannel *pChannel, signed char bSequence);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "CheckRacerCloseBehind",
+        "DriveRacerToTargets",
+        "FindRacerInProximity",
+        "HandleRacerStateBlock",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "ProcessCombatInteraction",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "SetLaneCruiseTargets",
+        "ValidateCombatHit"
+      ],
+      "reason": "One prototype repeated: SetRacerAnimation from this file; nothing calls it here. IsAttackAnimBackhandOrKick is now declared just above ProcessCombatInteraction, its one caller, instead of near the top of the file for the count. Its 2 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "AISTATE-1",
+      "kind": "declarations",
+      "before": "// SelectRacerState @ 0x00408ad0 -- __fastcall(ECX = bike); dispatches state transitions, not state handlers.",
+      "text": [
+        "struct Entity *__fastcall FindNearestEntityOfKind(struct Entity *pEntity, DWORD dwMask, int nRange);",
+        "char __fastcall ValidateCombatHit(struct Entity *pAttacker, struct Entity *pTarget, BYTE bRight, int nAttack);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);"
+      ],
+      "count": 23,
+      "cost": 5,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "CheckRacerCloseBehind",
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "ProcessCombatInteraction",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "StartRiderAttack",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "Five repeated prototypes ahead of SelectRacerState, for the join of AISTATE.C, AISTATEOPS.C and AIDRIVE.C: FindNearestEntityOfKind, ValidateCombatHit and FindSoonestEntityInPath, repeats the join removed from AISTATEOPS.C's and AIDRIVE.C's restated prefixes, SetupOpponentAI from earlier in this file, and SendRiderEjection from BIKEIMPACT.H. Nothing calls them here. Their 23 named parameters give SelectRacerState its count. With DRIVECTRL.C's code joined after it, more of the functions below depend on them; without them it and every function named here compile differently: CalculateCorneringSpeed, SetLaneCruiseTargets, CanRiderStartAttack, ProcessCombatInteraction, ApplyAttackHitDamage, ValidateCombatHit, HandleRacerStateCombatFollow, DriveRacerToTargets, ApplyRemoteRacerPrediction, CheckRacerCloseBehind, UpdateFallenRiderRemount, UpdateRemoteFallenRiderWalk, RampRacerThrottleToTarget, RampRacerBrakeToTarget and IntegrateBikeLeanAngle."
+    },
+    {
+      "id": "AISTATE-16",
+      "kind": "declarations",
+      "before": "// SelectRacerState @ 0x00408ad0 -- __fastcall(ECX = bike); dispatches state transitions, not state handlers.",
+      "text": [
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);"
+      ],
+      "count": 26,
+      "cost": 5,
+      "functions": [
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SelectRacerState",
+        "SetCorneringTargets",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "Five prototypes repeated: FindSoonestEntityInPath from AISTEER.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; nothing calls them here. The POSE_ enum that nothing in AISTATE.C reads is gone from src; it sat near the top of the file only for the count of its 26 constants. Their 26 named parameters carry the count on to the next point where the code below compiles as in retail. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-P2-2",
+      "kind": "preprocessor",
+      "before": "extern int g_anOpponentSpeedTable[20];",
+      "text": [
+        "#include <malloc.h>"
+      ],
+      "count": 12,
+      "cost": 1,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "CanRiderStartAttack",
+        "DriveRacerToTargets",
+        "FindRacerInProximity",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "StartRiderAttack",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "malloc.h belongs before the opponent-speed table declaration for the AI routines to match."
+    },
+    {
+      "id": "AISTATE-13",
+      "kind": "declarations",
+      "before": "struct Entity;",
+      "text": [
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall StartRiderAttack(struct Racer *pBike, struct Entity *pTarget, BYTE bBackhand);"
+      ],
+      "count": 7,
+      "cost": 2,
+      "functions": [
+        "CanRiderStartAttack",
+        "CheckRacerAhead",
+        "DriveRacerToTargets",
+        "FindRacerInProximity",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "IsAttackAnimRightSide",
+        "ProcessCombatInteraction",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "SetObstacleAvoidanceTargets",
+        "StartRiderAttack",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "Two prototypes repeated: SetupOpponentAI and StartRiderAttack from this file; nothing calls them here. The four rival prototypes near the top of the rival code now name their parameters as their definitions do, more counted names ahead of the code than the unnamed stand-ins had, and records can only add. Their 7 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-11",
+      "kind": "declarations",
+      "before": "// CheckRacerAhead @ 0x004092b0 -- __fastcall(ECX = bike, EDX = target), comparison result in AL only.",
+      "text": [
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "UINT CALLBACK SaveFileDialogHookProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "char __fastcall ApplyRemoteRacerPrediction(struct Entity *pEntity, int *pForward, int *pLateral);",
+        "void __fastcall SetChallengePair(int nRacer, signed char bWeapon, int nPrevious);",
+        "void __fastcall QueueAudioEvent(DWORD dwType, const DWORD *pPosition, const DWORD *pVelocity);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "void __fastcall ComputeRacerViewAngles(struct Entity *pEntity, int *pAngles, struct TileView *pView);",
+        "void __fastcall CommitRacerStateTransition(struct Racer *pBike, int nState, struct Racer *pTarget);",
+        "void __fastcall StartRiderAttack(struct Racer *pBike, struct Entity *pTarget, BYTE bBackhand);",
+        "void __fastcall ReleaseRacerOwnership(struct Racer *pRacer, int nClient);"
+      ],
+      "count": 60,
+      "cost": 16,
+      "functions": [
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "16 prototypes repeated: FindSoonestEntityInPath from AISTEER.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SaveFileDialogHookProc from SAVEGAME.H; SetupOpponentAI and StartRiderAttack from this file; SetNetworkDirtyFlag and ReleaseRacerOwnership from RACEWIRE.H; ApplyRemoteRacerPrediction and SetChallengePair from BIKECONTROL.H; QueueAudioEvent from GAMEEVENT.H; FindNextTrackSegment from RACERFLOW.H; ComputeRacerViewAngles from TRAFFICVIEW.H; CommitRacerStateTransition from RACERCONTROL.H; nothing calls them here. <math.h> is now included at the top of the file with the other headers instead of ahead of CanRiderStartAttack. Their 60 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-14",
+      "kind": "declarations",
+      "before": "// CanRiderStartAttack @ 0x004092e0 -- __fastcall(ECX = bike, EDX = target); strict cooldown, predicted range and random gates.",
+      "text": [
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "char __fastcall ValidateCombatHit(struct Entity *pAttacker, struct Entity *pTarget, BYTE bRight, int nAttack);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *pNode, DWORD dwMask, char bAhead, int nRange);",
+        "void __fastcall StartRiderAttack(struct Racer *pBike, struct Entity *pTarget, BYTE bBackhand);"
+      ],
+      "count": 15,
+      "cost": 4,
+      "functions": [
+        "ApplyRemoteRacerPrediction",
+        "CanRiderStartAttack",
+        "DriveRacerToTargets",
+        "IntegrateBikeLeanAngle",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "Four prototypes repeated: SetupOpponentAI, ValidateCombatHit, FindEntityOfKindAheadOrBehind and StartRiderAttack from this file; nothing calls them here. The four rival prototypes near the top of the rival code now name their parameters as their definitions do, more counted names ahead of the code than the unnamed stand-ins had, and records can only add. Their 15 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-2",
+      "kind": "declarations",
+      "before": "// StartRiderAttack @ 0x004095d0 -- __fastcall(ECX = bike, EDX = non-rider target), backhand flag on stack; RET 4.",
+      "text": [
+        "DWORD *__fastcall PoolAlloc(unsigned int nBytes);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ApplyAttackHitDamage",
+        "DriveRacerToTargets",
+        "HandleRacerStateBlock",
+        "IntegrateBikeLeanAngle",
+        "RampRacerThrottleToTarget"
+      ],
+      "reason": "PoolAlloc repeated ahead of StartRiderAttack, one of the repeats the join removed. Its one named parameter keeps the later procedures in step: without this record alone DriveRacerToTargets, ApplyAttackHitDamage, HandleRacerStateBlock, RampRacerThrottleToTarget and IntegrateBikeLeanAngle compile differently. With DRIVECTRL.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "AISTATE-3",
+      "kind": "declarations",
+      "before": "// ValidateCombatHit @ 0x00409c10 -- __fastcall(ECX = attacker, EDX = target), side/type on stack; AL result, RET 8.",
+      "text": [
+        "char __fastcall SetRacerAnimation(AnimChannel *pChannel, signed char bSequence);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);"
+      ],
+      "count": 10,
+      "cost": 2,
+      "functions": [
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "SetRacerAnimation and FindSoonestEntityInPath repeated ahead of ValidateCombatHit, both repeats the join removed. Their 10 named parameters give ValidateCombatHit its count. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-8",
+      "kind": "declarations",
+      "before": "// ValidateCombatHit @ 0x00409c10 -- __fastcall(ECX = attacker, EDX = target), side/type on stack; AL result, RET 8.",
+      "text": [
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 29,
+      "cost": 6,
+      "functions": [
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerThrottleToTarget",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk",
+        "ValidateCombatHit"
+      ],
+      "reason": "Six prototypes repeated: FindSoonestEntityInPath from AISTEER.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SetNetworkDirtyFlag from RACEWIRE.H; nothing calls them here. IsAttackAnimBackhandOrKick is now declared just above ProcessCombatInteraction, its one caller, instead of near the top of the file for the count. Their 29 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-12",
+      "kind": "declarations",
+      "before": "// HandleRacerStateCombatFollow @ 0x00409ca0 -- __fastcall(ECX = bike); pursuit targets and cop catch-up speed.",
+      "text": [
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget"
+      ],
+      "reason": "One prototype repeated: SetupOpponentAI from this file; nothing calls it here. <math.h> is now included at the top of the file with the other headers instead of ahead of CanRiderStartAttack. Its 4 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on it."
+    },
+    {
+      "id": "AISTATE-15",
+      "kind": "declarations",
+      "before": "// HandleRacerStateCombatFollow @ 0x00409ca0 -- __fastcall(ECX = bike); pursuit targets and cop catch-up speed.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);"
+      ],
+      "count": 36,
+      "cost": 6,
+      "functions": [
+        "CheckRacerCloseBehind",
+        "DriveRacerToTargets",
+        "IntegrateBikeLeanAngle",
+        "RampRacerThrottleToTarget"
+      ],
+      "reason": "Six prototypes repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; FindSoonestEntityInPath from AISTEER.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; nothing calls them here. The four rival prototypes near the top of the rival code now name their parameters as their definitions do, more counted names ahead of the code than the unnamed stand-ins had, and records can only add. Their 36 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-20",
+      "kind": "declarations",
+      "before": "// HandleRacerStateCombatFollow @ 0x00409ca0 -- __fastcall(ECX = bike); pursuit targets and cop catch-up speed.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "UINT CALLBACK SaveFileDialogHookProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "char __fastcall ValidateCombatHit(struct Entity *pAttacker, struct Entity *pTarget, BYTE bRight, int nAttack);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *pNode, DWORD dwMask, char bAhead, int nRange);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 55,
+      "cost": 11,
+      "functions": [
+        "DriveRacerToTargets",
+        "HandleRacerStateCombatFollow",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "UpdateFallenRiderRemount"
+      ],
+      "reason": "Eleven prototypes repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; FindSoonestEntityInPath from AISTEER.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SaveFileDialogHookProc from SAVEGAME.H; SetupOpponentAI, ValidateCombatHit and FindEntityOfKindAheadOrBehind from this file; SetNetworkDirtyFlag from RACEWIRE.H; nothing calls them here. RACERSPEC.H's four spec sizes are now enum constants instead of macros, four more counted names ahead of the code. Their 55 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-4",
+      "kind": "declarations",
+      "before": "// DriveRacerToTargets @ 0x00409f70 -- __fastcall(ECX = bike); applies AI steering and drive inputs.",
+      "text": [
+        "void __fastcall StartRiderAttack(struct Racer *pBike, struct Entity *pTarget, BYTE bBackhand);",
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);"
+      ],
+      "count": 13,
+      "cost": 2,
+      "functions": [
+        "DriveRacerToTargets",
+        "IntegrateBikeLeanAngle",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk"
+      ],
+      "reason": "StartRiderAttack, a repeat the join removed from AIDRIVE.C, and CalculateFollowSpeed from TRAFFICCONTROL.H, which the file includes, repeated ahead of DriveRacerToTargets. Their 13 named parameters give DriveRacerToTargets its count; without them it, UpdateFallenRiderRemount, UpdateRemoteFallenRiderWalk and IntegrateBikeLeanAngle compile differently. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-9",
+      "kind": "declarations",
+      "before": "// DriveRacerToTargets @ 0x00409f70 -- __fastcall(ECX = bike); applies AI steering and drive inputs.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 39,
+      "cost": 7,
+      "functions": [
+        "DriveRacerToTargets",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "UpdateFallenRiderRemount",
+        "UpdateRemoteFallenRiderWalk"
+      ],
+      "reason": "Seven prototypes repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; FindSoonestEntityInPath from AISTEER.H; EmitTrackSpriteQuad from SPRITEQUAD.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SetNetworkDirtyFlag from RACEWIRE.H; nothing calls them here. IsAttackAnimBackhandOrKick is now declared just above ProcessCombatInteraction, its one caller, instead of near the top of the file for the count. Their 39 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 3 for this change. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-17",
+      "kind": "declarations",
+      "before": "// DriveRacerToTargets @ 0x00409f70 -- __fastcall(ECX = bike); applies AI steering and drive inputs.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "UINT CALLBACK SaveFileDialogHookProc(HWND hWnd, UINT uMessage, WPARAM wParam, LPARAM lParam);",
+        "void __fastcall SetupOpponentAI(struct Rider *pRider, int nStyle, int nRoadX, char bRacer);",
+        "char __fastcall ValidateCombatHit(struct Entity *pAttacker, struct Entity *pTarget, BYTE bRight, int nAttack);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *pNode, DWORD dwMask, char bAhead, int nRange);",
+        "void __fastcall ApplyTrafficHeadingFromOffset(struct Entity *pEntity, const int *pOffset, int nMaxSpeed, int nAcceleration);",
+        "void __fastcall ApplyEntityHeadingAndSpeed(struct Entity *pEntity, int nHeading, int nMaxSpeed, int nAcceleration);"
+      ],
+      "count": 54,
+      "cost": 11,
+      "functions": [
+        "DriveRacerToTargets",
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget"
+      ],
+      "reason": "Eleven prototypes repeated: CalculateFollowSpeed, ApplyTrafficHeadingFromOffset and ApplyEntityHeadingAndSpeed from TRAFFICCONTROL.H; FindSoonestEntityInPath from AISTEER.H; SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact from BIKEIMPACT.H; SaveFileDialogHookProc from SAVEGAME.H; SetupOpponentAI, ValidateCombatHit and FindEntityOfKindAheadOrBehind from this file; nothing calls them here. ApplyReceivedRemount and GetCameraScrollBase are now declared just above ApplyRemoteRacerPrediction, their caller, instead of above DriveRacerToTargets for the count. Their 54 named parameters carry the count on to the next point where the code below compiles as in retail. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-6",
+      "kind": "declarations",
+      "before": "// UpdateRemoteFallenRiderWalk @ 0x0040a9e0 -- __fastcall(ECX = bike); the remote fallen rider",
+      "text": [
+        "DWORD *__fastcall PoolAlloc(unsigned int nBytes);",
+        "struct Entity *__fastcall FindSoonestEntityInPath(struct Entity *pEntity, struct Entity *pExclude, DWORD dwMask, DWORD dwDirection, int nMaxTime, int nRange, int nWidth, int *pnTime);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget",
+        "UpdateRemoteFallenRiderWalk"
+      ],
+      "reason": "PoolAlloc and FindSoonestEntityInPath repeated ahead of UpdateRemoteFallenRiderWalk, both repeats the join removed. Their 9 named parameters give it its count; without them it, RampRacerThrottleToTarget, RampRacerBrakeToTarget and IntegrateBikeLeanAngle compile differently. With DRIVECTRL.C's code joined after it, more of the functions below depend on them."
+    },
+    {
+      "id": "AISTATE-22",
+      "kind": "declarations",
+      "before": "// SetRacerAnimation @ 0x0040ac70 -- __fastcall(ECX = channel, DL = signed sequence), result in AL.",
+      "text": [
+        "HDDEDATA WINAPI DdeClientTransaction(LPBYTE pData, DWORD cbData, HCONV hConv, HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);",
+        "BOOL WINAPI EnumJobsA( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumJobsW( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "HDDEDATA WINAPI DdeCreateDataHandle(DWORD idInst, LPBYTE pSrc, DWORD cb, DWORD cbOff, HSZ hszItem, UINT wFmt, UINT afCmd);",
+        "BOOL WINAPI EnumPrintProcessorDatatypesA( LPSTR pName, LPSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorDatatypesW( LPWSTR pName, LPWSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersA( DWORD Flags, LPSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersW( DWORD Flags, LPWSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "LONG WINAPI DocumentPropertiesA( HWND hWnd, HANDLE hPrinter, LPSTR pDeviceName, PDEVMODEA pDevModeOutput, PDEVMODEA pDevModeInput, DWORD fMode );",
+        "LONG WINAPI DocumentPropertiesW( HWND hWnd, HANDLE hPrinter, LPWSTR pDeviceName, PDEVMODEW pDevModeOutput, PDEVMODEW pDevModeInput, DWORD fMode );",
+        "BOOL WINAPI EnumFormsA( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumFormsW( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumMonitorsA( LPSTR pName, DWORD Level, LPBYTE pMonitors, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumMonitorsW( LPWSTR pName, DWORD Level, LPBYTE pMonitors, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPortsA( LPSTR pName, DWORD Level, LPBYTE pPorts, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI ClosePrinter( HANDLE hPrinter );"
+      ],
+      "count": 130,
+      "cost": 20,
+      "functions": [
+        "IntegrateBikeLeanAngle",
+        "RampRacerBrakeToTarget",
+        "RampRacerThrottleToTarget"
+      ],
+      "reason": "Twenty period winspool.h and ddeml.h prototypes ahead of the joined DRIVECTRL code, the largest the headers the file includes declare, so the count is reached with the fewest declarations; nothing calls them. Joined after AISTATE.C's code, RampRacerThrottleToTarget, RampRacerBrakeToTarget and IntegrateBikeLeanAngle need 130 more counted names than the text ahead of them gives; they keep RampRacerThrottleToTarget's compare of g_pPlayerRacer with the bike in retail's operand order and replace DRIVECTRL-1."
+    }
+  ]
+}

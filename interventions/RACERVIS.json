@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "unit": "RACERVIS.C",
+  "interventions": [
+    {
+      "id": "RACERVIS-H2-1",
+      "kind": "declarations",
+      "before": "#include \"RACEWIRE.H\"",
+      "text": [
+        "struct ShapeFrame *__fastcall SelectShapeFrameRecord(struct AnimShape *pShape, int);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "DrawBikeSpritePasses",
+        "DrawRiderSpriteAndHazardEffect",
+        "LookupRiderRemapSlot"
+      ],
+      "reason": "Keep SelectShapeFrameRecord's ANIMLOOK.H prototype ahead of RACEWIRE.H for the bike and rider draw code."
+    },
+    {
+      "id": "RACERVIS-1",
+      "kind": "declarations",
+      "before": "int __fastcall FixupRelativePointers(DWORD *pChunk);",
+      "text": [
+        "void __fastcall FixupDataPointers(struct AnimShape *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadRacerAnimations"
+      ],
+      "reason": "One prototype moved out of src: FixupDataPointers. FixupDataPointers leaves its parameters unnamed, as it did in src. This is the declaration the code below calls FixupDataPointers through. Its one counted name keeps the code below at the count it had with it in src."
+    }
+  ]
+}

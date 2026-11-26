@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "unit": "TAPIKEY.C",
+  "interventions": [
+    {
+      "id": "TAPIKEY-5",
+      "kind": "declarations",
+      "before": "// PopulateLineDeviceList @ 0x00412250 -- __fastcall(ECX = network dialog).",
+      "text": [
+        "BOOL CALLBACK NetworkDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);",
+        "LRESULT __fastcall CreatePhonebookEntry(HWND hWnd, PhonebookRecord *pEntry, char bPersist);"
+      ],
+      "count": 7,
+      "cost": 2,
+      "functions": [
+        "EnablePhonebookControls",
+        "EnumerateLocations",
+        "PhonebookDialogProc",
+        "PopulateCountryList",
+        "PopulateLineDeviceList"
+      ],
+      "reason": "Two prototypes repeated: NetworkDialogProc from TAPIUI.H and CreatePhonebookEntry from PHONEBOOK.H; nothing calls them here. With PHONEREG.C joined to this file the code needs 7 more counted names ahead of PopulateLineDeviceList than the text gives, and their 7 named parameters supply them."
+    },
+    {
+      "id": "TAPIKEY-6",
+      "kind": "declarations",
+      "before": "// EnumerateLocations @ 0x00412870 -- __fastcall(ECX = dialog, EDX = location name or zero).",
+      "text": [
+        "void __fastcall PopulateCountryList(HWND hWnd, DWORD dwCountry);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "EnablePhonebookControls",
+        "EnumerateLocations",
+        "PhonebookDialogProc",
+        "PopulateCountryList",
+        "TranslateAddress"
+      ],
+      "reason": "One prototype repeated: PopulateCountryList from PHONEFMT.H; nothing calls it here. Its 2 named parameters give EnumerateLocations its count."
+    },
+    {
+      "id": "TAPIKEY-7",
+      "kind": "declarations",
+      "before": "// TranslateAddress @ 0x00412d60 -- __fastcall(ECX = reusable output, EDX = device id).",
+      "text": [
+        "void __fastcall SetNetworkDialogState(BYTE bEnabled);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EnablePhonebookControls",
+        "PhonebookDialogProc",
+        "PopulateCountryList",
+        "TranslateAddress"
+      ],
+      "reason": "One prototype repeated: SetNetworkDialogState from TAPIUI.H; nothing calls it here. Its one named parameter gives TranslateAddress its count."
+    },
+    {
+      "id": "TAPIKEY-8",
+      "kind": "declarations",
+      "before": "// EnablePhonebookControls @ 0x00413100 -- __fastcall(ECX = dialog, DL = enabled).",
+      "text": [
+        "void __fastcall LoadPhonebookRegistry(HWND hWnd);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "EnablePhonebookControls",
+        "PhonebookDialogProc",
+        "PopulateCountryList"
+      ],
+      "reason": "One prototype repeated: LoadPhonebookRegistry from PHONEBOOK.H; nothing calls it here. PHONEREG.C declared it above its first function, and the join removed that line as a repeat of the header's. Its one named parameter gives EnablePhonebookControls its count."
+    },
+    {
+      "id": "TAPIKEY-9",
+      "kind": "declarations",
+      "before": "// PhonebookDialogProc @ 0x00413700 -- __stdcall(HWND, UINT, WPARAM, LPARAM), RET 16.",
+      "text": [
+        "void CALLBACK TapiLineCallback(DWORD dwDevice, DWORD dwMessage, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall CloseNetworkConnection(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwParam1, DWORD dwParam2, DWORD dwParam3);",
+        "void __fastcall ProcessNetworkCallback(DWORD dwDevice, DWORD dwUnusedEdx, DWORD dwInstance, DWORD dwState, DWORD dwParam2, DWORD dwParam3);"
+      ],
+      "count": 18,
+      "cost": 3,
+      "functions": [
+        "PhonebookDialogProc"
+      ],
+      "reason": "Three prototypes repeated: TapiLineCallback, CloseNetworkConnection and ProcessNetworkCallback from TAPICALL.H; nothing calls them here. Their 18 named parameters give PhonebookDialogProc its count."
+    },
+    {
+      "id": "TAPIKEY-10",
+      "kind": "declarations",
+      "before": "// PopulateCountryList @ 0x004139e0 -- __fastcall(ECX = dialog, EDX = selected country id).",
+      "text": [
+        "LPLINEADDRESSCAPS __fastcall GetLineAddressCaps(LPLINEADDRESSCAPS pCaps, DWORD dwDevice, DWORD dwAddress, DWORD dwVersion, DWORD dwExtension);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "PopulateCountryList"
+      ],
+      "reason": "One prototype repeated: GetLineAddressCaps from TAPIQUERY.H; nothing calls it here. Its 5 named parameters give PopulateCountryList its count."
+    }
+  ]
+}

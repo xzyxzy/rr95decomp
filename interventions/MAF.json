@@ -1,0 +1,453 @@
+{
+  "format": 1,
+  "unit": "MAF.C",
+  "interventions": [
+    {
+      "id": "MAF-1",
+      "kind": "declarations",
+      "before": "// the family resource archive: chunk relocation and image fixups, the archive and its streams,",
+      "text": [
+        "WINBASEAPI DWORD WINAPI SetTapePosition( HANDLE hDevice, DWORD dwPositionMethod, DWORD dwPartition, DWORD dwOffsetLow, DWORD dwOffsetHigh, BOOL bImmediate );"
+      ],
+      "count": 6,
+      "cost": 1,
+      "functions": [
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "InitializeMafStreams",
+        "MafStreamThread",
+        "RelocateResourceChunkTree",
+        "ScanResidencyBankSizes",
+        "ShutdownMafStreams"
+      ],
+      "reason": "One period winbase.h prototype, SetTapePosition, reached through windows.h, at the seam where MAFLOCK.C's two lock helpers end and the rest of MAF.C begins. The count needed here is 6, and the only project declarations ahead of this point to repeat are the two helpers, with 3 named parameters between them, so this SDK prototype is what keeps the record free of placeholders. Nothing calls it. Its 6 named parameters keep the later lookups in step: without it InitializeMafStreams, ShutdownMafStreams, RelocateResourceChunkTree, GetMafLeaf, GetMafGroupLeaf, MafStreamThread, ScanResidencyBankSizes and GetMafGroupLeafItem compile differently."
+    },
+    {
+      "id": "MAF-P2-1",
+      "kind": "preprocessor",
+      "before": "#include \"ANIMREC.H\"",
+      "text": [
+        "#define RR_ANIM_SHAPES_ONLY"
+      ],
+      "count": -3,
+      "cost": 1,
+      "functions": [
+        "FixupMipImagePointers",
+        "GetMafEntry",
+        "GetMafGroupLeafItem",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "Expose the shape records from ANIMREC.H without its later animation records in the MAF loader."
+    },
+    {
+      "id": "MAF-P2-2",
+      "kind": "preprocessor",
+      "before": "#include \"RENDERNODE.H\"",
+      "text": [
+        "#define RR_PGLC_RECORDS_ONLY"
+      ],
+      "count": -44,
+      "cost": 1,
+      "functions": [
+        "FixupGridImagePointers",
+        "FixupMipImagePointers",
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "InitializeMafStreams",
+        "LoadMafBankSync",
+        "ScanResidencyBankSizes",
+        "ShutdownMafStreams"
+      ],
+      "reason": "Read only the two PGLC records from RENDERNODE.H, not its renderer declarations, before the MAF routines."
+    },
+    {
+      "id": "MAF-13",
+      "kind": "declarations",
+      "before": "// The layout flags RENDERNODE.H's enum names, with the grid type it leaves unnamed. In a header of their",
+      "text": [
+        "BOOL WINAPI GetSystemPowerStatus(LPSYSTEM_POWER_STATUS lpSystemPowerStatus);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf"
+      ],
+      "reason": "One prototype repeated: GetSystemPowerStatus from the period winbase.h; nothing calls it here. RENDERREC.H is now included at the top with the other headers instead of ahead of FixupGridImagePointers, which puts its declarations ahead of the code above. Its one named parameter carries the count on to the next point where the code below compiles as in retail. Record 1 of 4 for this change."
+    },
+    {
+      "id": "MAF-8",
+      "kind": "declarations",
+      "before": "// FixupRelativePointers @ 0x0044a1d0 -- __fastcall(ECX = chunk base).",
+      "text": [
+        "int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags, struct sockaddr FAR *from, int FAR * fromlen);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);",
+        "BOOL PASCAL FAR TransmitFile (IN SOCKET hSocket, IN HANDLE hFile, IN DWORD nNumberOfBytesToWrite, IN DWORD nNumberOfBytesPerSend, IN LPOVERLAPPED lpOverlapped, IN LPTRANSMIT_FILE_BUFFERS lpTransmitBuffers, IN DWORD dwReserved);"
+      ],
+      "count": 20,
+      "cost": 3,
+      "functions": [
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "InitializeMafStreams",
+        "MafStreamLoad",
+        "MafStreamThread",
+        "RelocateResourceChunkTree",
+        "ScanResidencyBankSizes",
+        "SelectSpriteGridCell",
+        "ShutdownMafStreams"
+      ],
+      "reason": "Three prototypes repeated: recvfrom, WSAAsyncGetHostByAddr and TransmitFile from the period winsock.h; nothing calls them here. The loader prototypes here now name their parameters, and the malloc.h include and the eleven size checks that sat ahead of the bank code only for their count are gone from src. Their 20 named parameters carry the count on to the next point where the code below compiles as in retail. Record 1 of 5 for this change."
+    },
+    {
+      "id": "MAF-2",
+      "kind": "declarations",
+      "before": "// FixupDataPointers @ 0x0044a200 -- __fastcall(ECX = RRAN chunk).",
+      "text": [
+        "int __fastcall ReleaseMafLock(DWORD *pValue);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf"
+      ],
+      "reason": "ReleaseMafLock repeated ahead of FixupDataPointers: the lock helper defined above, whose prototype the join removed from MAF.C as a repeat. Its one named parameter keeps the later procedures in step: without this record alone GetMafEntry, GetMafLeaf, GetMafGroupLeaf and GetMafGroupLeafItem compile differently, and FixupDataPointers changes when every record is removed."
+    },
+    {
+      "id": "MAF-20",
+      "kind": "declarations",
+      "before": "void ReleaseRootMafFamily(void);                                     // 0x0044a490",
+      "text": [
+        "DWORD *__fastcall LoadMafFamilyChunk(int, DWORD **);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadMafFamilyChunk",
+        "LoadRootMafFamily",
+        "MafStreamLoad"
+      ],
+      "reason": "One prototype moved out of src: LoadMafFamilyChunk. LoadMafFamilyChunk leaves its parameters unnamed, as it did in src. This is the declaration the code below calls LoadMafFamilyChunk through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in LoadRootMafFamily, LoadMafFamilyChunk and MafStreamLoad."
+    },
+    {
+      "id": "MAF-21",
+      "kind": "declarations",
+      "before": "void ReleaseMafScratchBuffer(void);                                  // 0x0044a640",
+      "text": [
+        "void __fastcall AllocMafScratchBuffer(char);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "AllocMafScratchBuffer",
+        "InitializeMafStreams"
+      ],
+      "reason": "One prototype moved out of src: AllocMafScratchBuffer. AllocMafScratchBuffer leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in InitializeMafStreams and AllocMafScratchBuffer."
+    },
+    {
+      "id": "MAF-17",
+      "kind": "declarations",
+      "before": "DWORD LoadFamiliesArchive(void);                             // 0x0044a3d0, mode in EAX",
+      "text": [
+        "DWORD __fastcall AllocPooledBuffer(DWORD, BYTE, DWORD **, struct PooledAlloc *);",
+        "void __fastcall FreePooledBuffer(struct PooledAlloc *);",
+        "void __fastcall ResetPooledAlloc(struct PooledAlloc *);",
+        "DWORD __fastcall FreeAssetCache(void *);"
+      ],
+      "count": 1,
+      "cost": 4,
+      "functions": [
+        "AllocMafScratchBuffer",
+        "InitializeMafStreams",
+        "LoadRootMafFamily",
+        "ReleaseFamiliesArchive",
+        "ReleaseMafScratchBuffer",
+        "ReleaseRootMafFamily",
+        "ShutdownMafStreams"
+      ],
+      "reason": "Keep the four pool and cache prototypes before LoadFamiliesArchive, with arguments unnamed. The loader code depends on this grouping."
+    },
+    {
+      "id": "MAF-22",
+      "kind": "declarations",
+      "before": "// GetMafScratchBuffer @ 0x0044a350 -- no arguments; EAX = scratch pointer.",
+      "text": [
+        "unsigned __stdcall MafStreamThread(void *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "InitializeMafStreams",
+        "MafStreamThread"
+      ],
+      "reason": "One prototype moved out of src: MafStreamThread. MafStreamThread leaves its parameters unnamed, as it did in src. This is the declaration the code below calls MafStreamThread through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in InitializeMafStreams and MafStreamThread."
+    },
+    {
+      "id": "MAF-P2-3",
+      "kind": "preprocessor",
+      "before": "#include \"TRACKREC.H\"",
+      "text": [
+        "#define RR_RESIDENCY_RECORDS_ONLY"
+      ],
+      "count": -31,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "MafStreamThread"
+      ],
+      "reason": "Select TRACKREC.H's two residency records without exposing the other stream types to the MAF lookups."
+    },
+    {
+      "id": "MAF-3",
+      "kind": "declarations",
+      "before": "// InitializeMafStreams @ 0x0044a4d0 -- __fastcall(ECX = the root node's RRSM chunk).",
+      "text": [
+        "int __fastcall ReleaseMafLock(DWORD *pValue);",
+        "DWORD *__fastcall GetFamilyChunkHeader(int nFamily);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);",
+        "void *__fastcall LoadIndexedArchive(const char *pszPath, int nMode, char bPreferVxd, DWORD *pdwCount);"
+      ],
+      "count": 15,
+      "cost": 6,
+      "functions": [
+        "GetMafEntry",
+        "GetMafLeaf",
+        "InitializeMafStreams",
+        "MafStreamLoad",
+        "RelocateResourceChunkTree",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "The lock, resource, path and archive prototypes place their parameter names before InitializeMafStreams for the stream and lookup code."
+    },
+    {
+      "id": "MAF-4",
+      "kind": "declarations",
+      "before": "// ShutdownMafStreams @ 0x0044a5d0 -- no arguments, declared __cdecl.",
+      "text": [
+        "void *__fastcall LoadIndexedArchive(const char *pszPath, int nMode, char bPreferVxd, DWORD *pdwCount);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "MafStreamThread",
+        "RelocateResourceChunkTree",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "LoadIndexedArchive repeated ahead of ShutdownMafStreams, as this file declares it earlier. Its 4 named parameters keep the later lookups in step: without this record alone RelocateResourceChunkTree, GetMafEntry, GetMafLeaf, GetMafGroupLeaf, MafStreamThread, ScanResidencyBankSizes and GetMafGroupLeafItem compile differently."
+    },
+    {
+      "id": "MAF-5",
+      "kind": "declarations",
+      "before": "// FixupGridImagePointers @ 0x0044a660 -- __fastcall(ECX = PGLC resource), a grid of cells.",
+      "text": [
+        "int __fastcall ReleaseMafLock(DWORD *pValue);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf"
+      ],
+      "reason": "ReleaseMafLock repeated ahead of FixupGridImagePointers. Its one named parameter keeps the later lookups in step: without this record alone GetMafEntry, GetMafLeaf, GetMafGroupLeaf and GetMafGroupLeafItem compile differently, and FixupGridImagePointers changes when every record is removed."
+    },
+    {
+      "id": "MAF-6",
+      "kind": "declarations",
+      "before": "// FixupMipImagePointers @ 0x0044a760 -- __fastcall(ECX = PGLC resource), a mipmap.",
+      "text": [
+        "int __fastcall ReleaseMafLock(DWORD *pValue);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf"
+      ],
+      "reason": "ReleaseMafLock repeated ahead of FixupMipImagePointers. Its one named parameter keeps the later lookups in step: without it GetMafEntry, GetMafLeaf, GetMafGroupLeaf and GetMafGroupLeafItem compile differently."
+    },
+    {
+      "id": "MAF-19",
+      "kind": "declarations",
+      "before": "// MafStreamSeek @ 0x0044ab80 -- __fastcall(ECX = request); records the seek status.",
+      "text": [
+        "int __fastcall SeekResource(DWORD dwTag, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "MafStreamSeek"
+      ],
+      "reason": "MafStreamSeek calls SeekResource through this declaration. Its position before the stream routines also affects the later MAF lookups."
+    },
+    {
+      "id": "MAF-9",
+      "kind": "declarations",
+      "before": "// MafStreamLoad @ 0x0044aba0 -- __fastcall(ECX = request); EAX = the loaded chunk or null.",
+      "text": [
+        "void *__fastcall LoadIndexedArchive(const char *pszPath, int nMode, char bPreferVxd, DWORD *pdwCount);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);"
+      ],
+      "count": 13,
+      "cost": 4,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "GetMafLeaf",
+        "MafStreamLoad",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "Four prototypes repeated: LoadIndexedArchive, SelectSpriteMipLevel, SelectSpriteGridCell and BuildAssetPath from this file; nothing calls them here. The loader prototypes here now name their parameters, and the malloc.h include and the eleven size checks that sat ahead of the bank code only for their count are gone from src. Their 13 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 5 for this change."
+    },
+    {
+      "id": "MAF-14",
+      "kind": "declarations",
+      "before": "// GetMafEntry @ 0x0044ac00 -- __fastcall(ECX = packed bank/entry, EDX = table).",
+      "text": [
+        "void *__fastcall LoadIndexedArchive(const char *pszPath, int nMode, char bPreferVxd, DWORD *pdwCount);",
+        "void __fastcall FixupPackedImagePointers(DWORD *pData);",
+        "void __fastcall MaskTo16Bit(struct ShapeFrame *pFrame);",
+        "DWORD *__fastcall GetFamilyChunkHeader(int nFamily);",
+        "DWORD *__fastcall RelocateResourceChunkTree(DWORD *pChunk);",
+        "int __fastcall ReleaseGameResources(int nCode);",
+        "struct RenderNode *__fastcall ParseDataChunks(DWORD *pChunk, DWORD *pPaletteOut);",
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);",
+        "DWORD *__fastcall LoadTaggedChunkIntoBuffer(DWORD dwTag, int nFamily, DWORD **ppBuffer);",
+        "HANDLE PASCAL FAR WSAAsyncGetHostByAddr(HWND hWnd, u_int wMsg, const char FAR * addr, int len, int type, char FAR * buf, int buflen);"
+      ],
+      "count": 30,
+      "cost": 12,
+      "functions": [
+        "GetMafEntry",
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "Twelve prototypes repeated: LoadIndexedArchive, FixupPackedImagePointers, MaskTo16Bit, GetFamilyChunkHeader, RelocateResourceChunkTree, ReleaseGameResources, ParseDataChunks, SelectSpriteMipLevel, SelectSpriteGridCell, BuildAssetPath and LoadTaggedChunkIntoBuffer from this file; WSAAsyncGetHostByAddr from the period winsock.h; nothing calls them here. RENDERREC.H is now included at the top with the other headers instead of ahead of FixupGridImagePointers, which puts its declarations ahead of the code above. Their 30 named parameters carry the count on to the next point where the code below compiles as in retail. Record 2 of 4 for this change."
+    },
+    {
+      "id": "MAF-7",
+      "kind": "declarations",
+      "before": "// GetMafGroupLeaf @ 0x0044ada0 -- __fastcall(ECX = packed bank/entry, EDX = table), group and leaf on stack, RET 8.",
+      "text": [
+        "int __fastcall ReleaseMafLock(DWORD *pValue);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem"
+      ],
+      "reason": "ReleaseMafLock repeated ahead of GetMafGroupLeaf. Its one named parameter gives GetMafGroupLeaf its count; without it the function compiles differently."
+    },
+    {
+      "id": "MAF-10",
+      "kind": "declarations",
+      "before": "// GetMafGroupLeaf @ 0x0044ada0 -- __fastcall(ECX = packed bank/entry, EDX = table), group and leaf on stack, RET 8.",
+      "text": [
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);",
+        "struct RenderNode *__fastcall ParseDataChunks(DWORD *pChunk, DWORD *pPaletteOut);"
+      ],
+      "count": 11,
+      "cost": 4,
+      "functions": [
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "Four prototypes repeated: SelectSpriteMipLevel, SelectSpriteGridCell, BuildAssetPath and ParseDataChunks from this file; nothing calls them here. The loader prototypes here now name their parameters, and the malloc.h include and the eleven size checks that sat ahead of the bank code only for their count are gone from src. Their 11 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 5 for this change."
+    },
+    {
+      "id": "MAF-15",
+      "kind": "declarations",
+      "before": "// GetMafGroupLeaf @ 0x0044ada0 -- __fastcall(ECX = packed bank/entry, EDX = table), group and leaf on stack, RET 8.",
+      "text": [
+        "struct RenderNode *__fastcall ParseDataChunks(DWORD *pChunk, DWORD *pPaletteOut);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "GetMafGroupLeaf",
+        "GetMafGroupLeafItem",
+        "ScanResidencyBankSizes"
+      ],
+      "reason": "One prototype repeated: ParseDataChunks from this file; nothing calls it here. RENDERREC.H is now included at the top with the other headers instead of ahead of FixupGridImagePointers, which puts its declarations ahead of the code above. Its 2 named parameters carry the count on to the next point where the code below compiles as in retail. Record 3 of 4 for this change."
+    },
+    {
+      "id": "MAF-11",
+      "kind": "declarations",
+      "before": "// ScanResidencyBankSizes @ 0x0044b170 -- __fastcall(ECX = RRSM chunk, EDX = four bank maxima).",
+      "text": [
+        "struct RenderNode *__fastcall SelectSpriteMipLevel(struct PglcResource *pResource, int nWidth, int nHeight);",
+        "struct RenderNode *__fastcall SelectSpriteGridCell(struct PglcResource *pResource, int nWidth, int nHeight);"
+      ],
+      "count": 6,
+      "cost": 2,
+      "functions": [
+        "ScanResidencyBankSizes",
+        "GetMafGroupLeafItem"
+      ],
+      "reason": "Two prototypes repeated: SelectSpriteMipLevel and SelectSpriteGridCell from this file; nothing calls them here. The loader prototypes here now name their parameters, and the malloc.h include and the eleven size checks that sat ahead of the bank code only for their count are gone from src. Their 6 named parameters carry the count on to the next point where the code below compiles as in retail. Record 4 of 5 for this change."
+    },
+    {
+      "id": "MAF-12",
+      "kind": "declarations",
+      "before": "// GetMafGroupLeafItem @ 0x004659c0 (anniversary) -- __fastcall(ECX = packed bank/entry, EDX = table), group, leaf and item on stack, RET 0xc.",
+      "text": [
+        "struct RenderNode *__fastcall ParseDataChunks(DWORD *pChunk, DWORD *pPaletteOut);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "GetMafGroupLeafItem"
+      ],
+      "reason": "One prototype repeated: ParseDataChunks from this file; nothing calls it here. The loader prototypes here now name their parameters, and the malloc.h include and the eleven size checks that sat ahead of the bank code only for their count are gone from src. Its 2 named parameters carry the count on to the next point where the code below compiles as in retail. Record 5 of 5 for this change."
+    },
+    {
+      "id": "MAF-16",
+      "kind": "declarations",
+      "before": "// GetMafGroupLeafItem @ 0x004659c0 (anniversary) -- __fastcall(ECX = packed bank/entry, EDX = table), group, leaf and item on stack, RET 0xc.",
+      "text": [
+        "void __fastcall FixupPackedImagePointers(DWORD *pData);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "GetMafGroupLeafItem"
+      ],
+      "reason": "One prototype repeated: FixupPackedImagePointers from this file; nothing calls it here. RENDERREC.H is now included at the top with the other headers instead of ahead of FixupGridImagePointers, which puts its declarations ahead of the code above. Its one named parameter carries the count on to the next point where the code below compiles as in retail. Record 4 of 4 for this change."
+    }
+  ]
+}

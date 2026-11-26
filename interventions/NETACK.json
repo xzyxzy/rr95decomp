@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "unit": "NETACK.C",
+  "interventions": [
+    {
+      "id": "NETACK-1",
+      "kind": "declarations",
+      "before": "#include \"NETSESSION.H\"",
+      "text": [
+        "void __fastcall UpdateNetworkPriority(int nClient, BYTE bSequence, BYTE bTick);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "ConfirmPacketReceive",
+        "ProcessNetworkPacket",
+        "ReleaseNetworkPackets"
+      ],
+      "reason": "One prototype repeated: UpdateNetworkPriority from this file; nothing calls it here. NETFRAME.H no longer declares ReadSerialBuffer, which no C code calls; the prototype sat there only for its count. Its 3 named parameters carry the count on to the next point where the code below compiles as in retail. This was NETLAYER-3 before NETLAYER.C joined this file, its text unchanged; its anchor, the NETXMIT.H include that opened NETLAYER.C, went with the join's repeated includes, so it stands ahead of the NETSESSION.H include that followed."
+    },
+    {
+      "id": "NETACK-2",
+      "kind": "declarations",
+      "before": "// A slot of g_abAckQueueSeq with nothing queued.",
+      "text": [
+        "int __fastcall GetPacketDataOffset(int nFragment);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "ProcessNetworkPacket"
+      ],
+      "reason": "One prototype repeated: GetPacketDataOffset from this file; nothing calls it here. SESSION_JOIN is now a constant of NETSESSION.H's SESSION_ enum instead of a macro, one more counted name ahead of the code. Its one named parameter carries the count on to the next point where the code below compiles as in retail. This was NETLAYER-2 before NETLAYER.C joined this file, unchanged."
+    },
+    {
+      "id": "NETACK-3",
+      "kind": "declarations",
+      "before": "// ConfirmPacketReceive @ 0x004012c0 -- __fastcall(ECX = client, EDX = ACK frame); accepts ACKs from the window base through base + 30.",
+      "text": [
+        "void __fastcall ConfirmPacketReceive(int nClient, const NetworkTransmitFrame *pFrame);",
+        "void __fastcall ProcessNetworkPacket(int nClient, const NetworkTransmitFrame *pFrame);",
+        "void __fastcall ClearNetworkReceiveState(int nClient);"
+      ],
+      "count": 5,
+      "cost": 3,
+      "functions": [
+        "ConfirmPacketReceive"
+      ],
+      "reason": "Three prototypes repeated from NETFRAME.H, which this file includes at its top: ConfirmPacketReceive, ProcessNetworkPacket and ClearNetworkReceiveState. Nothing calls them here; a repeated prototype counts only its named parameters, five in all. Joining NETLAYER.C into this file put NETACK.C's six functions ahead of its packet code and dropped what NETLAYER.C repeated of NETFRAME.H, NETXMIT.H and those six functions: five includes, 28 externs and 13 prototypes. With the three records before it kept, these five names bring the count ahead of ConfirmPacketReceive to one at which it compiles as in retail."
+    },
+    {
+      "id": "NETACK-4",
+      "kind": "declarations",
+      "before": "// BuildNetworkPacket @ 0x00401730 -- __fastcall(ECX = client); 32-slot retry window, 63 then 71 payload bytes.",
+      "text": [
+        "int __fastcall QueueNetworkEvent(int nClient, const void *pData, DWORD dwTag, DWORD dwSize, DWORD dwFlags);",
+        "void __fastcall ExecuteNetworkCallback(int nClient, DWORD *pPacket, BYTE bFlags, DWORD dwUnused);",
+        "void __fastcall UpdateNetworkPriority(int nClient, BYTE bSequence, BYTE bTick);",
+        "BYTE __fastcall GetReceiveFrameCounter(int nClient, BYTE bOffset);",
+        "BYTE __fastcall GetNetworkFrameCounter(int nClient, BYTE bOffset);",
+        "int __fastcall ExpandAckSequence(int nClient, BYTE bSequence);",
+        "void __fastcall ConfirmPacketReceive(int nClient, const NetworkTransmitFrame *pFrame);",
+        "void __fastcall ClearNetworkReceiveState(int nClient);"
+      ],
+      "count": 21,
+      "cost": 8,
+      "functions": [
+        "BuildNetworkPacket",
+        "ReleaseNetworkPackets"
+      ],
+      "reason": "Eight of this file's own prototypes repeated, from QueueNetworkEvent to ClearNetworkReceiveState. Nothing calls them here. They take the place of an #include <time.h> that sat here with the comment \"Included on purpose\": nothing from time.h is used, and its declarations only kept BuildNetworkPacket and ReceiveNetworkPacket on retail's code. Their 21 named parameters did the same in NETLAYER.C; no shorter set of its prototypes fit. This was NETLAYER-1 before NETLAYER.C joined this file, unchanged."
+    }
+  ]
+}

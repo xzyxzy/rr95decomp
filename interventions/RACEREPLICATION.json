@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "unit": "RACEREPLICATION.C",
+  "interventions": [
+    {
+      "id": "RACEREPLICATION-1",
+      "kind": "declarations",
+      "before": "// FindRacerById @ 0x0043c770 -- __fastcall(ECX = signed racer id), excludes player and final regular slot.",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "FindRacerById",
+        "BroadcastPositionUpdates",
+        "PredictRemoteRacerState",
+        "ProcessNetworkInput",
+        "PropagateNetworkByRider",
+        "PropagateNetworkToRider",
+        "SendHazardSnapshot",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "MarkNetworkDirtyExtended repeated ahead of FindRacerById, for the joins of RACEREPLICATION.C, NETQUEUEIN.C and NETRELAY.C: it is defined earlier in this file and declared in NETOWN.H. Nothing calls it here. Its 4 named parameters give FindRacerById its count."
+    },
+    {
+      "id": "RACEREPLICATION-2",
+      "kind": "declarations",
+      "before": "// PublishWeaponHandover @ 0x0043c980 -- __fastcall(ECX = recipient bike, EDX = donor bike).",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "void __fastcall QueueNetworkUpdate(int nRacer, int nClient, BYTE bTag, const void *pRecord);",
+        "void __fastcall MarkNetworkDirtyByRider(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyPerRider(BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "void __fastcall PropagateNetworkByRider(BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);"
+      ],
+      "count": 26,
+      "cost": 7,
+      "functions": [
+        "HandleGameplayFrame",
+        "BroadcastPositionUpdates",
+        "PredictRemoteRacerState",
+        "ProcessNetworkInput",
+        "PropagateNetworkByRider",
+        "PropagateNetworkUpdate",
+        "PublishWeaponHandover",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "Seven repeated prototypes ahead of PublishWeaponHandover: MarkNetworkDirtyExtended, defined earlier in this file, then QueueNetworkUpdate, MarkNetworkDirtyByRider and PropagateNetworkByRider (RACEFORWARD.H), SetNetworkDirtyFlag (RACEWIRE.H), MarkNetworkDirtyPerRider (NETOWN.H) and FindNextTrackSegment (RACERFLOW.H), headers the file includes. Their 26 named parameters keep the later procedures in step. Without this record alone PublishWeaponHandover, BroadcastPositionUpdates, PredictRemoteRacerState, HandleGameplayFrame, PropagateNetworkUpdate, PropagateNetworkByRider, TransmitNetworkStatus and ProcessNetworkInput compile differently; ProcessNetworkQueueRider changes only when every record is removed."
+    },
+    {
+      "id": "RACEREPLICATION-9",
+      "kind": "declarations",
+      "before": "#include \"ACTORPACK.H\"",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "PredictRemoteRacerState",
+        "PropagateNetworkByRider",
+        "PropagateNetworkToRider",
+        "SendHazardSnapshot",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "One prototype repeated: IsNetworkClientRacing from RACEWIRE.H; nothing calls it here. NEARBYNET.H no longer declares the unread NEARBY_PACKET_BYTES, one counted name fewer ahead of the code. Its one named parameter carries the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACEREPLICATION-3",
+      "kind": "declarations",
+      "before": "// PredictRemoteRacerState @ 0x0043e610 -- __fastcall(CL = signed racer index, EDX = frame), returns shared six-dword scratch.",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "void __fastcall QueueNetworkUpdate(int nRacer, int nClient, BYTE bTag, const void *pRecord);",
+        "void __fastcall MarkNetworkDirtyByRider(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyPerRider(BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "void __fastcall SendMessageToRider(int nClient, BYTE *pPacket, DWORD dwSize);",
+        "void __fastcall PropagateNetworkByRider(BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "char __fastcall ApplyRemoteRacerPrediction(struct Entity *pEntity, int *pForward, int *pLateral);",
+        "void __fastcall SetChallengePair(int nRacer, signed char bWeapon, int nPrevious);",
+        "void __fastcall CommitRacerStateTransition(struct Racer *pBike, int nState, struct Racer *pTarget);",
+        "void __fastcall BuildStateChangePacket(DWORD dwValue, BYTE bSource, BYTE bCopName);",
+        "void __fastcall SetNetworkTransition(DWORD dwValue, BYTE bCopName, BYTE bSource);"
+      ],
+      "count": 56,
+      "cost": 16,
+      "functions": [
+        "HandleGameplayFrame",
+        "PredictRemoteRacerState",
+        "ProcessNetworkInput",
+        "PropagateNetworkByRider",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "Sixteen repeated prototypes at the seam where NETQUEUEIN.C's code begins, ahead of PredictRemoteRacerState: the seven of RACEREPLICATION-2, then SendMessageToRider (NETSTAGE.H), SendRiderEjection, ThrowRiderFromBike and ApplyBikeImpact (BIKEIMPACT.H), ApplyRemoteRacerPrediction and SetChallengePair (BIKECONTROL.H), CommitRacerStateTransition (RACERCONTROL.H), and BuildStateChangePacket and SetNetworkTransition (RACESYNC.H), all headers the file includes. Nothing calls them here. Their 56 named parameters give PredictRemoteRacerState its count; without them PredictRemoteRacerState, HandleGameplayFrame, PropagateNetworkByRider, TransmitNetworkStatus and ProcessNetworkInput compile differently."
+    },
+    {
+      "id": "RACEREPLICATION-11",
+      "kind": "declarations",
+      "before": "struct ForkMessage;",
+      "text": [
+        "void __fastcall BroadcastNetworkMessage(int, DWORD, const void *, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "HandleRaceCommands"
+      ],
+      "reason": "One prototype moved out of src, where it stood only for its count: BroadcastNetworkMessage. BroadcastNetworkMessage leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "RACEREPLICATION-8",
+      "kind": "declarations",
+      "before": "void __fastcall SetChallengeState(const RaceStatePacket *pRecord);",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "void __fastcall QueueNetworkUpdate(int nRacer, int nClient, BYTE bTag, const void *pRecord);",
+        "void __fastcall PropagateNetworkByRider(BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 15,
+      "cost": 4,
+      "functions": [
+        "HandleGameplayFrame",
+        "ProcessNetworkInput",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "Four prototypes repeated: MarkNetworkDirtyExtended from NETOWN.H; QueueNetworkUpdate and PropagateNetworkByRider from RACEFORWARD.H; SetNetworkDirtyFlag from RACEWIRE.H; nothing calls them here. The owner and in-world snapshot prototypes now name their parameter, more counted names ahead of HandleGameplayFrame. Their 15 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "RACEREPLICATION-4",
+      "kind": "declarations",
+      "before": "// HandleGameplayFrame @ 0x0043e9c0 -- __fastcall(ECX = client, EDX = gameplay frame); consumes three presence-mask slots.",
+      "text": [
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "ProcessNetworkInput",
+        "PropagateNetworkByRider",
+        "PropagateNetworkToRider",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "SetNetworkDirtyFlag repeated from RACEWIRE.H ahead of HandleGameplayFrame. Its 3 named parameters give HandleGameplayFrame its count; without it the function and TransmitNetworkStatus compile differently, as do PropagateNetworkToRider, PropagateNetworkByRider and ProcessNetworkInput."
+    },
+    {
+      "id": "RACEREPLICATION-5",
+      "kind": "declarations",
+      "before": "// PropagateNetworkToRider @ 0x0043f2e0 -- __fastcall(CL = tag, DL = source racer), rider on stack.",
+      "text": [
+        "void __fastcall SendMessageToRider(int nClient, BYTE *pPacket, DWORD dwSize);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "ProcessNetworkInput",
+        "PropagateNetworkByRider",
+        "PropagateNetworkToRider",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "SendMessageToRider repeated ahead of PropagateNetworkToRider, where NETRELAY.C's code began: NETRELAY.C declared it and the join removed it as a repeat of NETSTAGE.H's. Nothing calls it here. Its 3 named parameters keep the relay procedures in step."
+    },
+    {
+      "id": "RACEREPLICATION-6",
+      "kind": "declarations",
+      "before": "// PropagateNetworkByRider @ 0x0043f3a0 -- __fastcall(CL = tag, DL = kind), source racer/rider on stack.",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyByRider(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "ProcessNetworkInput",
+        "PropagateNetworkByRider",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "MarkNetworkDirtyExtended and MarkNetworkDirtyByRider, both defined earlier in this file, repeated ahead of PropagateNetworkByRider. Nothing calls them here. They replace NETRELAY.C's count-only include of process.h, which the join dropped. Their 9 named parameters give PropagateNetworkByRider its count; without this record alone it, TransmitNetworkStatus and ProcessNetworkInput compile differently."
+    },
+    {
+      "id": "RACEREPLICATION-7",
+      "kind": "declarations",
+      "before": "// TransmitNetworkStatus @ 0x0043f4b0 -- __fastcall(ECX = destination client), success in AL.",
+      "text": [
+        "void __fastcall SendMessageToRider(int nClient, BYTE *pPacket, DWORD dwSize);",
+        "void __fastcall SetWeaponHandoverPending(int nRacer, BYTE bFlag);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyPerRider(BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "struct TileNode *__fastcall FindNextTrackSegment(struct TileNode *pTrack, int nId, struct Racer *pBike);",
+        "void __fastcall SendRiderEjection(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "void __fastcall ThrowRiderFromBike(struct Racer *pBike, const int *pRiderImpulse, const int *pBikeImpulse, int nReason);",
+        "char __fastcall ApplyBikeImpact(struct Racer *pBike, int nHealthDamage, int nBikeDamage, int nReason);",
+        "char __fastcall ApplyRemoteRacerPrediction(struct Entity *pEntity, int *pForward, int *pLateral);",
+        "void __fastcall SetChallengePair(int nRacer, signed char bWeapon, int nPrevious);",
+        "void __fastcall CommitRacerStateTransition(struct Racer *pBike, int nState, struct Racer *pTarget);",
+        "void __fastcall BuildStateChangePacket(DWORD dwValue, BYTE bSource, BYTE bCopName);",
+        "void __fastcall SetNetworkTransition(DWORD dwValue, BYTE bCopName, BYTE bSource);",
+        "void __fastcall SendTrafficLightSnapshot(struct TrafficLight *pEntity, short nFirstId, char bFirstPhase, struct Racer *pRacer);"
+      ],
+      "count": 45,
+      "cost": 14,
+      "functions": [
+        "ProcessNetworkInput",
+        "TransmitNetworkStatus"
+      ],
+      "reason": "Fourteen repeated prototypes ahead of TransmitNetworkStatus: SendMessageToRider, a repeat the join removed from NETRELAY.C, then SetWeaponHandoverPending, SetNetworkDirtyFlag, MarkNetworkDirtyPerRider, FindNextTrackSegment, SendRiderEjection, ThrowRiderFromBike, ApplyBikeImpact, ApplyRemoteRacerPrediction, SetChallengePair, CommitRacerStateTransition, BuildStateChangePacket and SetNetworkTransition, all declared earlier in this file, and SendTrafficLightSnapshot from NEARBYNET.H. Nothing calls them here. They replace NETRELAY.C's count-only include of io.h, which the join dropped. RACEREPLICATION-8 and the snapshot prototypes' two new parameter names put 17 more counted names ahead of the relay code, so four repeats with 17 named parameters between them (MarkNetworkDirtyExtended, QueueNetworkUpdate, MarkNetworkDirtyByRider and PropagateNetworkByRider) are no longer in this record. Their 45 named parameters give TransmitNetworkStatus its count; without them it and ProcessNetworkInput compile differently."
+    },
+    {
+      "id": "RACEREPLICATION-10",
+      "kind": "declarations",
+      "before": "// ProcessNetworkInput @ 0x0043fe90 -- __fastcall(CL = signed racer index, EDX = 56-byte sample).",
+      "text": [
+        "void __fastcall MarkNetworkDirtyExtended(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "void __fastcall QueueNetworkUpdate(int nRacer, int nClient, BYTE bTag, const void *pRecord);",
+        "void __fastcall MarkNetworkDirtyByRider(int nClient, BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall MarkNetworkDirtyPerRider(BYTE bTag, BYTE bKind, BYTE bRacer);",
+        "void __fastcall PropagateNetworkByRider(BYTE bTag, BYTE bKind, BYTE bRacer, int nRider);"
+      ],
+      "count": 23,
+      "cost": 6,
+      "functions": [
+        "ProcessNetworkInput"
+      ],
+      "reason": "Six prototypes repeated ahead of ProcessNetworkInput, for the joins of NETSAMPLE.C and NETGLOBALS.C: MarkNetworkDirtyExtended, defined earlier in this file, then MarkNetworkDirtyPerRider (NETOWN.H), QueueNetworkUpdate, MarkNetworkDirtyByRider and PropagateNetworkByRider (RACEFORWARD.H) and SetNetworkDirtyFlag (RACEWIRE.H), headers the file includes. Nothing calls them here. NETSAMPLE.C opened its own file; joined, its function follows the whole replication code, and these 23 named parameters bring the count ahead of it to one at which it compiles as in retail."
+    }
+  ]
+}

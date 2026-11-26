@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "unit": "SERDIRECTCREATE.CPP",
+  "interventions": [
+    {
+      "id": "SERDIRECTCREATE-P2-1",
+      "kind": "declarations",
+      "before": "int __fastcall ResetAllNetworkClients(const DWORD *pId, int nServer);",
+      "text": [
+        "int __fastcall CreateSerialConnection(HANDLE hPort);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CreateDirectConnection"
+      ],
+      "reason": "The named hPort parameter on CreateSerialConnection supplies the count CreateDirectConnection needs."
+    }
+  ]
+}

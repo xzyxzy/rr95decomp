@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "unit": "SCREENIMAGE.C",
+  "interventions": [
+    {
+      "id": "SCREENIMAGE-3",
+      "kind": "declarations",
+      "before": "// Screen-surface recovery, pixel conversion, the screen-image cache, JPEG loading, and back-buffer restore and capture, 0x0041df60..0x0041ea20.",
+      "text": [
+        "char *__fastcall GetResultScreenArtName(int nOldScreen, int nScreen, UINT nArtwork);",
+        "char *__fastcall GetScreenArtName(int nOldScreen, int nScreen, int nTextId);",
+        "char *__fastcall GetBikerName(BYTE bCharacter);"
+      ],
+      "count": 7,
+      "cost": 3,
+      "functions": [
+        "CaptureScreenshot",
+        "InitializePixelFormatTable",
+        "RestoreLostSurface"
+      ],
+      "reason": "Three prototypes repeated where SCREENIMAGE.C's own code began before RESULTART.C joined it, ahead of the UIRENDER.H include: GetResultScreenArtName and GetScreenArtName, defined just above, and GetBikerName, which GetResultScreenArtName and GetScreenArtName call, with the parameter names of their definitions. Nothing calls them here; a repeated prototype counts only its named parameters, 7 in all. They number UIRENDER.H's surface globals 7 higher, which RestoreLostSurface needs with RESULTART.C's code ahead of it; SCREENIMAGE-4 then gives its own locals their count."
+    },
+    {
+      "id": "SCREENIMAGE-4",
+      "kind": "declarations",
+      "before": "// RestoreLostSurface @ 0x0041df60 -- __fastcall(ECX = surface).",
+      "text": [
+        "void __fastcall RestoreBackBuffer(const char *pszName, LPDIRECTDRAWSURFACE pSurface);",
+        "void __fastcall RefreshDialogFocus(HWND hWnd);"
+      ],
+      "count": 3,
+      "cost": 2,
+      "functions": [
+        "CaptureScreenshot",
+        "CaptureGameBuffers",
+        "InitializeScreenScratchBuffers",
+        "LoadScreenImage",
+        "RestoreLostSurface"
+      ],
+      "reason": "Two prototypes repeated from UIRENDER.H, which this file includes just above: RestoreBackBuffer and RefreshDialogFocus, the two calls RestoreLostSurface makes that take arguments. A repeated prototype counts only its named parameters, 3 in all. With SCREENIMAGE-3's 7 they put 10 more counted names ahead of RestoreLostSurface than the joined text gives, 3 of them after UIRENDER.H's globals, the split at which it compiles as in retail."
+    },
+    {
+      "id": "SCREENIMAGE-1",
+      "kind": "declarations",
+      "before": "// InitializeScreenScratchBuffers @ 0x0041e1c0 -- __cdecl; initialize nine scratch-frame records.",
+      "text": [
+        "DWORD *__fastcall ReservePoolScratch(unsigned int nBytes);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CaptureScreenshot",
+        "CaptureGameBuffers",
+        "InitializeScreenScratchBuffers",
+        "LoadScreenImage"
+      ],
+      "reason": "ReservePoolScratch's prototype repeated from a few lines above (this was SURFLOCK-1 before the join); InitializeScreenScratchBuffers calls it. It takes the place of an #include <malloc.h> that sat here with the comment \"Included on purpose\": nothing from malloc.h is used, and its declarations only kept the scratch initializer's LEA operands in retail order. Its one named parameter does the same. With SURFLOCK.C, IMAGELOAD.C and BACKREST.C joined into this file, the same one named parameter also left every other function exact, so that join needed no record of its own; with RESULTART.C's code ahead of it, CaptureScreenshot depends on it too."
+    },
+    {
+      "id": "SCREENIMAGE-5",
+      "kind": "declarations",
+      "before": "// LoadScreenImage @ 0x0041e240 -- __fastcall(ECX = name); nine-frame cache with rank-zero replacement.",
+      "text": [
+        "char *__fastcall BuildAssetPath(const char *pszDirectory, const char *pszName, const char *pszExtension);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "CaptureScreenshot",
+        "CaptureGameBuffers",
+        "LoadScreenImage"
+      ],
+      "reason": "BuildAssetPath's prototype, declared just above without parameter names, repeated with the names of its definition in ASSETPATH.C; LoadScreenImage calls it. A repeated prototype counts only its named parameters, 3 here. They carry the count on to LoadScreenImage, which compiles as in retail with RESULTART.C's code ahead of it only with them."
+    },
+    {
+      "id": "SCREENIMAGE-6",
+      "kind": "declarations",
+      "before": "// CaptureGameBuffers @ 0x0041e710 -- __cdecl; converts the indexed surface to bottom-up BMP rows.",
+      "text": [
+        "char __fastcall LockSurface(LPDIRECTDRAWSURFACE pSurface, DDSURFACEDESC *pDesc);"
+      ],
+      "count": 2,
+      "cost": 1,
+      "functions": [
+        "CaptureScreenshot",
+        "CaptureGameBuffers"
+      ],
+      "reason": "LockSurface's prototype repeated from UIRENDER.H; CaptureGameBuffers calls it, and it is defined earlier in this file. A repeated prototype counts only its named parameters, 2 here. They carry the count on to CaptureGameBuffers, which compiles as in retail with RESULTART.C's code ahead of it only with them."
+    },
+    {
+      "id": "SCREENIMAGE-2",
+      "kind": "declarations",
+      "before": "// CaptureScreenshot @ 0x0041e880 -- __fastcall(ECX = width, EDX = height); writes a BMP through Win32.",
+      "text": [
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "CaptureScreenshot"
+      ],
+      "reason": "One prototype repeated: CaptureScreenshot from UIRENDER.H; nothing calls it here. MENUINPUT.H no longer declares the six NAV_ constants nothing reads. Its 5 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

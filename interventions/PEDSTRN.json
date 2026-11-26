@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "unit": "PEDSTRN.C",
+  "interventions": [
+    {
+      "id": "PEDSTRN-3",
+      "kind": "declarations",
+      "before": "// TRAFFICVIEW.H brings RENDERREC.H in first, so the last two are declared here.",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "char __fastcall ResolveAnimVariantSet(AnimChunkPair *pChunks, const int *pId, AnimFrame *pFrame);"
+      ],
+      "count": 27,
+      "cost": 5,
+      "functions": [
+        "InitializeHazardActorAnims"
+      ],
+      "reason": "Five prototypes repeated: CalculateFollowSpeed from TRAFFICCONTROL.H; EmitTrackSpriteQuad from SPRITEQUAD.H; ResolveAnimFrameCel and ResolveAnimVariantSet from ANIMLOOK.H; InsertSortedListNode from OBJPOOL.H; nothing calls them here. The prototypes of CreateEntity, StepTileByDistance and FindEntityOfKindInLane now name every parameter as their definitions do, more counted names ahead of the hazard code than the unnamed stand-ins had, and records can only add. Their 27 named parameters carry the count on to the next point where the code below compiles as in retail. Since HAZARDANIM.H names GetMafLeaf's third parameter, one more counted name ahead of this anchor, the record counts one fewer than it did."
+    },
+    {
+      "id": "PEDSTRN-1",
+      "kind": "declarations",
+      "before": "// UpdateHazardActor @ 0x00440dd0 -- __fastcall(ECX = 0x468-byte hazard actor).",
+      "text": [
+        "struct Entity *__fastcall FindEntityOfKindInLane(struct Entity *pEntity, char bLane, DWORD dwDirection, DWORD dwMask, int);",
+        "void __fastcall RotateNodeQuadByAngle(struct RenderNode *pNode, int *pSpan, POINT *pAnchor, int nAngle);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);"
+      ],
+      "count": 24,
+      "cost": 4,
+      "functions": [
+        "GetNearbyTrafficLightPhase",
+        "UpdateHazardActor"
+      ],
+      "reason": "Repeat the lane, sprite and follow-speed prototypes before UpdateHazardActor to account for the declarations it now shares with pedestrian code."
+    },
+    {
+      "id": "PEDSTRN-2",
+      "kind": "declarations",
+      "before": "// CheckHazardActorCrossedRoad @ 0x004414a0 -- __fastcall(ECX = hazard actor), result in AL.",
+      "text": [
+        "char __fastcall IsAttackAnimPlaying(struct Racer *pBike);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CanHazardActorEnterLane"
+      ],
+      "reason": "The IsAttackAnimPlaying prototype, repeated from the top of this file. HAZARDANIM.C declared it a second time in the PEDSTRN declarations it repeated after UpdateHazardActor; the join drops that repeat, and this record puts back its one named parameter. Nothing here calls it."
+    }
+  ]
+}

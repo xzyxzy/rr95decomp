@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "unit": "RACELOAD.C",
+  "interventions": [
+    {
+      "id": "RACELOAD-2",
+      "kind": "declarations",
+      "before": "#include \"MENUINPUT.H\"",
+      "text": [
+        "void CALLBACK AnimatePaletteFade(UINT nTimer, UINT nMessage, DWORD dwSemaphore, DWORD dw1, DWORD dw2);",
+        "BOOL CALLBACK PhonebookDialogProc(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);"
+      ],
+      "count": 9,
+      "cost": 2,
+      "functions": [
+        "LoadRace",
+        "UpdateNetworkCounters"
+      ],
+      "reason": "Two prototypes repeated: AnimatePaletteFade from RACEFADE.H; PhonebookDialogProc from PHONEBOOK.H; nothing calls them here. The small-font and courier externs, which nothing here reads, are gone from src, and TAPIUI.H and MENUINPUT.H no longer declare the unread TAPI_DEVICE_GROUP and NAV_ constants, fewer counted names ahead of the code. Their 9 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

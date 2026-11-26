@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "unit": "CARANIM.C",
+  "interventions": [
+    {
+      "id": "CARANIM-1",
+      "kind": "declarations",
+      "before": "// The art requests and sequence tables are defined with the archive/count",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "char __fastcall ResolveAnimVariantSet(AnimChunkPair *pChunks, const int *pId, AnimFrame *pFrame);",
+        "DWORD __fastcall GetAnimFrameFlags(AnimChunkPair *pChunks, int nIndex, int nFrame);",
+        "int __fastcall FindAnimEntryById(AnimChunkPair *pChunks, int nId, int nStart);"
+      ],
+      "count": 15,
+      "cost": 4,
+      "functions": [
+        "ClearTrafficArtSlots",
+        "LoadCourseTrafficArt"
+      ],
+      "reason": "Four prototypes repeated: EmitTrackSpriteQuad from SPRITEQUAD.H; ResolveAnimVariantSet, GetAnimFrameFlags and FindAnimEntryById from ANIMLOOK.H; nothing calls them here. FreeAssetCache's prototype now names its parameter, one more counted name ahead of the traffic art code. Their 15 named parameters carry the count on to the next point where the code below compiles as in retail."
+    }
+  ]
+}

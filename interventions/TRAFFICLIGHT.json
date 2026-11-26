@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "unit": "TRAFFICLIGHT.C",
+  "interventions": [
+    {
+      "id": "TRAFFICLIGHT-1",
+      "kind": "declarations",
+      "before": "// CreateTrafficLightSet @ 0x0041eca0 -- __fastcall(ECX = traffic-zone record, EDX = tile).",
+      "text": [
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct TrafficLight *__fastcall AllocateTrafficLight(DWORD dwKind, int nSide, int nOffset, struct RoadTile *pTile, char bSpan, struct TrafficLightSet *pSet);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SpawnTrafficVehicle(DWORD dwDirection, char bLane, int nLaneOffset, struct TrafficLight *pLight, struct RoadTile *pTile);",
+        "struct Entity *__fastcall AllocateEntity(ObjList *pPool, struct EntityTemplate *pTemplate, int nLane, int nOffset, struct RoadTile *pOwner);",
+        "void __fastcall ApplyEntityHeadingAndSpeed(struct Entity *pEntity, int nHeading, int nMaxSpeed, int nAcceleration);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *pEntity, DWORD dwMask, char bAhead, int nRange);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "int __fastcall GetDistanceToward(const int *pPosition, const int *pTarget, DWORD dwDirection);",
+        "ObjList *__fastcall CreateObjectPool(int nNodeSize, int nCount, ObjList *pList);",
+        "void __fastcall GetSinCosForAngle(DWORD dwAngle, int *pSin, int *pCos);"
+      ],
+      "count": 53,
+      "cost": 11,
+      "functions": [
+        "CreateTrafficLightSet",
+        "DrawTrafficLight"
+      ],
+      "reason": "Restore the declaration count before CreateTrafficLightSet after the traffic-light code gained named spacing and allocation parameters."
+    }
+  ]
+}

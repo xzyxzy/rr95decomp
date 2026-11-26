@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "unit": "HUDDRAW.C",
+  "interventions": [
+    {
+      "id": "HUDDRAW-1",
+      "kind": "declarations",
+      "before": "// LoadHorizonBitmap @ 0x0044c440 -- __fastcall(ECX = horizon file path).",
+      "text": [
+        "char __fastcall LockSurface(LPDIRECTDRAWSURFACE pSurface, DDSURFACEDESC *pDesc);",
+        "void __fastcall RestoreBackBuffer(const char *pszName, LPDIRECTDRAWSURFACE pSurface);",
+        "void __fastcall RenderDialogAreas(LPDIRECTDRAWSURFACE pDestination, LPDIRECTDRAWSURFACE pSource);",
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);"
+      ],
+      "count": 11,
+      "cost": 4,
+      "functions": [
+        "ClipPolygonEdges",
+        "ComputePolygonClipFlags",
+        "DrawHorizonBitmap",
+        "FillFlatColorQuad",
+        "LoadHorizonBitmap",
+        "RasterizeQuadQueue"
+      ],
+      "reason": "Four prototypes repeated from UIRENDER.H ahead of LoadHorizonBitmap: LockSurface, RestoreBackBuffer, RenderDialogAreas and CaptureScreenshot. Nothing here calls them. With VIEWRECT.C's code joined ahead of it, LoadHorizonBitmap sees a different declaration count; these 11 named parameters bring it to one at which it compiles as in retail."
+    },
+    {
+      "id": "HUDDRAW-9",
+      "kind": "declarations",
+      "before": "// LoadMeterBitmap @ 0x0044c5d0 -- __fastcall(ECX = meter bitmap path).",
+      "text": [
+        "DWORD __fastcall LoadBitmapToSurface(const char *, int, int, LPDIRECTDRAWSURFACE);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "LoadBitmapToSurface",
+        "LoadMeterBitmap"
+      ],
+      "reason": "One prototype moved out of src: LoadBitmapToSurface. LoadBitmapToSurface leaves its parameters unnamed, as it did in src. This is the declaration the code below calls LoadBitmapToSurface through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in LoadMeterBitmap and LoadBitmapToSurface."
+    },
+    {
+      "id": "HUDDRAW-2",
+      "kind": "declarations",
+      "before": "// LoadBitmapToSurface @ 0x0044c5f0 -- __fastcall(ECX = path, EDX = width), height and surface on stack.",
+      "text": [
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "ClipPolygonEdges",
+        "ComputePolygonClipFlags",
+        "DrawHorizonBitmap",
+        "FillFlatColorQuad",
+        "LoadBitmapToSurface",
+        "RasterizeQuadQueue"
+      ],
+      "reason": "The CaptureScreenshot prototype, repeated from UIRENDER.H. Nothing here calls it; its five named parameters bring the declaration count ahead of LoadBitmapToSurface, changed by the join, to one at which it compiles as in retail."
+    },
+    {
+      "id": "HUDDRAW-8",
+      "kind": "declarations",
+      "before": "// DrawHorizonBitmap @ 0x0044c800 -- __fastcall(ECX = horizontal sky offset, EDX = vertical offset).",
+      "text": [
+        "char *__fastcall BuildAssetPath(const char *, const char *, const char *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "DrawHorizonBitmap"
+      ],
+      "reason": "One prototype moved out of src: BuildAssetPath. BuildAssetPath leaves its parameters unnamed, as it did in src. This is the declaration the code below calls BuildAssetPath through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "HUDDRAW-3",
+      "kind": "declarations",
+      "before": "// DrawHorizonBitmap @ 0x0044c800 -- __fastcall(ECX = horizontal sky offset, EDX = vertical offset).",
+      "text": [
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "ClipPolygonEdges",
+        "ComputePolygonClipFlags",
+        "DrawHorizonBitmap",
+        "FillFlatColorQuad",
+        "RasterizeQuadQueue"
+      ],
+      "reason": "The CaptureScreenshot prototype, repeated from UIRENDER.H. Nothing here calls it; its five named parameters bring the declaration count ahead of DrawHorizonBitmap, changed by the join, to one at which it compiles as in retail."
+    },
+    {
+      "id": "HUDDRAW-5",
+      "kind": "declarations",
+      "before": "// DrawHorizonBitmap @ 0x0044c800 -- __fastcall(ECX = horizontal sky offset, EDX = vertical offset).",
+      "text": [
+        "void __fastcall CaptureScreenshot(int nWidth, int nHeight, int nBits, const void *pPalette, const void *pPixels);",
+        "char __fastcall LockSurface(LPDIRECTDRAWSURFACE pSurface, DDSURFACEDESC *pDesc);"
+      ],
+      "count": 7,
+      "cost": 2,
+      "functions": [
+        "ClipPolygonEdges",
+        "ComputePolygonClipFlags",
+        "DrawHorizonBitmap",
+        "FillFlatColorQuad",
+        "RasterizeQuadQueue"
+      ],
+      "reason": "Two prototypes repeated: CaptureScreenshot and LockSurface from UIRENDER.H; nothing calls them here. The io.h include that sat ahead of DrawHorizonBitmap only for its declarations is gone from src; nothing in this file uses it. Their 7 named parameters carry the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "HUDDRAW-4",
+      "kind": "declarations",
+      "before": "#include \"POLYGON.H\"",
+      "text": [
+        "extern signed char g_abTopEdgeStartCorner[16];",
+        "extern signed char g_abTopEdgeStartCornerReversed[16];",
+        "extern BYTE g_abQuadEdgeNextCorner[12];",
+        "extern BYTE g_abQuadEdgeNextCorner30[12];",
+        "extern int g_nClipHighY;",
+        "void __fastcall DrawHudElement(int nValue, int nX, int nY, char bVertical);",
+        "void __fastcall DrawHorizonBitmap(int nX, int nY);"
+      ],
+      "count": 7,
+      "cost": 7,
+      "functions": [
+        "ClipPolygonEdges",
+        "ComputePolygonClipFlags",
+        "FillFlatColorQuad",
+        "RasterizeQuadQueue"
+      ],
+      "reason": "Name the clip globals before POLYGON.H so FillFlatColorQuad compares the clip bounds in retail order. The two HUD prototypes contribute parameter names at the same point."
+    },
+    {
+      "id": "HUDDRAW-6",
+      "kind": "declarations",
+      "before": "// ClipPolygonEdges @ 0x0044ce60 -- __fastcall(ECX = four x/y pairs, EDX = flags).",
+      "text": [
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);"
+      ],
+      "count": 6,
+      "cost": 1,
+      "functions": [
+        "ClipPolygonEdges",
+        "FillFlatColorQuad",
+        "RasterizeQuadQueue"
+      ],
+      "reason": "The EmitTrackSpriteQuad prototype again, repeated from SPRITEQUAD.H ahead of ClipPolygonEdges, where POLYCLIP.C's code begins; nothing calls it here. It takes the place of POLYCLIP-1, FillBuffer's prototype: in the joined file, after HUDDRAW-5, ClipPolygonEdges compiles as in retail with six counted names here, not POLYCLIP-1's three. POLYCLIP-2 is gone, since with this record in place RasterizeQuadQueue matches without POLYCLIP-2's prototypes."
+    },
+    {
+      "id": "HUDDRAW-7",
+      "kind": "declarations",
+      "before": "// FillFlatColorQuad @ 0x0044d620 -- __fastcall(ECX = four x/y pairs, DL = color).",
+      "text": [
+        "HDDEDATA WINAPI DdeClientTransaction(LPBYTE pData, DWORD cbData, HCONV hConv, HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);",
+        "BOOL WINAPI EnumJobsA( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumJobsW( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "HDDEDATA WINAPI DdeCreateDataHandle(DWORD idInst, LPBYTE pSrc, DWORD cb, DWORD cbOff, HSZ hszItem, UINT wFmt, UINT afCmd);",
+        "BOOL WINAPI EnumPrintProcessorDatatypesA( LPSTR pName, LPSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorDatatypesW( LPWSTR pName, LPWSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersA( DWORD Flags, LPSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersW( DWORD Flags, LPWSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "LONG WINAPI DocumentPropertiesA( HWND hWnd, HANDLE hPrinter, LPSTR pDeviceName, PDEVMODEA pDevModeOutput, PDEVMODEA pDevModeInput, DWORD fMode );",
+        "LONG WINAPI DocumentPropertiesW( HWND hWnd, HANDLE hPrinter, LPWSTR pDeviceName, PDEVMODEW pDevModeOutput, PDEVMODEW pDevModeInput, DWORD fMode );",
+        "BOOL WINAPI EnumFormsA( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumFormsW( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumMonitorsA( LPSTR pName, DWORD Level, LPBYTE pMonitors, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumMonitorsW( LPWSTR pName, DWORD Level, LPBYTE pMonitors, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPortsA( LPSTR pName, DWORD Level, LPBYTE pPorts, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPortsW( LPWSTR pName, DWORD Level, LPBYTE pPorts, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI GetFormA( HANDLE hPrinter, LPSTR pFormName, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetFormW( HANDLE hPrinter, LPWSTR pFormName, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "HANDLE WINAPI ConnectToPrinterDlg( HWND hwnd, DWORD Flags );"
+      ],
+      "count": 149,
+      "cost": 23,
+      "functions": [
+        "FillFlatColorQuad"
+      ],
+      "reason": "Twenty-three period winspool.h and ddeml.h prototypes ahead of FillFlatColorQuad, the largest the headers the file includes declare, so the count is reached with the fewest declarations; nothing calls them. Joined after HUDDRAW.C, FillFlatColorQuad needs 149 more counted names than the text ahead of it gives; they replace POLYFILL-1 and -2."
+    }
+  ]
+}

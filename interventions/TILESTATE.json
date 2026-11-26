@@ -1,0 +1,815 @@
+{
+  "format": 1,
+  "unit": "TILESTATE.C",
+  "interventions": [
+    {
+      "id": "TILESTATE-35",
+      "kind": "declarations",
+      "before": "#include <string.h>",
+      "text": [
+        "void __fastcall ReconcileForkProfiles(struct RingSegment *pSegment, DWORD);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceRejoinEdgeNode",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "AllocateRejoinEdgeNode",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateEventState",
+        "CreateLaneState",
+        "CreateSceneryState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "RandomizeHillBands",
+        "SetTileHillProfile",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "One prototype moved out of TILEBUILD.H: ReconcileForkProfiles. ReconcileForkProfiles leaves its parameters unnamed, as it did in TILEBUILD.H. It repeats TILESTATE-29's prototype, as TILEBUILD.H repeated TILEGEOM.H's, so it counts only pSegment. Its one counted name keeps the code below at the count it had with it in TILEBUILD.H. It goes in after the TILEBUILD.H include."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00450d30",
+      "kind": "declarations",
+      "count": 22,
+      "cost": 5,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);",
+        "BYTE __fastcall InterpolateTrackPoint(int *pStart, int *pEnd, int *pOtherStart, int *pOtherEnd, int *pOut);",
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "BYTE __fastcall GetSegmentEndLaneCounts(struct TileNode *pNode, BYTE bStart, DWORD *pLeft, DWORD *pRight);"
+      ],
+      "id": "TILESTATE-1",
+      "functions": [
+        "AdvanceHillState",
+        "AdvanceLaneState",
+        "AdvanceMountainState",
+        "AdvancePathState",
+        "AdvanceRejoinEdgeNode",
+        "AdvanceResidencyState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "AllocateRejoinEdgeNode",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "RandomizeHillBands",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState"
+      ],
+      "reason": "The tile-stream join removed declarations before AllocateRejoinEdgeNode. The event, strip, list and lane prototypes restore their parameter count here."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00450dc0",
+      "kind": "declarations",
+      "count": 12,
+      "cost": 3,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "BYTE __fastcall GetSegmentEndLaneCounts(struct TileNode *pNode, BYTE bStart, DWORD *pLeft, DWORD *pRight);"
+      ],
+      "id": "TILESTATE-2",
+      "functions": [
+        "AdvanceHillState",
+        "AdvanceLaneState",
+        "AdvancePathState",
+        "AdvanceRejoinEdgeNode",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "InterpolateTrackPoint",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "RandomizeHillBands",
+        "SeekTileStrip",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Restore the strip, list and lane parameter names at AdvanceRejoinEdgeNode; the preceding allocation routine has a separate boundary."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00451380",
+      "kind": "declarations",
+      "count": 5,
+      "cost": 1,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);"
+      ],
+      "id": "TILESTATE-3",
+      "functions": [
+        "AdvanceHillState",
+        "AdvanceLaneState",
+        "AdvancePathState",
+        "AdvanceResidencyState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "RandomizeHillBands",
+        "SetTileHillProfile",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Repeat TILEGEOM.H's GetEventData parameters where the hill-band code begins at RandomizeHillBands."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x004517e0",
+      "kind": "declarations",
+      "count": 7,
+      "cost": 2,
+      "text": [
+        "void __fastcall InitLaneState(struct LaneState *pState, struct LaneChunk *pChunk, BYTE bStart);",
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);"
+      ],
+      "id": "TILESTATE-4",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvancePathState",
+        "AdvanceResidencyState",
+        "AdvanceSceneryState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "RandomizeHazardRecords",
+        "SetTileHillProfile",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Two prototypes repeated: InitLaneState and InitStripChannel from TILESTREAM.H. Nothing here calls them; a repeated prototype counts only its named parameters, 7 in all. Joining the tile-stream files into this one removed their repeated includes and declarations, which changed the count ahead of SetTileHillProfile, in what was TILESHAPE.C; these bring it to one at which it compiles as in retail."
+    },
+    {
+      "id": "TILESTATE-27",
+      "kind": "declarations",
+      "before": "// BIKEPHYSICS.C's height for a lane with no surface. Keep this definition local,",
+      "text": [
+        "int __fastcall GetSurfaceHeightAtOffset(struct RoadTile *pTile, int, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateEventState",
+        "CreateLaneState",
+        "CreateSceneryState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "SetSceneryAndHazardHeights",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "Keep the GetSurfaceHeightAtOffset call signature near the local height definitions, with pTile named and the other arguments unnamed."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00451fc0",
+      "kind": "declarations",
+      "count": 39,
+      "cost": 10,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);",
+        "BYTE __fastcall InterpolateTrackPoint(int *pStart, int *pEnd, int *pOtherStart, int *pOtherEnd, int *pOut);",
+        "void __fastcall SpawnHazardActor(int nKind, int nSprite, int nLane, int nOffset, struct RoadTile *pTile);",
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "BYTE __fastcall GetSegmentEndLaneCounts(struct TileNode *pNode, BYTE bStart, DWORD *pLeft, DWORD *pRight);",
+        "void __fastcall InitLaneState(struct LaneState *pState, struct LaneChunk *pChunk, BYTE bStart);",
+        "void __fastcall InitShoulderState(struct ShoulderState *pState, struct ShoulderChunk *pChunk, BYTE bStart);",
+        "void __fastcall BindChannelNode(struct StripChannel *pState, struct TileNode *pNode, BYTE bStart);",
+        "void __fastcall GetPathCurveAndGrade(struct PathState *pState, int *pCurve, int *pGrade);"
+      ],
+      "id": "TILESTATE-5",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceResidencyState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "SetupTileRendering",
+        "SortHazardRecords",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Ten prototypes repeated: GetEventData and InterpolateTrackPoint from TILEGEOM.H; SpawnHazardActor from TILEBUILD.H; InitStripChannel, InitLaneState, InitShoulderState, BindChannelNode and GetPathCurveAndGrade from TILESTREAM.H; InsertSortedListNode from OBJPOOL.H; GetSegmentEndLaneCounts from DISPLIST.H. Nothing here calls them; a repeated prototype counts only its named parameters, 39 in all. Joining the tile-stream files into this one removed their repeated includes and declarations, which changed the count ahead of SortHazardRecords, in what was PATHSTREAM.C; these bring it to one at which it compiles as in retail."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x004520d0",
+      "kind": "declarations",
+      "count": 24,
+      "cost": 6,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);",
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "BYTE __fastcall GetSegmentEndLaneCounts(struct TileNode *pNode, BYTE bStart, DWORD *pLeft, DWORD *pRight);",
+        "void __fastcall GetShoulderData(struct ShoulderState *pState, int *pWidths, int *pHeights, BYTE *pEdgeSprite);",
+        "void __fastcall InitLaneState(struct LaneState *pState, struct LaneChunk *pChunk, BYTE bStart);"
+      ],
+      "id": "TILESTATE-6",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceResidencyState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "PlaceTileHazards",
+        "ProcessResidencyTriggers",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Restore the parameter names lost when the hazard code joined the stream code, just before PlaceTileHazards."
+    },
+    {
+      "id": "TILESTATE-7",
+      "kind": "declarations",
+      "before": "// AdvanceHazardState @ 0x00452230 -- __fastcall(ECX = RHZD state, EDX = signed step).",
+      "text": [
+        "struct PathState *__fastcall CreatePathState(struct PathState *pState, struct PathChunk *pChunk);",
+        "struct SceneryState *__fastcall CreateSceneryState(struct SceneryState *pState, struct SceneryChunk *pChunk);",
+        "struct HazardState *__fastcall CreateHazardState(struct HazardState *pState, struct HazardChunk *pChunk);"
+      ],
+      "count": 6,
+      "cost": 3,
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceResidencyState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "GetShoulderData",
+        "InitializeTileRendering",
+        "ProcessResidencyTriggers",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "The path, scenery and hazard constructors used to be forward declarations in the track-stream unit. Their named parameters still matter before AdvanceHazardState."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452310",
+      "kind": "declarations",
+      "count": 4,
+      "cost": 1,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);"
+      ],
+      "id": "TILESTATE-8",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceResidencyState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "ProcessResidencyTriggers",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "InitStripChannel's four parameter names restore the track-stream count at ProcessResidencyTriggers."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452660",
+      "kind": "declarations",
+      "count": 2,
+      "cost": 1,
+      "text": [
+        "void __fastcall AdvancePathState(struct PathState *pState, int nStep);"
+      ],
+      "id": "TILESTATE-9",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateEventState",
+        "CreateLaneState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "The AdvancePathState prototype, repeated from TILESTREAM.H. Nothing here calls it; a repeated prototype counts only its named parameters, 2. Joining the tile-stream files into this one removed their repeated includes and declarations, which changed the count ahead of CreateEventState, in what was TRACKSTREAM.C; this brings it to one at which it compiles as in retail."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452710",
+      "kind": "declarations",
+      "count": 4,
+      "cost": 1,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);"
+      ],
+      "id": "TILESTATE-10",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "GetEventFlags",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "Repeat InitStripChannel at GetEventFlags, where the joined track-stream code needs its parameter names again."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x004528c0",
+      "kind": "declarations",
+      "count": 1,
+      "cost": 1,
+      "text": [
+        "void __fastcall InitEventState(struct EventState *, struct EventChunk *, BYTE bStart);"
+      ],
+      "id": "TILESTATE-11",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateLaneState",
+        "CreateShoulderState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "The InitEventState prototype, repeated from TILESTREAM.H. Nothing here calls it; a repeated prototype counts only its named parameters, 1. Joining the tile-stream files into this one removed their repeated includes and declarations, which changed the count ahead of CreateLaneState, in what was TRACKSTREAM.C; this brings it to one at which it compiles as in retail."
+    },
+    {
+      "id": "TILESTATE-12",
+      "kind": "declarations",
+      "before": "// GetLaneCounts @ 0x004528f0 -- __fastcall(ECX = RLAN state, EDX = left output), stack = right output.",
+      "text": [
+        "void __fastcall GetShoulderData(struct ShoulderState *pState, int *pWidths, int *pHeights, BYTE *pEdgeSprite);"
+      ],
+      "count": 4,
+      "cost": 1,
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "Keep the GetShoulderData prototype that preceded the lane code before the join; its four names still count at GetLaneCounts."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452920",
+      "kind": "declarations",
+      "count": 8,
+      "cost": 2,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);"
+      ],
+      "id": "TILESTATE-13",
+      "functions": [
+        "AdvanceLaneState",
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Two prototypes repeated: InitStripChannel from TILESTREAM.H; InsertSortedListNode from OBJPOOL.H. Nothing here calls them; a repeated prototype counts only its named parameters, 8 in all. Joining the tile-stream files into this one removed their repeated includes and declarations, which changed the count ahead of AdvanceLaneState, in what was LANEMOVE.C; these bring it to one at which it compiles as in retail."
+    },
+    {
+      "id": "TILESTATE-14",
+      "kind": "declarations",
+      "before": "// InitShoulderState @ 0x00452a00 -- __fastcall(ECX = state, EDX = RSLD), stack = start flag.",
+      "text": [
+        "struct LaneState *__fastcall CreateLaneState(struct LaneState *pState, struct LaneChunk *pChunk);",
+        "struct ShoulderState *__fastcall CreateShoulderState(struct ShoulderState *pState, struct ShoulderChunk *pChunk);"
+      ],
+      "count": 4,
+      "cost": 2,
+      "functions": [
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "Repeat the lane and shoulder constructors at InitShoulderState, where the shoulder code formerly had its own declarations."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452ad0",
+      "kind": "declarations",
+      "count": 5,
+      "cost": 1,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);"
+      ],
+      "id": "TILESTATE-15",
+      "functions": [
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "CreateShoulderState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Repeat GetEventData at CreateShoulderState to restore the count for the joined shoulder code."
+    },
+    {
+      "id": "TILESTATE-16",
+      "kind": "declarations",
+      "before": "// AdvanceShoulderState @ 0x00452b70 -- __fastcall(ECX = RSLD state, EDX = signed step).",
+      "text": [
+        "void __fastcall GetShoulderData(struct ShoulderState *pState, int *pWidths, int *pHeights, BYTE *pEdgeSprite);",
+        "struct LaneState *__fastcall CreateLaneState(struct LaneState *pState, struct LaneChunk *pChunk);",
+        "struct ShoulderState *__fastcall CreateShoulderState(struct ShoulderState *pState, struct ShoulderChunk *pChunk);"
+      ],
+      "count": 8,
+      "cost": 3,
+      "functions": [
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Three prototypes repeated: GetShoulderData from TILEFORK.H; CreateLaneState and CreateShoulderState from TILESTREAM.H. Nothing here calls them; a repeated prototype counts only its named parameters, 8 in all. SHOULDER.C carried these three ahead of AdvanceShoulderState with a comment saying they were there for the count; joined, they repeat TILEFORK.H, TILESTREAM.H and definitions above, so they are kept here instead of in src. They keep the count ahead of AdvanceShoulderState as it was."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452b70",
+      "kind": "declarations",
+      "count": 13,
+      "cost": 3,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);"
+      ],
+      "id": "TILESTATE-17",
+      "functions": [
+        "AdvanceShoulderState",
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "InterpolateTrackPoint",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "At AdvanceShoulderState the strip, object-list and event declarations replace names formerly supplied by the separate shoulder unit."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00452e10",
+      "kind": "declarations",
+      "count": 13,
+      "cost": 3,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);"
+      ],
+      "id": "TILESTATE-18",
+      "functions": [
+        "AdvanceStripChannel",
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "InterpolateTrackPoint",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Repeat the strip, object-list and event prototypes again before AdvanceStripChannel; the earlier shoulder boundary alone does not suffice."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00453030",
+      "kind": "declarations",
+      "count": 20,
+      "cost": 5,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);",
+        "BYTE __fastcall InterpolateTrackPoint(int *pStart, int *pEnd, int *pOtherStart, int *pOtherEnd, int *pOut);",
+        "void __fastcall GetShoulderData(struct ShoulderState *pState, int *pWidths, int *pHeights, BYTE *pEdgeSprite);",
+        "void __fastcall CollapseStripFork(struct TileStrip *pStrip);",
+        "void __fastcall SpawnHazardActor(int nKind, int nSprite, int nLane, int nOffset, struct RoadTile *pTile);"
+      ],
+      "id": "TILESTATE-19",
+      "functions": [
+        "AdvanceTileStrip",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "InterpolateTrackPoint",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Restore the event, interpolation, shoulder, fork and hazard parameters where the fork-movement code starts at AdvanceTileStrip."
+    },
+    {
+      "id": "TILESTATE-20",
+      "kind": "declarations",
+      "before": "// SeekTileStrip @ 0x00453ae0 -- __fastcall(ECX = strip, EDX = absolute position).",
+      "text": [
+        "struct TileStrip *__fastcall CreateStrip(struct TileStrip *pStrip, struct TileNode *pNode, BYTE bForward);"
+      ],
+      "count": 3,
+      "cost": 1,
+      "functions": [
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "The CreateStrip declaration formerly preceded SeekTileStrip in the shoulder unit. Its parameter names still matter after the units are joined."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00453b60",
+      "kind": "declarations",
+      "count": 3,
+      "cost": 1,
+      "text": [
+        "void __fastcall InitLaneState(struct LaneState *pState, struct LaneChunk *pChunk, BYTE bStart);"
+      ],
+      "id": "TILESTATE-21",
+      "functions": [
+        "BuildForkStripSnapshot",
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "InitLaneState's named parameters supply the count the fork snapshot code needs before BuildForkStripSnapshot."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00453d10",
+      "kind": "declarations",
+      "count": 4,
+      "cost": 1,
+      "text": [
+        "void __fastcall InitStripChannel(struct StripChannel *pState, struct TileNode *pNode, int nChannel, BYTE bForward);"
+      ],
+      "id": "TILESTATE-22",
+      "functions": [
+        "CalculateSegmentFinishDistances",
+        "CopyForkGrades",
+        "CopyTileState",
+        "InitializeTileRendering",
+        "SetupTileRendering",
+        "UpdateTileRenderState",
+        "UpdateTrackSegment"
+      ],
+      "reason": "Restore the strip initialization parameter names at CopyForkGrades in the joined fork-movement code."
+    },
+    {
+      "before": "// FUNCTION: ROADRASH 0x00453f40",
+      "kind": "declarations",
+      "count": 15,
+      "cost": 3,
+      "text": [
+        "void __fastcall GetEventData(struct EventState *pState, BYTE *pType, BYTE *pParam0, BYTE *pParam1, BYTE *pParam2);",
+        "BYTE __fastcall InterpolateTrackPoint(int *pStart, int *pEnd, int *pOtherStart, int *pOtherEnd, int *pOut);",
+        "void __fastcall SpawnHazardActor(int nKind, int nSprite, int nLane, int nOffset, struct RoadTile *pTile);"
+      ],
+      "id": "TILESTATE-23",
+      "functions": [
+        "AdvanceCameraTrack",
+        "CalculateSegmentFinishDistances",
+        "InitializeTileRendering",
+        "InterpolateTrackPoint",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "The event, interpolation and hazard prototypes replace the count lost before CalculateSegmentFinishDistances when the fork-movement unit was joined."
+    },
+    {
+      "id": "TILESTATE-28",
+      "kind": "declarations",
+      "before": "typedef struct TileStatePair {",
+      "text": [
+        "struct Entity *__fastcall AllocateEntity(ObjList *, struct EntityTemplate *, int, int, struct RoadTile *);",
+        "void __fastcall ProcessTrafficZoneRecord(struct EventRecord *, struct RoadTile *);"
+      ],
+      "count": 3,
+      "cost": 2,
+      "functions": [
+        "SetupTileRendering"
+      ],
+      "reason": "Two prototypes moved out of src, where they stood only for their count: AllocateEntity and ProcessTrafficZoneRecord. AllocateEntity and ProcessTrafficZoneRecord leave their parameters unnamed, as they did in src. Their three counted names keep the code below at the count it had with them in src."
+    },
+    {
+      "id": "TILESTATE-24",
+      "kind": "declarations",
+      "before": "// SetupTileRendering @ 0x00454240 -- __fastcall(ECX = tile, EDX = strip channel), the strip's bForward on stack.",
+      "text": [
+        "HDDEDATA WINAPI DdeClientTransaction(LPBYTE pData, DWORD cbData, HCONV hConv, HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);",
+        "BOOL WINAPI EnumJobsA( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumJobsW( HANDLE hPrinter, DWORD FirstJob, DWORD NoJobs, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "HDDEDATA WINAPI DdeCreateDataHandle(DWORD idInst, LPBYTE pSrc, DWORD cb, DWORD cbOff, HSZ hszItem, UINT wFmt, UINT afCmd);",
+        "BOOL WINAPI EnumPrintProcessorDatatypesA( LPSTR pName, LPSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorDatatypesW( LPWSTR pName, LPWSTR pPrintProcessorName, DWORD Level, LPBYTE pDatatypes, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintProcessorsW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrinterDriversW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersA( DWORD Flags, LPSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPrintersW( DWORD Flags, LPWSTR Name, DWORD Level, LPBYTE pPrinterEnum, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "LONG WINAPI DocumentPropertiesA( HWND hWnd, HANDLE hPrinter, LPSTR pDeviceName, PDEVMODEA pDevModeOutput, PDEVMODEA pDevModeInput, DWORD fMode );",
+        "LONG WINAPI DocumentPropertiesW( HWND hWnd, HANDLE hPrinter, LPWSTR pDeviceName, PDEVMODEW pDevModeOutput, PDEVMODEW pDevModeInput, DWORD fMode );",
+        "BOOL WINAPI EnumFormsA( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumFormsW( HANDLE hPrinter, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumMonitorsA( LPSTR pName, DWORD Level, LPBYTE pMonitors, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumMonitorsW( LPWSTR pName, DWORD Level, LPBYTE pMonitors, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPortsA( LPSTR pName, DWORD Level, LPBYTE pPorts, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI EnumPortsW( LPWSTR pName, DWORD Level, LPBYTE pPorts, DWORD cbBuf, LPDWORD pcbNeeded, LPDWORD pcReturned );",
+        "BOOL WINAPI GetFormA( HANDLE hPrinter, LPSTR pFormName, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetFormW( HANDLE hPrinter, LPWSTR pFormName, DWORD Level, LPBYTE pForm, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetJobA( HANDLE hPrinter, DWORD JobId, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetJobW( HANDLE hPrinter, DWORD JobId, DWORD Level, LPBYTE pJob, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetPrintProcessorDirectoryA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetPrintProcessorDirectoryW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pPrintProcessorInfo, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "DWORD WINAPI GetPrinterDataA( HANDLE hPrinter, LPSTR pValueName, LPDWORD pType, LPBYTE pData, DWORD nSize, LPDWORD pcbNeeded );",
+        "DWORD WINAPI GetPrinterDataW( HANDLE hPrinter, LPWSTR pValueName, LPDWORD pType, LPBYTE pData, DWORD nSize, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetPrinterDriverA( HANDLE hPrinter, LPSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetPrinterDriverDirectoryA( LPSTR pName, LPSTR pEnvironment, DWORD Level, LPBYTE pDriverDirectory, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetPrinterDriverDirectoryW( LPWSTR pName, LPWSTR pEnvironment, DWORD Level, LPBYTE pDriverDirectory, DWORD cbBuf, LPDWORD pcbNeeded );",
+        "BOOL WINAPI GetPrinterDriverW( HANDLE hPrinter, LPWSTR pEnvironment, DWORD Level, LPBYTE pDriverInfo, DWORD cbBuf, LPDWORD pcbNeeded );"
+      ],
+      "count": 207,
+      "cost": 32,
+      "functions": [
+        "CopyTileState",
+        "InitializeTileRendering",
+        "InterpolateTrackPoint",
+        "SetupTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Thirty-two period winspool.h and ddeml.h prototypes ahead of SetupTileRendering, where SEGRING.C's ring and seam code begins after its two camera-step functions: the largest the headers this file includes declare, so the count is reached with the fewest declarations; nothing calls them. No project declaration in scope comes close: the 70 project prototypes ahead of this point that name their parameters hold 141 names between them. A repeated prototype counts only its named parameters, 207 in all. Joined after TILESTATE.C's 2,300 lines, SetupTileRendering compiles as in retail at only three counts in a sweep of 0 to 599 more counted names ahead of it, 207, 431 and 463; this is the smallest. Counts placed ahead of TILESTATE.C's own code shift its functions too."
+    },
+    {
+      "id": "TILESTATE-25",
+      "kind": "declarations",
+      "before": "// CopyTileState @ 0x004546d0 -- __fastcall(ECX = current tile, EDX = next tile).",
+      "text": [
+        "void __fastcall ReconcileForkProfiles(struct RingSegment *pSegment, DWORD);",
+        "void __fastcall SpawnHazardActor(int nKind, int nSprite, int nLane, int nOffset, struct RoadTile *pTile);",
+        "void __fastcall UpdateTrackSegment(DWORD dwPosition, struct TileStrip *pStrip);"
+      ],
+      "count": 8,
+      "cost": 3,
+      "functions": [
+        "CopyTileState",
+        "InitializeTileRendering",
+        "UpdateTileRenderState"
+      ],
+      "reason": "Three prototypes repeated from TILEBUILD.H ahead of CopyTileState, where SEGUPDATE.C's code began before it joined SEGRING.C: ReconcileForkProfiles and UpdateTrackSegment, defined later in this file, and SpawnHazardActor. Nothing calls them here; a repeated prototype counts only its named parameters, eight in all (ReconcileForkProfiles names only its segment). This was SEGRING-1 before SEGRING.C joined TILESTATE.C, with ReconcileForkProfiles and SpawnHazardActor; UpdateTrackSegment's two names are the count the join adds after TILESTATE-24's 207. They carry on to InitializeTileRendering, and TILESTATE-26 counts from them."
+    },
+    {
+      "id": "TILESTATE-26",
+      "kind": "declarations",
+      "before": "// InitializeTileRendering @ 0x004552e0 -- __fastcall(ECX = course tree root, EDX = track origin).",
+      "text": [
+        "BYTE __fastcall InterpolateTrackPoint(int *pStart, int *pEnd, int *pOtherStart, int *pOtherEnd, int *pOut);",
+        "void __fastcall ResetTileRendering(struct RoadTile *pTile);",
+        "void __fastcall ResetRingSegment(struct RingSegment *pSegment);",
+        "struct TileStrip *__fastcall CreateStrip(struct TileStrip *pStrip, struct TileNode *pNode, BYTE bForward);",
+        "void __fastcall SeekTileStrip(struct TileStrip *pStrip, int nPosition);",
+        "BYTE __fastcall WalkTileTrackTree(struct TileNode *pNode);"
+      ],
+      "count": 13,
+      "cost": 6,
+      "functions": [
+        "InitializeTileRendering"
+      ],
+      "reason": "Six prototypes ahead of InitializeTileRendering, where TILEBUILD.C's code began before it joined SEGRING.C: InterpolateTrackPoint, ResetTileRendering and ResetRingSegment, the three address-neighbor prototypes TILEBUILD.C carried in src for their count, which that join removed as repeats of the file's own definitions; CreateStrip and SeekTileStrip, repeated from TILESTREAM.H and TILEFORK.H, the two strip calls InitializeTileRendering makes first; and WalkTileTrackTree from TILEFORK.H, which it also calls. Each is already declared or defined above; a repeated prototype counts only its named parameters, 13 in all. This was SEGRING-2 before SEGRING.C joined TILESTATE.C, with the first five; WalkTileTrackTree's one name is the count the join adds."
+    }
+  ]
+}

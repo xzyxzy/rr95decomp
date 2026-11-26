@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "unit": "MESSAGE.C",
+  "interventions": [
+    {
+      "id": "MESSAGE-1",
+      "kind": "declarations",
+      "before": "extern HWND g_dwMainWindow, g_hMessageDialog;",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "MessageDialogProc"
+      ],
+      "reason": "One declaration moved out of ROSTERUI.H, where it stood only for its count: g_szIpxHostNodeFormat. Its five counted names keep the code below at the count it had with it in ROSTERUI.H. It goes in after the LOBBY.H include, which brings in ROSTERUI.H."
+    }
+  ]
+}

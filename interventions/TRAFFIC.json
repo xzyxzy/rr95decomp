@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "unit": "TRAFFIC.C",
+  "interventions": [
+    {
+      "id": "TRAFFIC-14",
+      "kind": "declarations",
+      "before": "#include \"GAMEEVENT.H\"",
+      "text": [
+        "void __fastcall ProcessTrafficZoneRecord(struct EventRecord *, struct RoadTile *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CheckTrafficVehicleInZone",
+        "FindNearestNetworkRiders",
+        "RebuildTrafficVehicleFromPacket",
+        "SyncTrafficVehicleFromPacket",
+        "UpdateTrafficVehicle"
+      ],
+      "reason": "One prototype moved out of LIGHTBUILD.H, where it stood only for its count: ProcessTrafficZoneRecord. ProcessTrafficZoneRecord leaves its parameters unnamed, as it did in LIGHTBUILD.H. Its one counted name keeps the code below at the count it had with it in LIGHTBUILD.H. It goes in after the LIGHTBUILD.H include."
+    },
+    {
+      "id": "TRAFFIC-4",
+      "kind": "declarations",
+      "before": "// Declared first and in this order on purpose: otherwise CheckTrafficVehicleInZone swaps a compare.",
+      "text": [
+        "char __fastcall IsNetworkClientRacing(int nClient);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "CheckTrafficVehicleInZone",
+        "FindNearestNetworkRiders",
+        "RebuildTrafficVehicleFromPacket",
+        "SyncTrafficVehicleFromPacket",
+        "UpdateTrafficVehicle"
+      ],
+      "reason": "One prototype repeated: IsNetworkClientRacing from RACEWIRE.H; nothing calls it here. NEARBYNET.H no longer declares the unread NEARBY_PACKET_BYTES, one counted name fewer ahead of the code. Its one named parameter carries the count on to the next point where the code below compiles as in retail."
+    },
+    {
+      "id": "TRAFFIC-7",
+      "kind": "declarations",
+      "before": "// InitializeTrafficSystem @ 0x0044db80 -- no arguments, declared __cdecl.",
+      "text": [
+        "void __fastcall SetTrafficSpacing(signed char);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SetTrafficSpacing",
+        "InitializeTrafficSystem"
+      ],
+      "reason": "One prototype moved out of src: SetTrafficSpacing. SetTrafficSpacing leaves its parameters unnamed, as it did in src. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports diagnostics in InitializeTrafficSystem and SetTrafficSpacing."
+    },
+    {
+      "id": "TRAFFIC-8",
+      "kind": "declarations",
+      "before": "// Retail keeps nOffset in EBP; its dword in this record is reserved on the stack but never touched.",
+      "text": [
+        "struct Entity *__fastcall CreateEntity(ObjList *, struct EntityTemplate *pTemplate, int nLane, int nOffset, struct RoadTile *pOwner);"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "SpawnTrafficVehicle"
+      ],
+      "reason": "One prototype moved out of src: CreateEntity. CreateEntity leaves its parameters unnamed, as it did in src. This is the declaration the code below calls CreateEntity through. Its five counted names keep the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports a diagnostic in SpawnTrafficVehicle."
+    },
+    {
+      "id": "TRAFFIC-5",
+      "kind": "declarations",
+      "before": "// Retail keeps nOffset in EBP; its dword in this record is reserved on the stack but never touched.",
+      "text": [
+        "DWORD __fastcall GetTrafficVehicleFlags(char);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "SpawnTrafficVehicle"
+      ],
+      "reason": "One prototype moved out of src: GetTrafficVehicleFlags. GetTrafficVehicleFlags leaves its parameters unnamed, as it did in src. This is the declaration the code below calls GetTrafficVehicleFlags through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "TRAFFIC-9",
+      "kind": "declarations",
+      "before": "// Retail keeps the spawn code's entity template and rows right after TRAFFICSTEP's speed signs.",
+      "text": [
+        "void __fastcall UpdateTrafficVehicle(struct TrafficVehicle *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "UpdateTrafficVehicle"
+      ],
+      "reason": "One prototype moved out of src: UpdateTrafficVehicle. UpdateTrafficVehicle leaves its parameters unnamed, as it did in src. This is the declaration the code below calls UpdateTrafficVehicle through. Its one counted name keeps the code below at the count it had with it in src. Without this record alone the unit does not compile: the compiler reports a diagnostic in UpdateTrafficVehicle."
+    },
+    {
+      "id": "TRAFFIC-SCOPE-1",
+      "kind": "declarations",
+      "before": "// Retail keeps the spawn code's entity template and rows right after TRAFFICSTEP's speed signs.",
+      "text": [
+        "void __fastcall UpdatePassiveEntityMotion(struct Entity *);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [],
+      "scope_line": "    (DWORD)UpdateTrafficVehicle, (DWORD)UpdatePassiveEntityMotion, 0,",
+      "scope_diagnostic": "C2065",
+      "measure_function": "SpawnTrafficVehicle",
+      "reason": "The original passive-motion declaration is required by the file-scope entity template, not by a function call. Omission must report C2065 on the exact initializer line. A repeated copy counts zero; its first function name adds one."
+    },
+    {
+      "id": "TRAFFIC-1",
+      "kind": "declarations",
+      "before": "// SyncTrafficVehicleFromPacket @ 0x0044e5a0 -- __fastcall(ECX = traffic vehicle, EDX = tag-6 record).",
+      "text": [
+        "void __fastcall UpdateTrafficVehicle(struct TrafficVehicle *pEntity);",
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);"
+      ],
+      "count": 11,
+      "cost": 2,
+      "functions": [
+        "FindNearestNetworkRiders",
+        "QueueNearbyEntityPackets",
+        "RebuildTrafficVehicleFromPacket",
+        "SyncTrafficVehicleFromPacket",
+        "UpdateTrafficVehicle"
+      ],
+      "reason": "Two prototypes repeated in the joined file of TRAFFIC.C, TRAFFICBUILD.C and TRAFFICNET.C: UpdateTrafficVehicle, declared earlier in this file for the entity template, and CalculateFollowSpeed from TRAFFICCONTROL.H, which the file includes. Nothing calls them here. Their 11 named parameters give SyncTrafficVehicleFromPacket the count it needs."
+    },
+    {
+      "id": "TRAFFIC-6",
+      "kind": "declarations",
+      "before": "extern int g_nTrackPosition;",
+      "text": [
+        "int __fastcall AbsDifference(int, int);"
+      ],
+      "count": 1,
+      "cost": 1,
+      "functions": [
+        "UpdateTrafficVehicle"
+      ],
+      "reason": "One prototype moved out of src: AbsDifference. AbsDifference leaves its parameters unnamed, as it did in src. This is the declaration the code below calls AbsDifference through. Its one counted name keeps the code below at the count it had with it in src."
+    },
+    {
+      "id": "TRAFFIC-2",
+      "kind": "declarations",
+      "before": "// UpdateTrafficVehicle @ 0x0044e710 -- __fastcall(ECX = traffic vehicle), the update callback in g_adwTrafficEntityTemplate.",
+      "text": [
+        "struct Entity *__fastcall CreateEntity(ObjList *, struct EntityTemplate *pTemplate, int nLane, int nOffset, struct RoadTile *pOwner);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "void __fastcall ApplyTrafficHeadingFromOffset(struct Entity *pEntity, const int *pOffset, int nMaxSpeed, int nAcceleration);",
+        "void __fastcall ApplyEntityHeadingAndSpeed(struct Entity *pEntity, int nHeading, int nMaxSpeed, int nAcceleration);",
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct TrafficLight *__fastcall AllocateTrafficLight(DWORD dwKind, int nSide, int nOffset, struct RoadTile *pTile, char bSpan, struct TrafficLightSet *pSet);",
+        "void __fastcall SpawnTrafficVehicle(DWORD dwDirection, char bLane, int nLaneOffset, struct TrafficLight *pLight, struct RoadTile *pTile);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);"
+      ],
+      "count": 47,
+      "cost": 9,
+      "functions": [
+        "FindNearestNetworkRiders",
+        "QueueNearbyEntityPackets",
+        "QueueRearTrafficPackets",
+        "RebuildTrafficVehicleFromPacket",
+        "SyncTrafficVehicleFromPacket",
+        "UpdateTrafficVehicle"
+      ],
+      "reason": "Nine repeated prototypes at the seam where TRAFFICNET.C's code begins, ahead of UpdateTrafficVehicle: CreateEntity, declared earlier in this file, then InsertSortedListNode (OBJPOOL.H), ResolveAnimFrameCel (ANIMLOOK.H), ApplyTrafficHeadingFromOffset, ApplyEntityHeadingAndSpeed and CalculateFollowSpeed (TRAFFICCONTROL.H), AllocateTrafficLight and SpawnTrafficVehicle (LIGHTBUILD.H) and EmitTrackSpriteQuad (SPRITEQUAD.H), headers the file includes. Nothing calls them here. Their 47 named parameters give UpdateTrafficVehicle its count; without this record alone it, RebuildTrafficVehicleFromPacket, SyncTrafficVehicleFromPacket, FindNearestNetworkRiders, QueueRearTrafficPackets and QueueNearbyEntityPackets compile differently."
+    },
+    {
+      "id": "TRAFFIC-3",
+      "kind": "declarations",
+      "before": "// FindNearestNetworkRiders @ 0x0044f0d0 -- __fastcall(ECX = bike, EDX = ahead output),",
+      "text": [
+        "struct Entity *__fastcall CreateEntity(ObjList *, struct EntityTemplate *pTemplate, int nLane, int nOffset, struct RoadTile *pOwner);",
+        "void __fastcall SetNetworkDirtyFlag(int nClient, BYTE bTag, BYTE bRacer);",
+        "void __fastcall InsertSortedListNode(ObjList *pList, ObjNode *pNode, int nKeyOffset, char bAscending);",
+        "struct ShapeFrame *__fastcall ResolveAnimFrameCel(AnimChunkPair *pChunks, int nIndex, int nFrame, DWORD *pFlags);",
+        "void __fastcall ApplyTrafficHeadingFromOffset(struct Entity *pEntity, const int *pOffset, int nMaxSpeed, int nAcceleration);",
+        "void __fastcall ApplyEntityHeadingAndSpeed(struct Entity *pEntity, int nHeading, int nMaxSpeed, int nAcceleration);",
+        "int __fastcall CalculateFollowSpeed(const int *pPosition, int nCurrent, int nMaximum, int nMinimum, const int *pTarget, int nTargetSpeed, int nStep, int nRange, int nOffset, DWORD dwDirection);",
+        "struct Entity *__fastcall FindEntityOfKindAheadOrBehind(struct Entity *pEntity, DWORD dwMask, char bAhead, int nRange);",
+        "struct TrafficLight *__fastcall AllocateTrafficLight(DWORD dwKind, int nSide, int nOffset, struct RoadTile *pTile, char bSpan, struct TrafficLightSet *pSet);",
+        "void __fastcall SpawnTrafficVehicle(DWORD dwDirection, char bLane, int nLaneOffset, struct TrafficLight *pLight, struct RoadTile *pTile);",
+        "void __fastcall RotateNodeQuadByAngle(struct RenderNode *pNode, int *pSpan, POINT *pAnchor, int nAngle);",
+        "void __fastcall EmitTrackSpriteQuad(struct TileView *pView, struct SpriteState *, int nScale, int nX, int nY, DWORD dwPosition, char bClip);",
+        "void __fastcall SendTrafficLightSnapshot(struct TrafficLight *pEntity, short nFirstId, char bFirstPhase, struct Racer *pRacer);"
+      ],
+      "count": 62,
+      "cost": 13,
+      "functions": [
+        "FindNearestNetworkRiders",
+        "QueueNearbyEntityPackets",
+        "RebuildTrafficVehicleFromPacket",
+        "SyncTrafficVehicleFromPacket"
+      ],
+      "reason": "Thirteen repeated prototypes ahead of FindNearestNetworkRiders: CreateEntity, declared earlier in this file, then SetNetworkDirtyFlag (RACEWIRE.H), InsertSortedListNode (OBJPOOL.H), ResolveAnimFrameCel (ANIMLOOK.H), ApplyTrafficHeadingFromOffset, ApplyEntityHeadingAndSpeed, CalculateFollowSpeed and FindEntityOfKindAheadOrBehind (TRAFFICCONTROL.H), AllocateTrafficLight and SpawnTrafficVehicle (LIGHTBUILD.H), RotateNodeQuadByAngle and EmitTrackSpriteQuad (SPRITEQUAD.H) and SendTrafficLightSnapshot (NEARBYNET.H), headers the file includes. Nothing calls them here. They replace TRAFFICNET.C's two count-only includes of io.h and malloc.h, which the join dropped. Their 62 named parameters give FindNearestNetworkRiders its count and keep the queue procedures after it matching; without this record alone RebuildTrafficVehicleFromPacket, SyncTrafficVehicleFromPacket, FindNearestNetworkRiders and QueueNearbyEntityPackets compile differently."
+    }
+  ]
+}

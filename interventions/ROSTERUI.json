@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "unit": "ROSTERUI.C",
+  "interventions": [
+    {
+      "id": "ROSTERUI-P2-3",
+      "kind": "symbol-order",
+      "before": "#include \"ROSTERUI.H\"",
+      "text": [
+        "__declspec(dllimport) void *__stdcall GetDlgItem(void *, int);"
+      ],
+      "count": 0,
+      "cost": 1,
+      "functions": [
+        "UpdateRosterButtons",
+        "UpdateRosterControls"
+      ],
+      "reason": "Declare the GetDlgItem import before ROSTERUI.H to preserve symbol order in the roster controls."
+    },
+    {
+      "id": "ROSTERUI-1",
+      "kind": "declarations",
+      "before": "#include <stdio.h>",
+      "text": [
+        "extern char g_szRegNode[], g_szRegNet[], g_szRegIpxHosts[], g_szRegReconnect[], g_szIpxHostNodeFormat[];"
+      ],
+      "count": 5,
+      "cost": 1,
+      "functions": [
+        "CreateRosterListView"
+      ],
+      "reason": "Keep the five registry string names local to the roster build, after ROSTERUI.H. CreateRosterListView depends on their declaration here."
+    },
+    {
+      "id": "ROSTERUI-P2-1",
+      "kind": "preprocessor",
+      "before": "extern IpxHostNode *g_pIpxHostHead;",
+      "text": [
+        "#include <malloc.h>"
+      ],
+      "count": 12,
+      "cost": 1,
+      "functions": [
+        "CreateRosterListView",
+        "ProcessRosterEntry"
+      ],
+      "reason": "Put malloc.h before the IPX host list for CreateRosterListView and ProcessRosterEntry."
+    },
+    {
+      "id": "ROSTERUI-P2-2",
+      "kind": "preprocessor",
+      "before": "extern IpxHostNode *g_pIpxHostHead;",
+      "text": [
+        "#include <math.h>"
+      ],
+      "count": 27,
+      "cost": 1,
+      "functions": [
+        "HostEntryDialogProc"
+      ],
+      "reason": "HostEntryDialogProc depends on math.h's declarations before the IPX host list."
+    }
+  ]
+}
